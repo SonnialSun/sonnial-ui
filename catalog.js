@@ -1,3 +1,16 @@
+const catalogLinks = [...document.querySelectorAll('.ui-page-menu a')];
+
+function updateCurrentSection() {
+  const currentLink = catalogLinks.find(link => link.hash === location.hash) || catalogLinks[0];
+  for (const link of catalogLinks) {
+    if (link === currentLink) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+updateCurrentSection();
+window.addEventListener('hashchange', updateCurrentSection);
+
 for (const button of document.querySelectorAll('[data-demo]')) {
   button.addEventListener('click', () => {
     document.querySelector('#button-status').textContent = `已触发${button.getAttribute('aria-label') || button.textContent}`;
