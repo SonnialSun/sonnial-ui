@@ -52,6 +52,13 @@
   .ui-page-sidebar { min-width: 0; }
   .ui-page-sidebar .ui-page-heading { margin-bottom: var(--ui-space-4); }
   .ui-page-content { min-width: 0; }
+  .ui-site-name {
+    color: var(--ui-text);
+    font-size: var(--ui-type-page);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+  }
   .ui-page-menu {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 64px), 1fr));
@@ -101,7 +108,7 @@
       margin-bottom: var(--ui-space-6);
       padding-inline: var(--ui-space-3);
     }
-    .ui-page-sidebar .ui-page-title { font-size: var(--ui-type-section); }
+    .ui-page-sidebar .ui-site-name { font-size: var(--ui-type-section); }
     .ui-page-menu { grid-template-columns: minmax(0, 1fr); gap: var(--ui-space-1); }
     .ui-page-menu a {
       place-content: center stretch;

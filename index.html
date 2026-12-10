@@ -12,7 +12,7 @@
 <div class="ui-page-shell">
   <div class="ui-page-sidebar">
     <header class="ui-page-heading">
-      <h1 class="ui-page-title">Sonnial UI 组件库</h1>
+      <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
       <p class="ui-page-subtitle">预览版 0.1</p>
     </header>
     <nav class="ui-page-menu" aria-label="组件库导航">
@@ -23,8 +23,11 @@
     </nav>
   </div>
   <main class="ui-page-content">
-  <section id="tokens">
-    <h2 class="ui-section-title">基础样式</h2>
+    <header class="ui-page-heading"><h1 class="ui-page-title">基础样式</h1></header>
+    <div class="ui-flow catalog-content" id="tokens">
+      <section class="ui-section" aria-labelledby="colors">
+        <h2 class="ui-section-title" id="colors">颜色</h2>
+        <div class="ui-section-content">
     <ul class="swatches">
       <li class="ui-card"><span class="swatch canvas"></span>画布 <code>#eceef1</code></li>
       <li class="ui-card"><span class="swatch ink"></span>正文 <code>#17181a</code></li>
@@ -33,14 +36,42 @@
       <li class="ui-card"><span class="swatch selected"></span>选中态</li>
     </ul>
     <p><span class="ui-warning-dot" aria-hidden="true"></span> 警示与错误 <code>#FC4B24</code> · <span class="ui-label" data-tone="warning">警示标签</span></p>
-    <h3>阴影</h3>
+        </div>
+      </section>
+      <section class="ui-section" aria-labelledby="type">
+        <h2 class="ui-section-title" id="type">排版</h2>
+        <dl class="type-scale ui-section-content">
+          <div><dt class="ui-page-title">页面主标题</dt><dd>30 px · 半粗</dd></div>
+          <div><dt class="ui-page-subtitle">页面副标题</dt><dd>13 px · 辅助文字色</dd></div>
+          <div><dt class="type-section">内容一级标题</dt><dd>18 px · 半粗</dd></div>
+          <div><dt class="ui-subsection-title">内容二级标题</dt><dd>14 px · 半粗</dd></div>
+          <div><dt>正文</dt><dd>14 px · 常规</dd></div>
+        </dl>
+      </section>
+      <section class="ui-section" aria-labelledby="materials">
+        <h2 class="ui-section-title" id="materials">材质</h2>
+        <div class="ui-flow ui-section-content">
+          <div class="ui-subsection">
+            <h3 class="ui-subsection-title">阴影</h3>
+            <div class="ui-subsection-content">
     <ul class="results">
       <li><button class="ui-button" type="button" data-demo>控件 · 微阴影</button><span id="button-status" role="status"></span></li>
       <li class="ui-card">卡片 · 浅阴影</li>
       <li class="ui-panel">面板 · 内侧高光与外投影</li>
     </ul>
-    <p class="muted">间距 4、8、12、16、24、32 px。面板、卡片、控件和标签圆角为 16、12、8、4 px。</p>
-  </section>
+            </div>
+          </div>
+          <div class="ui-subsection">
+            <h3 class="ui-subsection-title">圆角</h3>
+            <p class="ui-subsection-content">面板 16 px、卡片 12 px、控件 8 px、标签 4 px。</p>
+          </div>
+          <div class="ui-subsection">
+            <h3 class="ui-subsection-title">间距</h3>
+            <p class="ui-subsection-content">4、8、12、16、24、32 px。</p>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 </div>
 </body>

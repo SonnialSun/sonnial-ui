@@ -21,12 +21,20 @@ summary { cursor: pointer; }
 .ui-example-body { display: grid; gap: var(--ui-space-3); }
 
 .hierarchy-example { margin-block: var(--ui-space-4) 0; }
-.hierarchy-body, .catalog-examples { margin-top: var(--ui-gap-section); }
+.hierarchy-body { margin-top: var(--ui-gap-section); }
 .hierarchy-example section { display: block; margin-bottom: 0; }
 .hierarchy-example p.ui-subsection-content { margin-top: var(--ui-gap-subsection-content); }
 .hierarchy-notes { margin-block: 0; padding-inline-start: var(--ui-space-6); color: var(--ui-muted); }
 .specimen { display: grid; gap: var(--ui-gap-subsection-content); margin-top: var(--ui-gap-section-content); }
 
-.catalog-examples { margin-top: 0; }
 .template-back { display: inline-block; margin-bottom: var(--ui-space-4); color: var(--ui-muted); }
 .template-flow { margin-top: var(--ui-gap-section); }
+
+.catalog-content { margin-top: var(--ui-gap-section); }
+.specimen + .specimen { margin-top: var(--ui-gap-section); }
+.type-scale { display: grid; gap: var(--ui-space-3); margin-block-end: 0; }
+.type-scale > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--ui-space-2); }
+.type-scale dd { margin: 0; color: var(--ui-muted); }
+.type-section { font-size: var(--ui-type-section); font-weight: 600; }
+.catalog-content p.ui-subsection-content { margin-top: var(--ui-gap-subsection-content); }
+.swatches + p { margin-top: var(--ui-space-3); }
