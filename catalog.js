@@ -33,7 +33,7 @@ function updateDestinations() {
   visible.sort((first, second) => first[key] - second[key]);
   const rows = visible.map(item => {
     const row = document.createElement('li');
-    row.className = 'ui-card';
+    row.className = 'ui-panel';
     row.textContent = item.name;
     return row;
   });

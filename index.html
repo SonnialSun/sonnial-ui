@@ -23,19 +23,19 @@
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">基础样式</h1></header>
+    <header class="ui-page-heading"><h1 class="ui-page-title">基础样式</h1><p class="ui-page-subtitle">查看页面共用的颜色、排版、材质与图标。</p></header>
     <div class="ui-flow catalog-content" id="tokens">
       <section class="ui-section" aria-labelledby="colors">
         <h2 class="ui-section-title" id="colors">颜色</h2>
         <div class="ui-section-content">
-    <ul class="swatches">
-      <li class="ui-card"><span class="swatch canvas"></span>画布 <code>#eceef1</code></li>
-      <li class="ui-card"><span class="swatch ink"></span>正文 <code>#17181a</code></li>
-      <li class="ui-card"><span class="swatch muted-color"></span>辅助文字 <code>#5e6269</code></li>
-      <li class="ui-card"><span class="swatch line"></span>边线 <code>#d4d6da</code></li>
-      <li class="ui-card"><span class="swatch selected"></span>选中态</li>
+    <ul class="swatches ui-panel-grid">
+      <li class="ui-panel"><span class="swatch canvas"></span>画布 <code>#eceef1</code></li>
+      <li class="ui-panel"><span class="swatch ink"></span>正文 <code>#17181a</code></li>
+      <li class="ui-panel"><span class="swatch muted-color"></span>辅助文字 <code>#5e6269</code></li>
+      <li class="ui-panel"><span class="swatch line"></span>边线 <code>#d4d6da</code></li>
+      <li class="ui-panel"><span class="swatch selected"></span>选中态</li>
+      <li class="ui-panel"><span class="swatch warning"></span>警示与错误 <code>#FC4B24</code></li>
     </ul>
-    <p><span class="ui-warning-dot" aria-hidden="true"></span> 警示与错误 <code>#FC4B24</code> · <span class="ui-label" data-tone="warning">警示标签</span></p>
         </div>
       </section>
       <section class="ui-section" aria-labelledby="type">
@@ -43,7 +43,7 @@
         <dl class="type-scale ui-section-content">
           <div><dt class="ui-page-title">页面主标题</dt><dd>30 px · 半粗</dd></div>
           <div><dt class="ui-page-subtitle">页面副标题</dt><dd>13 px · 辅助文字色</dd></div>
-          <div><dt class="type-section">内容一级标题</dt><dd>18 px · 半粗</dd></div>
+          <div><dt class="ui-section-title">内容一级标题</dt><dd>18 px · 半粗</dd></div>
           <div><dt class="ui-subsection-title">内容二级标题</dt><dd>14 px · 半粗</dd></div>
           <div><dt>正文</dt><dd>14 px · 常规</dd></div>
         </dl>
@@ -56,20 +56,32 @@
             <div class="ui-subsection-content">
     <ul class="results">
       <li><button class="ui-button" type="button" data-demo>控件 · 微阴影</button><span id="button-status" role="status"></span></li>
-      <li class="ui-card">卡片 · 浅阴影</li>
       <li class="ui-panel">面板 · 内侧高光与外投影</li>
     </ul>
             </div>
           </div>
           <div class="ui-subsection">
             <h3 class="ui-subsection-title">圆角</h3>
-            <p class="ui-subsection-content">面板 16 px、卡片 12 px、控件 8 px、标签 4 px。</p>
+            <p class="ui-subsection-content">面板 16 px、控件 8 px、标签 4 px。</p>
           </div>
           <div class="ui-subsection">
             <h3 class="ui-subsection-title">间距</h3>
             <p class="ui-subsection-content">4、8、12、16、24、32 px。</p>
           </div>
         </div>
+      </section>
+      <section class="ui-section" aria-labelledby="icons">
+        <h2 class="ui-section-title" id="icons">基础图标</h2>
+        <ul class="icon-list ui-section-content">
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg> <span>展开</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg> <span>前往</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#arrow-left"/></svg> <span>返回</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#close"/></svg> <span>关闭</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#search"/></svg> <span>搜索</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#refresh"/></svg> <span>刷新</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#info"/></svg> <span>信息</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#location"/></svg> <span>地点</span></li>
+        </ul>
       </section>
     </div>
   </main>
