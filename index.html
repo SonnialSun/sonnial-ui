@@ -9,9 +9,19 @@
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
-<main>
-  <header class="ui-page-heading"><h1 class="ui-page-title">Sonnial UI 组件库</h1><p class="ui-page-subtitle">预览版 0.1</p></header>
-  <nav class="ui-panel" aria-label="目录"><a href="#tokens">基础样式</a><a href="#controls">基础组件</a><a href="#examples">组合示例</a></nav>
+<div class="ui-page-shell">
+  <div class="ui-page-sidebar">
+    <header class="ui-page-heading">
+      <h1 class="ui-page-title">Sonnial UI 组件库</h1>
+      <p class="ui-page-subtitle">预览版 0.1</p>
+    </header>
+    <nav class="ui-page-menu" aria-label="目录">
+      <a href="#tokens">基础样式</a>
+      <a href="#controls">基础组件</a>
+      <a href="#examples">组合示例</a>
+    </nav>
+  </div>
+  <main class="ui-page-content">
   <section id="tokens">
     <h2 class="ui-section-title">基础样式</h2>
     <ul class="swatches">
@@ -148,6 +158,7 @@
     </div>
   </section>
   </div>
-</main>
+  </main>
+</div>
 </body>
 </html>

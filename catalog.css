@@ -1,11 +1,8 @@
 body { margin: 0; background: var(--ui-canvas); }
-main { width: min(100% - 32px, 820px); margin: auto; padding-block: var(--ui-space-8); }
 h1, h2, p { margin: 0; }
 h1:not(.ui-page-title) { font-size: clamp(26px, 6vw, 38px); }
 h2:not(.ui-section-title) { font-size: 20px; }
-nav, .row { display: flex; flex-wrap: wrap; gap: var(--ui-space-2) var(--ui-space-3); }
-nav { margin-block: var(--ui-space-4) var(--ui-space-6); }
-nav a { color: var(--ui-text); padding: var(--ui-space-2); }
+.row { display: flex; flex-wrap: wrap; gap: var(--ui-space-2) var(--ui-space-3); }
 section { display: grid; gap: var(--ui-space-3); margin-bottom: var(--ui-space-4); }
 .muted { color: var(--ui-muted); }
 .swatches, .results { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--ui-space-2); }
