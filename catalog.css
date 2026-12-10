@@ -26,3 +26,7 @@ summary { cursor: pointer; }
 .hierarchy-example p.ui-subsection-content { margin-top: var(--ui-gap-subsection-content); }
 .hierarchy-notes { margin-block: 0; padding-inline-start: var(--ui-space-6); color: var(--ui-muted); }
 .specimen { display: grid; gap: var(--ui-gap-subsection-content); margin-top: var(--ui-gap-section-content); }
+
+.catalog-examples { margin-top: 0; }
+.template-back { display: inline-block; margin-bottom: var(--ui-space-4); color: var(--ui-muted); }
+.template-flow { margin-top: var(--ui-gap-section); }

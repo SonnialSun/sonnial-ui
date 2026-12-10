@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>记录列表 · Sonnial UI</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="catalog.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body class="shared-ui">
+<div class="ui-page-shell">
+  <div class="ui-page-sidebar">
+    <header class="ui-page-heading">
+      <h1 class="ui-page-title">Sonnial UI 组件库</h1>
+      <p class="ui-page-subtitle">预览版 0.1</p>
+    </header>
+    <nav class="ui-page-menu" aria-label="组件库导航">
+      <a href="index.html"><span>基础样式</span><small>颜色、排版与材质</small></a>
+      <a href="components.html"><span>基础组件</span><small>控件、标题与容器</small></a>
+      <a href="examples.html"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
+      <a href="templates.html" aria-current="page"><span>页面模板</span><small>可复制的完整布局</small></a>
+    </nav>
+  </div>
+  <main class="ui-page-content">
+    <a class="template-back" href="templates.html">返回页面模板</a>
+    <header class="ui-page-heading">
+      <h2 class="ui-page-title">记录列表</h2>
+      <p class="ui-page-subtitle">适用于搜索、结果列表和按需展开的历史详情。</p>
+    </header>
+    <div class="ui-flow template-flow">
+      <div class="ui-section">
+        <h3 class="ui-section-title">搜索与结果</h3>
+        <div class="ui-panel ui-example-body ui-section-content">
+        <label class="ui-field">搜索示例记录<input class="ui-control" type="search" id="records-search" placeholder="按名称搜索"></label>
+        <ul class="results" id="records">
+          <li class="ui-card">示例体检报告 <span class="ui-label">报告</span></li>
+          <li class="ui-card">示例随访记录 <span class="ui-label">随访</span></li>
+        </ul>
+        <p id="records-status" role="status">共 2 条示例记录</p>
+        </div>
+      </div>
+      <details class="ui-section ui-disclosure">
+        <summary class="ui-section-title">历史记录<span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span></span></summary>
+        <div class="ui-disclosure-body">往期记录按归档日期排列。</div>
+      </details>
+    </div>
+  </main>
+</div>
+</body>
+</html>

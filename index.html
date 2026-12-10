@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sonnial UI 组件库</title>
+  <title>基础样式 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css">
   <link rel="stylesheet" href="catalog.css">
   <script src="catalog.js" defer></script>
@@ -16,9 +16,10 @@
       <p class="ui-page-subtitle">预览版 0.1</p>
     </header>
     <nav class="ui-page-menu" aria-label="组件库导航">
-      <a href="#tokens" aria-current="location"><span>基础样式</span><small>颜色、排版与材质</small></a>
-      <a href="#controls"><span>基础组件</span><small>控件、标题与容器</small></a>
-      <a href="#examples"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
+      <a href="index.html" aria-current="page"><span>基础样式</span><small>颜色、排版与材质</small></a>
+      <a href="components.html"><span>基础组件</span><small>控件、标题与容器</small></a>
+      <a href="examples.html"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
+      <a href="templates.html"><span>页面模板</span><small>可复制的完整布局</small></a>
     </nav>
   </div>
   <main class="ui-page-content">
@@ -34,130 +35,12 @@
     <p><span class="ui-warning-dot" aria-hidden="true"></span> 警示与错误 <code>#FC4B24</code> · <span class="ui-label" data-tone="warning">警示标签</span></p>
     <h3>阴影</h3>
     <ul class="results">
-      <li><button class="ui-button" type="button" data-demo>控件 · 微阴影</button></li>
+      <li><button class="ui-button" type="button" data-demo>控件 · 微阴影</button><span id="button-status" role="status"></span></li>
       <li class="ui-card">卡片 · 浅阴影</li>
       <li class="ui-panel">面板 · 内侧高光与外投影</li>
     </ul>
     <p class="muted">间距 4、8、12、16、24、32 px。面板、卡片、控件和标签圆角为 16、12、8、4 px。</p>
   </section>
-  <section id="controls">
-    <h2 class="ui-section-title">基础组件</h2>
-    <p class="muted">可独立复用的控件。下方展示各组件及其状态。</p>
-    <h3 class="ui-subsection-title">标题层级与内容容器</h3>
-    <div class="hierarchy-example" role="group" aria-label="标题层级示例">
-      <header class="ui-page-heading">
-        <div class="ui-page-title">记录总览</div>
-        <p class="ui-page-subtitle">按时间浏览已保存的记录。</p>
-      </header>
-      <div class="ui-flow hierarchy-body">
-        <section class="ui-section">
-          <h4 class="ui-section-title">最近记录</h4>
-          <div class="ui-flow ui-section-content">
-            <div class="ui-subsection">
-              <h5 class="ui-subsection-title">本月新增</h5>
-              <div class="ui-panel ui-subsection-content">体检报告、随访记录</div>
-            </div>
-            <div class="ui-subsection">
-              <h5 class="ui-subsection-title">待核对</h5>
-              <p class="ui-subsection-content">补充体检报告的记录日期。</p>
-            </div>
-          </div>
-        </section>
-        <details class="ui-section ui-disclosure">
-          <summary class="ui-section-title"><span>历史记录</span><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span></span></summary>
-          <div class="ui-disclosure-body">往期归档的记录按日期排列。</div>
-        </details>
-      </div>
-    </div>
-    <ul class="hierarchy-notes">
-      <li>标题与副标题间隔 4 px。</li>
-      <li>一级组之间留 32 px，标题带分隔线，标题与内容间隔 12 px。</li>
-      <li>二级组之间留 24 px，标题与内容间隔 8 px，靠留白分组。</li>
-    </ul>
-    <div class="specimen">
-    <h3 class="ui-subsection-title">按钮</h3>
-    <div class="row"><button class="ui-button" type="button" data-demo>默认按钮</button><button class="ui-button ui-button--primary" type="button" data-demo>主要按钮</button><button class="ui-button" type="button" disabled>禁用按钮</button></div>
-    <p id="button-status" role="status">可用 Tab 检查键盘焦点。</p>
-    </div>
-    <div class="specimen">
-    <h3 class="ui-subsection-title">图标按钮</h3>
-    <div class="row">
-      <div><button class="ui-button ui-icon-button ui-icon-button--round" type="button" aria-label="圆形图标按钮" data-demo><span aria-hidden="true">↻</span></button> 圆形</div>
-      <div><button class="ui-button ui-icon-button ui-icon-button--bare" type="button" aria-label="无底色图标按钮" data-demo><span aria-hidden="true">↻</span></button> 无边框、无底色</div>
-    </div>
-    </div>
-    <div class="specimen">
-    <h3 class="ui-subsection-title">输入框与下拉框</h3>
-    <label class="ui-field">示例下拉框<select class="ui-control"><option>选项 A</option><option>选项 B</option></select></label>
-    <label class="ui-field">输入框错误状态 <input class="ui-control" aria-invalid="true" aria-describedby="field-error"></label>
-    <p id="field-error" class="ui-error">请输入名称。</p>
-    </div>
-    <div class="specimen">
-    <h3 class="ui-subsection-title">单选卡</h3>
-    <div class="row" role="group" aria-label="单选卡示例">
-      <label class="ui-choice"><input type="radio" name="base-choice" checked><span>选项 A</span></label>
-      <label class="ui-choice"><input type="radio" name="base-choice"><span>选项 B</span></label>
-    </div>
-    </div>
-    <div class="specimen">
-    <h3 class="ui-subsection-title">面板、卡片与状态标签</h3>
-    <div class="ui-panel">面板<div class="ui-card">卡片 <span class="ui-label">状态标签</span></div></div>
-    </div>
-    <div class="specimen">
-    <h3 class="ui-subsection-title">可展开容器</h3>
-    <details class="ui-panel ui-disclosure">
-      <summary><strong>可展开面板</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span></span></summary>
-      <div class="ui-disclosure-body">适合筛选条件或设置。收起后保留面板标题。</div>
-    </details>
-    <details class="ui-disclosure">
-      <summary class="ui-section-title"><strong>可展开内容分组</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span></span></summary>
-      <div class="ui-disclosure-body">适合阅读区的说明、历史或补充信息。</div>
-    </details>
-    </div>
-  </section>
-  <div class="catalog-examples">
-  <h2 class="ui-section-title" id="examples">组合示例</h2>
-  <p class="muted ui-section-content" style="margin-bottom: var(--ui-space-3)">同一套基础组件放到具体任务中。用的是示例内容。</p>
-  <section id="health">
-    <h3 class="ui-subsection-title">健康 · 记录筛选</h3>
-    <p class="muted">复用 输入框、卡片、状态标签</p>
-    <div class="ui-panel ui-example-body">
-    <label class="ui-field">搜索示例记录<input class="ui-control" type="search" id="records-search" placeholder="按名称搜索"></label>
-    <ul class="results" id="records">
-      <li class="ui-card">示例体检报告 <span class="ui-label">报告</span></li>
-      <li class="ui-card">示例随访记录 <span class="ui-label">随访</span></li>
-    </ul>
-    <p id="records-status" role="status">共 2 条示例记录</p>
-    </div>
-  </section>
-  <section id="travel">
-    <h3 class="ui-subsection-title">旅行 · 目的地筛选</h3>
-    <p class="muted">复用 按钮、下拉框、卡片</p>
-    <div class="ui-panel ui-example-body">
-    <div class="row" role="group" aria-label="筛选方式">
-      <button class="ui-button" type="button" aria-pressed="true" data-order="near">较近优先</button>
-      <button class="ui-button" type="button" aria-pressed="false" data-order="early">较早出发</button>
-    </div>
-    <label class="ui-field">城市<select class="ui-control" id="city"><option value="">全部城市</option><option>京都</option><option>奈良</option></select></label>
-    <p id="travel-status" role="status"></p>
-    <ul class="results" id="destinations"></ul>
-    </div>
-  </section>
-  <section id="kana">
-    <h3 class="ui-subsection-title">日语 · 练习设置</h3>
-    <p class="muted">复用 面板、单选卡</p>
-    <div class="ui-panel ui-example-body">
-    <fieldset>
-      <legend>选择文字类型</legend>
-      <div class="row">
-        <label class="ui-choice"><input type="radio" name="script" value="平假名" checked><span lang="ja">ひらがな</span></label>
-        <label class="ui-choice"><input type="radio" name="script" value="片假名"><span lang="ja">カタカナ</span></label>
-      </div>
-    </fieldset>
-    <p id="kana-status" role="status">已选平假名</p>
-    </div>
-  </section>
-  </div>
   </main>
 </div>
 </body>

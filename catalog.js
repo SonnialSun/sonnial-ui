@@ -1,25 +1,13 @@
-const catalogLinks = [...document.querySelectorAll('.ui-page-menu a')];
-
-function updateCurrentSection() {
-  const currentLink = catalogLinks.find(link => link.hash === location.hash) || catalogLinks[0];
-  for (const link of catalogLinks) {
-    if (link === currentLink) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
-}
-
-updateCurrentSection();
-window.addEventListener('hashchange', updateCurrentSection);
-
 for (const button of document.querySelectorAll('[data-demo]')) {
   button.addEventListener('click', () => {
-    document.querySelector('#button-status').textContent = `已触发${button.getAttribute('aria-label') || button.textContent}`;
+    const status = document.querySelector('#button-status');
+    status.textContent = `已触发${button.getAttribute('aria-label') || button.textContent}`;
   });
 }
 
 const search = document.querySelector('#records-search');
 const records = [...document.querySelectorAll('#records li')];
-search.addEventListener('input', () => {
+search?.addEventListener('input', () => {
   const query = search.value.trim();
   for (const record of records) {
     record.hidden = !record.textContent.includes(query);
@@ -53,7 +41,7 @@ function updateDestinations() {
   document.querySelector('#travel-status').textContent = `共 ${rows.length} 个目的地`;
 }
 
-city.addEventListener('change', updateDestinations);
+city?.addEventListener('change', updateDestinations);
 for (const button of orderButtons) {
   button.addEventListener('click', () => {
     for (const option of orderButtons) {
@@ -62,7 +50,7 @@ for (const button of orderButtons) {
     updateDestinations();
   });
 }
-updateDestinations();
+if (city) updateDestinations();
 
 for (const option of document.querySelectorAll('[name="script"]')) {
   option.addEventListener('change', () => {

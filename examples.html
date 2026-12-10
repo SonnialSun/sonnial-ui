@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>组合示例 · Sonnial UI</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="catalog.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body class="shared-ui">
+<div class="ui-page-shell">
+  <div class="ui-page-sidebar">
+    <header class="ui-page-heading">
+      <h1 class="ui-page-title">Sonnial UI 组件库</h1>
+      <p class="ui-page-subtitle">预览版 0.1</p>
+    </header>
+    <nav class="ui-page-menu" aria-label="组件库导航">
+      <a href="index.html"><span>基础样式</span><small>颜色、排版与材质</small></a>
+      <a href="components.html"><span>基础组件</span><small>控件、标题与容器</small></a>
+      <a href="examples.html" aria-current="page"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
+      <a href="templates.html"><span>页面模板</span><small>可复制的完整布局</small></a>
+    </nav>
+  </div>
+  <main class="ui-page-content">
+  <div class="catalog-examples">
+  <h2 class="ui-section-title" id="examples">组合示例</h2>
+  <p class="muted ui-section-content">同一套基础组件放到具体任务中。用的是示例内容。</p>
+  <section id="health">
+    <h3 class="ui-subsection-title">健康 · 记录筛选</h3>
+    <p class="muted">复用 输入框、卡片、状态标签</p>
+    <div class="ui-panel ui-example-body">
+    <label class="ui-field">搜索示例记录<input class="ui-control" type="search" id="records-search" placeholder="按名称搜索"></label>
+    <ul class="results" id="records">
+      <li class="ui-card">示例体检报告 <span class="ui-label">报告</span></li>
+      <li class="ui-card">示例随访记录 <span class="ui-label">随访</span></li>
+    </ul>
+    <p id="records-status" role="status">共 2 条示例记录</p>
+    </div>
+  </section>
+  <section id="travel">
+    <h3 class="ui-subsection-title">旅行 · 目的地筛选</h3>
+    <p class="muted">复用 按钮、下拉框、卡片</p>
+    <div class="ui-panel ui-example-body">
+    <div class="row" role="group" aria-label="筛选方式">
+      <button class="ui-button" type="button" aria-pressed="true" data-order="near">较近优先</button>
+      <button class="ui-button" type="button" aria-pressed="false" data-order="early">较早出发</button>
+    </div>
+    <label class="ui-field">城市<select class="ui-control" id="city"><option value="">全部城市</option><option>京都</option><option>奈良</option></select></label>
+    <p id="travel-status" role="status"></p>
+    <ul class="results" id="destinations"></ul>
+    </div>
+  </section>
+  <section id="kana">
+    <h3 class="ui-subsection-title">日语 · 练习设置</h3>
+    <p class="muted">复用 面板、单选卡</p>
+    <div class="ui-panel ui-example-body">
+    <fieldset>
+      <legend>选择文字类型</legend>
+      <div class="row">
+        <label class="ui-choice"><input type="radio" name="script" value="平假名" checked><span lang="ja">ひらがな</span></label>
+        <label class="ui-choice"><input type="radio" name="script" value="片假名"><span lang="ja">カタカナ</span></label>
+      </div>
+    </fieldset>
+    <p id="kana-status" role="status">已选平假名</p>
+    </div>
+  </section>
+  </div>
+  </main>
+</div>
+</body>
+</html>

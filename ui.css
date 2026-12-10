@@ -54,7 +54,7 @@
   .ui-page-content { min-width: 0; }
   .ui-page-menu {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 64px), 1fr));
     gap: var(--ui-space-2);
   }
   .ui-page-menu a {
