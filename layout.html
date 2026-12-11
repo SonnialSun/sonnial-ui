@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=layout-spacing">
-  <link rel="stylesheet" href="catalog.css?v=layout-spacing">
+  <link rel="stylesheet" href="ui.css?v=card-layout">
+  <link rel="stylesheet" href="catalog.css?v=card-layout">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -67,14 +67,15 @@
         <ul class="layout-rules ui-section-content">
           <li>页面标题与内容分组标题可直接放在底色上。筛选、设置或需要持续可见的一组内容可放在面板中。</li>
           <li>面板统一包住一组内容，默认四周各留 24 px；内部列表用普通行。需要宫格时，让面板并列并在窄屏回流。</li>
-          <li>面板自己的标题使用无分隔线的面板标题样式。按需阅读的历史、说明等可使用折叠分组；关闭状态仍保留标题和操作提示。留在当前任务中的轻量设置用可展开面板；需要独立操作的设置用响应式对话框，移动端居中，桌面端从右侧打开。对话框标题与正文使用同一条左对齐线，正文按并列主题使用一级标题。只有主题本身需要细分时才使用二级标题。</li>
+          <li>面板自己的标题使用内容一级标题的字号（18 px），标题栏不加分隔线。按需阅读的历史、说明等可使用折叠分组；关闭状态仍保留标题和操作提示。留在当前任务中的轻量设置用可展开面板；需要独立操作的设置用响应式对话框，移动端居中，桌面端从右侧打开。对话框标题与正文使用同一条左对齐线，正文按并列主题使用一级标题。只有主题本身需要细分时才使用二级标题。</li>
         </ul>
       </section>
       <section class="ui-section">
         <h2 class="ui-section-title">对齐与窄屏</h2>
         <ul class="layout-rules ui-section-content">
           <li>主标题、内容标题、分隔线和容器外缘共用左边界。面板内由面板提供一次内边距。</li>
-          <li>表单标签和控件先组成字段，再组织字段之间的间距。按钮组可换行；长标题和正文要自然换行。</li>
+          <li>卡片标题用 18 px，副标题用 13 px 辅助文字色，正文用 14 px。标题与副标题留 4 px，标题组与正文留 8 px。选中时以 1 px 正文深色替换原边框。</li>
+          <li>表单标签和控件用公共字段 <code>ui-field</code> 纵向排列，两者间距为 4 px，再组织字段之间的间距。按钮组可换行；长标题和正文要自然换行。</li>
           <li>桌面、常见手机和 320 px 窄屏都应能阅读内容和操作菜单；整页保持无横向溢出。</li>
         </ul>
       </section>

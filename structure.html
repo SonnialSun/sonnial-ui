@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>框架与容器 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=cards-panels">
-  <link rel="stylesheet" href="catalog.css?v=layout-spacing">
+  <link rel="stylesheet" href="ui.css?v=card-layout">
+  <link rel="stylesheet" href="catalog.css?v=card-layout">
   <script src="ui-panel.js" defer></script>
-  <script src="catalog.js?v=layout-spacing" defer></script>
+  <script src="catalog.js?v=card-layout" defer></script>
   <script src="ui-dialog.js" defer></script>
   <script src="ui-card-stack.js?v=layout-spacing" defer></script>
 </head>
@@ -75,7 +75,7 @@
           <section class="ui-subsection-content ui-panel" aria-labelledby="card-filter-title">
             <header class="ui-panel-header">
               <h4 class="ui-panel-title" id="card-filter-title">筛选条件</h4>
-              <button class="ui-button ui-button--text ui-panel-toggle" type="button" aria-expanded="true" aria-controls="card-filter-fields">
+              <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-panel-toggle" type="button" aria-expanded="true" aria-controls="card-filter-fields">
                 <span class="ui-panel-expand">展开</span><span class="ui-panel-collapse">收起</span>
                 <svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg>
               </button>
@@ -89,7 +89,7 @@
                   <label class="ui-choice"><input type="radio" name="demo-filter-status"><span>已核验</span></label>
                 </div>
               </fieldset>
-              <label>搜索记录 <input class="ui-control" type="search" placeholder="输入记录名称"></label>
+              <label class="ui-field"><span>搜索记录</span><input class="ui-control" type="search" placeholder="输入记录名称"></label>
             </div>
           </section>
         </div>
@@ -110,14 +110,29 @@
         <div class="ui-stack">
           <p class="ui-body-description">默认状态</p>
           <a class="ui-card" href="record-list.html">
-            <div class="ui-card-body"><h4 class="ui-panel-title">记录列表</h4><p class="ui-body-description">按时间浏览已保存的记录。</p></div>
+            <div class="ui-card-body">
+              <div class="ui-card-header"><h4 class="ui-card-title">记录列表</h4><p class="ui-card-subtitle">健康管理</p></div>
+              <p class="ui-card-copy">按时间浏览已保存的记录。</p>
+            </div>
           </a>
         </div>
         <div class="ui-stack">
           <p class="ui-body-description">悬停状态预览</p>
           <a class="ui-card" href="record-list.html" data-ui-preview="hover">
-            <div class="ui-card-body"><h4 class="ui-panel-title">记录列表</h4><p class="ui-body-description">按时间浏览已保存的记录。</p></div>
+            <div class="ui-card-body">
+              <div class="ui-card-header"><h4 class="ui-card-title">记录列表</h4><p class="ui-card-subtitle">健康管理</p></div>
+              <p class="ui-card-copy">按时间浏览已保存的记录。</p>
+            </div>
           </a>
+        </div>
+        <div class="ui-stack">
+          <p class="ui-body-description">选中状态 · 点击切换</p>
+          <button class="ui-card" type="button" aria-pressed="true" data-card-selection aria-labelledby="selected-card-title" aria-describedby="selected-card-copy">
+            <span class="ui-card-body">
+              <span class="ui-card-header"><span class="ui-card-title" id="selected-card-title">记录列表</span><span class="ui-card-subtitle">健康管理</span></span>
+              <span class="ui-card-copy" id="selected-card-copy">按时间浏览已保存的记录。</span>
+            </span>
+          </button>
         </div>
       </div>
     </div>
@@ -126,22 +141,21 @@
       <div class="ui-subsection-content ui-stack">
         <div class="ui-card-list">
           <a class="ui-card ui-card--media" href="https://commons.wikimedia.org/wiki/File:Gokayama_Blick_auf_Suganuma_01.jpg">
-            <img class="ui-card-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Gokayama_Blick_auf_Suganuma_01.jpg/960px-Gokayama_Blick_auf_Suganuma_01.jpg" alt="从山坡俯瞰菅沼合掌造聚落" loading="lazy" decoding="async">
-            <div class="ui-card-body"><h4 class="ui-panel-title">菅沼合掌造聚落</h4><p class="ui-body-description" lang="ja">菅沼合掌造り集落</p><p class="ui-body-description">日本 · 富山县 · 历史聚落</p></div>
+            <span class="ui-card-image ui-card-image-placeholder" aria-hidden="true">图片区域</span>
+            <div class="ui-card-body"><div class="ui-card-header"><h4 class="ui-card-title">菅沼合掌造聚落</h4><p class="ui-card-subtitle" lang="ja">菅沼合掌造り集落</p></div><p class="ui-card-copy">日本 · 富山县 · 历史聚落</p></div>
           </a>
           <a class="ui-card ui-card--media" href="https://commons.wikimedia.org/wiki/File:Eiheiji_Visitor%27s_Gate.jpg">
-            <img class="ui-card-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Eiheiji_Visitor%27s_Gate.jpg/960px-Eiheiji_Visitor%27s_Gate.jpg" alt="永平寺通用门" loading="lazy" decoding="async">
-            <div class="ui-card-body"><h4 class="ui-panel-title">永平寺</h4><p class="ui-body-description" lang="ja">永平寺</p><p class="ui-body-description">日本 · 福井县 · 寺院</p></div>
+            <span class="ui-card-image ui-card-image-placeholder" aria-hidden="true">图片区域</span>
+            <div class="ui-card-body"><div class="ui-card-header"><h4 class="ui-card-title">永平寺</h4><p class="ui-card-subtitle" lang="ja">永平寺</p></div><p class="ui-card-copy">日本 · 福井县 · 寺院</p></div>
           </a>
         </div>
-        <p class="ui-body-description">图片署名（按展示顺序）：Zairon，<a class="ui-button ui-button--text" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>；Kstigarbha，<a class="ui-button ui-button--text" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</p>
       </div>
     </div>
     <div class="ui-subsection">
       <h3 class="ui-subsection-title">卡片宫格</h3>
       <div class="ui-subsection-content ui-card-grid">
-        <a class="ui-card" href="data.html#summary-cards"><div class="ui-card-body"><h4 class="ui-panel-title">摘要卡片</h4><p class="ui-body-description">查看状态、结构化字段与操作入口。</p></div></a>
-        <a class="ui-card" href="practice-settings.html"><div class="ui-card-body"><h4 class="ui-panel-title">日语练习</h4><p class="ui-body-description">打开练习模板并试用翻卡。</p></div></a>
+        <a class="ui-card" href="data.html#summary-cards"><div class="ui-card-body"><h4 class="ui-card-title">摘要卡片</h4><p class="ui-card-copy">查看状态、结构化字段与操作入口。</p></div></a>
+        <a class="ui-card" href="practice-settings.html"><div class="ui-card-body"><h4 class="ui-card-title">日语练习</h4><p class="ui-card-copy">打开练习模板并试用翻卡。</p></div></a>
       </div>
     </div>
   <div class="ui-subsection" data-stack-demo>

@@ -29,6 +29,40 @@ async function verifyLayout() {
       assert.deepEqual(layout.firstGaps, [8, 8, 8], `二级标题到说明或内容 @ ${width}px`);
       assert.deepEqual(layout.descriptionGap, [null, 8, null], `说明到内容 @ ${width}px`);
       assert.equal(layout.overflow, false, `页面横向溢出 @ ${width}px`);
+
+      await page.goto(new URL('structure.html', base).href);
+      const panel = page.locator('.ui-panel-toggle');
+      const card = page.locator('[data-card-selection]');
+      const geometry = await page.evaluate(() => {
+        const rect = element => element.getBoundingClientRect();
+        const center = element => rect(element).top + rect(element).height / 2;
+        const panelTitle = document.querySelector('#card-filter-title');
+        const toggle = document.querySelector('.ui-panel-toggle');
+        const label = document.querySelector('#card-filter-fields .ui-field > span');
+        const title = document.querySelector('#selected-card-title');
+        const subtitle = title.nextElementSibling;
+        const copy = document.querySelector('#selected-card-copy');
+        const selection = getComputedStyle(title.closest('.ui-card'));
+        return {
+          type: [panelTitle, title, subtitle, copy].map(element => getComputedStyle(element).fontSize),
+          gaps: [rect(label.nextElementSibling).top - rect(label).bottom,
+            rect(subtitle).top - rect(title).bottom, rect(copy).top - rect(subtitle).bottom],
+          alignment: Math.abs(center(toggle.querySelector('.ui-panel-collapse')) - center(toggle.querySelector('svg'))),
+          border: [selection.borderTopWidth, selection.borderTopColor, selection.color],
+          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        };
+      });
+      assert.deepEqual(geometry.type, ['18px', '18px', '13px', '14px'], `面板和卡片字号 @ ${width}px`);
+      assert.deepEqual(geometry.gaps, [4, 4, 8], `字段和卡片间距 @ ${width}px`);
+      assert.ok(geometry.alignment < 0.5, `收起按钮文字与箭头对齐 @ ${width}px`);
+      assert.deepEqual(geometry.border, ['1px', geometry.border[2], geometry.border[2]], `选中边框 @ ${width}px`);
+      assert.equal(geometry.overflow, false, `框架与容器横向溢出 @ ${width}px`);
+      await panel.press('Enter');
+      assert.equal(await page.locator('#card-filter-fields').isHidden(), true);
+      assert.equal(await panel.getAttribute('aria-expanded'), 'false');
+      await card.press('Enter');
+      assert.equal(await card.getAttribute('aria-pressed'), 'false');
+      assert.notEqual(await card.evaluate(element => getComputedStyle(element).borderTopColor), geometry.border[1]);
     }
   } finally {
     await browser.close();

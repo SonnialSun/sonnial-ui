@@ -131,3 +131,9 @@ for (const stackExample of document.querySelectorAll('[data-stack-demo]')) {
   next.addEventListener('click', () => flipExample(1));
   stackExample.addEventListener('ui-card-swipe', event => flipExample(event.detail));
 }
+
+for (const card of document.querySelectorAll('[data-card-selection]')) {
+  card.addEventListener('click', () => {
+    card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true'));
+  });
+}
