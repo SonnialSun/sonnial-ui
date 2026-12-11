@@ -1,25 +1,31 @@
 @layer ui-tokens, ui-components;
 @layer ui-tokens {
   .shared-ui {
-    --ui-canvas: #eceef1;
+    --ui-white: #fff;
     --ui-text: #17181a;
-    --ui-muted: #5e6269;
-    --ui-line: #d4d6da;
-    --ui-surface: #fff;
-    --ui-glass: rgb(255 255 255 / 24%);
-    --ui-edge: rgb(255 255 255 / 48%);
-    --ui-control-rest: rgb(255 255 255 / 57%);
-    --ui-button-edge: #fffd;
-    --ui-hover-white: #fff;
-    --ui-shadow-hover: 0 6px 18px rgb(36 42 52 / 16%);
-    --ui-shadow-selected: 0 4px 13px rgb(20 22 27 / 16%);
-    --ui-shadow-selected-hover: 0 8px 21px rgb(20 22 27 / 24%);
-    --ui-selected-hover: linear-gradient(#35363a, #242528);
-    --ui-shadow-control: 0 4px 13px rgb(52 70 89 / 8.6%), inset 0 1px 1px rgb(255 255 255 / 75%);
-    --ui-shadow-panel: inset 0 1px 1px rgb(255 255 255 / 75%), 0 8px 24px rgb(36 42 52 / 10%);
-    --ui-selected: linear-gradient(#26272a, #1b1c1f);
-    --ui-selected-text: #fff;
     --ui-warning: #fc4b24;
+
+    --ui-surface: var(--ui-white);
+    --ui-canvas: color-mix(in srgb, var(--ui-text) 8%, var(--ui-white));
+    --ui-line: color-mix(in srgb, var(--ui-text) 19%, var(--ui-white));
+    --ui-muted: color-mix(in srgb, var(--ui-text) 68%, var(--ui-white));
+    --ui-selected: var(--ui-text);
+    --ui-selected-hover: color-mix(in srgb, var(--ui-text) 88%, var(--ui-white));
+    --ui-selected-text: var(--ui-white);
+
+    --ui-glass: color-mix(in srgb, var(--ui-white) 24%, transparent);
+    --ui-glass-sidebar: color-mix(in srgb, var(--ui-white) 36%, transparent);
+    --ui-edge: color-mix(in srgb, var(--ui-white) 48%, transparent);
+    --ui-control-rest: color-mix(in srgb, var(--ui-white) 57%, transparent);
+    --ui-button-edge: color-mix(in srgb, var(--ui-white) 86.7%, transparent);
+    --ui-highlight: color-mix(in srgb, var(--ui-white) 75%, transparent);
+    --ui-hover-white: var(--ui-white);
+    --ui-modal-backdrop: color-mix(in srgb, var(--ui-text) 20%, transparent);
+    --ui-shadow-hover: 0 6px 18px color-mix(in srgb, var(--ui-text) 16%, transparent);
+    --ui-shadow-selected: 0 4px 13px color-mix(in srgb, var(--ui-text) 16%, transparent);
+    --ui-shadow-selected-hover: 0 8px 21px color-mix(in srgb, var(--ui-text) 24%, transparent);
+    --ui-shadow-control: 0 4px 13px color-mix(in srgb, var(--ui-text) 8.6%, transparent), inset 0 1px 1px var(--ui-highlight);
+    --ui-shadow-panel: inset 0 1px 1px var(--ui-highlight), 0 8px 24px color-mix(in srgb, var(--ui-text) 10%, transparent);
     --ui-radius-panel: 16px;
     --ui-radius-control: 8px;
     --ui-control-height: 44px;
@@ -124,7 +130,7 @@
       padding: var(--ui-space-4);
       border: 1px solid var(--ui-edge);
       border-radius: 20px;
-      background: rgb(255 255 255 / 36%);
+      background: var(--ui-glass-sidebar);
       box-shadow: var(--ui-shadow-panel);
     }
     .ui-page-sidebar .ui-page-heading {
@@ -345,9 +351,11 @@
   select.ui-control {
     appearance: none;
     padding-inline-end: var(--ui-space-8);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%235e6269' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-position: right 10px center;
-    background-size: 16px 16px;
+    background-image:
+      linear-gradient(45deg, transparent 42%, var(--ui-muted) 43% 57%, transparent 58%),
+      linear-gradient(-45deg, transparent 42%, var(--ui-muted) 43% 57%, transparent 58%);
+    background-position: right 16px center, right 10px center;
+    background-size: 6px 6px;
     background-repeat: no-repeat;
   }
   @media (forced-colors: active) {
@@ -428,7 +436,7 @@
     max-height: calc(100dvh - 2 * var(--ui-dialog-gutter));
   }
   .ui-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
-  .ui-dialog::backdrop { background: rgb(23 24 26 / 20%); }
+  .ui-dialog::backdrop { background: var(--ui-modal-backdrop); }
   .ui-dialog-header {
     display: flex;
     align-items: center;
