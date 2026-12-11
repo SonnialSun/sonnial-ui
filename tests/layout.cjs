@@ -30,6 +30,22 @@ async function verifyLayout() {
       assert.equal(desktop.content, shellWidth - 2 * 24 - 224 - 32, `右侧内容宽度 @ ${width}px`);
       assert.equal(desktop.overflow, false, `页面横向溢出 @ ${width}px`);
     }
+    for (const [width, columns] of [[320, 1], [800, 1], [1280, 2], [1920, 3]]) {
+      await page.setViewportSize({width, height: 820});
+      await page.goto(new URL('structure.html', base).href);
+      const grid = await page.locator('.ui-grid--wide[data-media-card-demo]').evaluate(grid => {
+        const cards = [...grid.children];
+        const rect = element => element.getBoundingClientRect();
+        const firstRow = cards.filter(card => rect(card).top === rect(cards[0]).top);
+        return {
+          columns: firstRow.length,
+          gap: getComputedStyle(grid).columnGap,
+          cards: cards.length,
+          overflow: grid.scrollWidth > grid.clientWidth,
+        };
+      });
+      assert.deepEqual(grid, {columns, gap: '12px', cards: 4, overflow: false}, `图片卡片换列 @ ${width}px`);
+    }
     for (const width of [1280, 390, 320]) {
       await page.setViewportSize({width, height: 820});
       await page.goto(base);
@@ -105,7 +121,7 @@ async function verifyLayout() {
       assert.ok(geometry.alignment < 0.5, `收起按钮文字与箭头对齐 @ ${width}px`);
       assert.deepEqual(geometry.border, ['1px', geometry.border[2], geometry.border[2]], `选中边框 @ ${width}px`);
       assert.equal(geometry.selectedBackground, 'rgb(255, 255, 255)', `独立卡片选中背景 @ ${width}px`);
-      assert.deepEqual(geometry.mediaCards, Array.from({length: 4}, () => [true, true, true, true, '4px', '4px', 12, 12, width === 1280 ? 12 : null, 202, '定位']),
+      assert.deepEqual(geometry.mediaCards, Array.from({length: 6}, () => [true, true, true, true, '4px', '4px', 12, 12, width === 1280 ? 12 : null, 202, '定位']),
         `图片卡片布局及图文按钮间距 @ ${width}px`);
       assert.equal(geometry.overflow, false, `框架与容器横向溢出 @ ${width}px`);
       await panel.press('Enter');

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>基础样式 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=wide-shell">
-  <link rel="stylesheet" href="catalog.css?v=card-deck">
+  <link rel="stylesheet" href="ui.css?v=content-grid">
+  <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -31,7 +31,7 @@
           <div class="ui-subsection">
             <h3 class="ui-subsection-title">三个基色</h3>
             <div class="ui-subsection-content ui-stack">
-              <ul class="swatches ui-panel-grid">
+              <ul class="swatches ui-grid ui-grid--compact">
                 <li class="ui-panel"><span class="swatch surface-white"></span>白色 <code>#FFFFFF</code></li>
                 <li class="ui-panel"><span class="swatch ink"></span>正文深色 <code>#17181A</code></li>
                 <li class="ui-panel"><span class="swatch warning"></span>警示与错误 <code>#FC4B24</code></li>
@@ -42,7 +42,7 @@
             <h3 class="ui-subsection-title">派生实色</h3>
             <div class="ui-subsection-content ui-stack">
               <p class="ui-body-description">白色与正文深色按比例混合，得到不透明的实色。</p>
-              <ul class="swatches ui-panel-grid">
+              <ul class="swatches ui-grid ui-grid--compact">
                 <li class="ui-panel"><span class="swatch stack-middle"></span>堆叠中层 <code>深色 4%</code></li>
                 <li class="ui-panel"><span class="swatch canvas"></span>画布／堆叠后层 <code>深色 8%</code></li>
                 <li class="ui-panel"><span class="swatch line"></span>边线 <code>深色 19%</code></li>
@@ -55,7 +55,7 @@
           <div class="ui-subsection">
             <h3 class="ui-subsection-title">透明表面与边缘</h3>
             <div class="ui-subsection-content ui-stack">
-              <ul class="swatches ui-panel-grid">
+              <ul class="swatches ui-grid ui-grid--compact">
                 <li class="ui-panel"><span class="swatch glass"></span>玻璃面板 <code>白 · 24%</code></li>
                 <li class="ui-panel"><span class="swatch glass-sidebar"></span>侧栏玻璃 <code>白 · 36%</code></li>
                 <li class="ui-panel"><span class="swatch glass-edge"></span>玻璃边缘 <code>白 · 48%</code></li>
@@ -84,7 +84,7 @@
         <div class="ui-flow ui-section-content">
           <div class="ui-subsection">
             <h3 class="ui-subsection-title">薄玻璃与实色表面</h3>
-            <div class="material-board ui-subsection-content">
+            <div class="material-board ui-grid ui-subsection-content">
               <div class="ui-panel material-panel">
                 <h4 class="ui-panel-title">薄玻璃面板</h4>
                 <p class="ui-body-description">半透明白底、白边、内侧高光与外投影。</p>
@@ -138,7 +138,7 @@
       </section>
       <section class="ui-section" aria-labelledby="icons">
         <h2 class="ui-section-title" id="icons">基础图标</h2>
-        <ul class="icon-list ui-section-content">
+        <ul class="icon-list ui-grid ui-grid--compact ui-section-content">
           <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg> <span>展开／向下翻卡</span></li>
           <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-right"/></svg> <span>前往／向右翻卡</span></li>
           <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#arrow-left"/></svg> <span>返回</span></li>

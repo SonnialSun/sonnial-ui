@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=wide-shell">
-  <link rel="stylesheet" href="catalog.css?v=card-layout">
+  <link rel="stylesheet" href="ui.css?v=content-grid">
+  <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -30,7 +30,7 @@
     <div class="catalog-content ui-flow">
       <section class="ui-section">
         <h2 class="ui-section-title">页面结构</h2>
-        <ul class="layout-rules ui-section-content">
+        <ul class="layout-rules ui-section-content ui-reading">
           <li>桌面从 800 px 起分为左侧导航和右侧内容。800 至 1920 px 时，页面框架随视口伸缩，右侧内容区占满侧栏、列间距和外边距之外的可用宽度。超过 1920 px 时，框架以 1920 px 为上限居中。224 px 的侧栏面板容纳站点名称和纵向主菜单，列间距为 32 px。右侧只有标题下方的正文滚动，页面主标题始终可见。正文滚动区左右各留 24 px，为投影和焦点轮廓留出空间；滚动条位于留白之外。页标题与正文共用左对齐线。</li>
           <li>窄屏用单列。站点名称与主菜单直接放在底色上，主菜单项等宽横排，空间不足时换行。主内容跟在菜单下方。</li>
           <li>站点名称用于识别产品。每个内容页有一个独立地址和一个页面主标题；需要说明页面用途时，在主标题下加副标题。</li>
@@ -38,7 +38,7 @@
       </section>
       <section class="ui-section">
         <h2 class="ui-section-title">下钻导航</h2>
-        <ul class="layout-rules ui-section-content">
+        <ul class="layout-rules ui-section-content ui-reading">
           <li>进入只有一个明确父页的子页时，返回入口放在内容区主标题左侧，使用无底色左箭头。左侧分组主菜单用于切换主要页面，并高亮当前页。</li>
           <li>返回入口指向实际父页。直接打开子页链接时，也可以回到正确的上一级。</li>
           <li>当页面有多级祖先，而且用户需要辨认路径或跳回不同祖先时，使用主标题上方的面包屑。面包屑的祖先可点击，当前页用普通文字。</li>
@@ -64,15 +64,39 @@
       </section>
       <section class="ui-section">
         <h2 class="ui-section-title">内容容器</h2>
-        <ul class="layout-rules ui-section-content">
+        <ul class="layout-rules ui-section-content ui-reading">
           <li>页面标题与内容分组标题可直接放在底色上。筛选、设置或需要持续可见的一组内容可放在面板中。</li>
-          <li>面板统一包住一组内容，默认四周各留 24 px；内部列表用普通行。需要宫格时，让面板并列并在窄屏回流。</li>
+          <li>面板统一包住一组内容，默认四周各留 24 px；内部列表用普通行。独立面板需要并列时，用公共网格按容器宽度换列。</li>
           <li>面板自己的标题使用内容一级标题的字号（18 px），标题栏不加分隔线。按需阅读的历史、说明等可使用折叠分组；关闭状态仍保留标题和操作提示。留在当前任务中的轻量设置用可展开面板；需要独立操作的设置用响应式对话框，移动端居中，桌面端从右侧打开。对话框标题与正文使用同一条左对齐线，正文按并列主题使用一级标题。只有主题本身需要细分时才使用二级标题。</li>
         </ul>
       </section>
+      <section class="ui-section" aria-labelledby="columns">
+        <h2 class="ui-section-title" id="columns">通栏与自适应分列</h2>
+        <div class="ui-section-content ui-flow">
+          <div class="ui-subsection">
+            <h3 class="ui-subsection-title">通栏用于连续内容</h3>
+            <p class="ui-subsection-content ui-reading">页面标题、分组标题、表格、按时间或步骤阅读的列表，以及需要一起操作的筛选和表单，占据所在内容区的一整行。长说明保持单列，文字行长最多约 42 个汉字。宽表格在自己的容器内横向滚动。</p>
+          </div>
+          <div class="ui-subsection">
+            <h3 class="ui-subsection-title">分列用于独立条目</h3>
+            <p class="ui-subsection-content ui-reading">色板、图标、摘要、模板入口和目的地卡片可并列浏览。分组标题始终在网格上方，条目按原顺序从左到右再换行。需要连贯阅读的时间线保留列表。</p>
+          </div>
+          <div class="ui-subsection">
+            <h3 class="ui-subsection-title">按容器宽度换列</h3>
+            <div class="ui-subsection-content ui-stack ui-reading">
+              <p>共用 12 px 列间距。容器能容纳下一列及间距时就增加一列，可用宽度低于单列最小宽度时收成一列。留在同一行的列等宽，共享同一套列线。</p>
+              <ul class="layout-rules">
+                <li><code>ui-grid ui-grid--compact</code> 最小列宽 144 px，适用于色板和图标。</li>
+                <li><code>ui-grid</code> 最小列宽 250 px，适用于摘要、模板入口和材质对照。</li>
+                <li><code>ui-grid ui-grid--wide</code> 最小列宽 442 px，适用于带图、文字和操作的卡片。容器宽度达到 896 px 排两列，达到 1350 px 排三列。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="ui-section">
         <h2 class="ui-section-title">对齐与窄屏</h2>
-        <ul class="layout-rules ui-section-content">
+        <ul class="layout-rules ui-section-content ui-reading">
           <li>主标题、内容标题、分隔线和容器外缘共用左边界。面板内由面板提供一次内边距。</li>
           <li>卡片标题用 18 px，副标题用 13 px 辅助文字色，正文用 14 px。标题与副标题留 4 px，标题组与正文留 8 px。选中时以 1 px 正文深色替换原边框。</li>
           <li>表单标签和控件用公共字段 <code>ui-field</code> 纵向排列，两者间距为 4 px，再组织字段之间的间距。图文按钮的图标与文字留 4 px，按钮组可换行；长标题和正文要自然换行。</li>
