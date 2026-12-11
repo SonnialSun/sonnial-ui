@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>基础样式 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=kana-button">
-  <link rel="stylesheet" href="catalog.css?v=kana-button">
+  <link rel="stylesheet" href="ui.css?v=shared-material">
+  <link rel="stylesheet" href="catalog.css?v=shared-material">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -57,15 +57,19 @@
     <ul class="results">
       <li class="shadow-comparison">
         <figure>
-          <div class="shadow-sample shadow-sample--default" aria-hidden="true"></div>
+          <span class="ui-button shadow-sample" data-material="default" aria-hidden="true"></span>
           <figcaption>默认阴影</figcaption>
         </figure>
         <figure>
-          <div class="shadow-sample shadow-sample--hover" aria-hidden="true"></div>
+          <span class="ui-button shadow-sample" data-material="hover" data-ui-preview="hover" aria-hidden="true"></span>
           <figcaption>Hover 阴影</figcaption>
         </figure>
         <figure>
-          <div class="shadow-sample shadow-sample--selected" aria-hidden="true"></div>
+          <span class="ui-button shadow-sample" data-material="selected" aria-pressed="true" aria-hidden="true"></span>
+          <figcaption>选中态阴影</figcaption>
+        </figure>
+        <figure>
+          <span class="ui-button shadow-sample" data-material="selected-hover" aria-pressed="true" data-ui-preview="hover" aria-hidden="true"></span>
           <figcaption>选中态 Hover 阴影</figcaption>
         </figure>
       </li>

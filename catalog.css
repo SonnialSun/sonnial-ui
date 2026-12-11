@@ -46,7 +46,5 @@ summary { cursor: pointer; }
 .shadow-comparison { display: flex; flex-wrap: wrap; gap: var(--ui-space-4) var(--ui-space-6); padding-block: var(--ui-space-2); }
 .shadow-comparison figure { width: 112px; margin: 0; text-align: center; }
 .shadow-comparison figcaption { margin-top: var(--ui-space-2); }
-.shadow-sample { height: var(--ui-control-height); border: 1px solid var(--ui-button-edge); border-radius: var(--ui-radius-control); }
-.shadow-sample--default { background: var(--ui-control-rest); box-shadow: var(--ui-shadow-control); }
-.shadow-sample--hover { background: var(--ui-hover-white); box-shadow: var(--ui-shadow-hover); }
-.shadow-sample--selected { background: var(--ui-selected-hover); border-color: transparent; box-shadow: var(--ui-shadow-selected-hover); }
+
+.shadow-sample { display: block; pointer-events: none; }

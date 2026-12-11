@@ -12,6 +12,7 @@
     --ui-button-edge: #fffd;
     --ui-hover-white: #fff;
     --ui-shadow-hover: 0 6px 18px rgb(36 42 52 / 16%);
+    --ui-shadow-selected: 0 4px 13px rgb(20 22 27 / 16%);
     --ui-shadow-selected-hover: 0 8px 21px rgb(20 22 27 / 24%);
     --ui-selected-hover: linear-gradient(#35363a, #242528);
     --ui-shadow-control: 0 4px 13px rgb(52 70 89 / 8.6%), inset 0 1px 1px rgb(255 255 255 / 75%);
@@ -208,6 +209,18 @@
     background: var(--ui-selected);
     border-color: transparent;
   }
+  .ui-button:is(.ui-button--primary, [aria-pressed="true"]) {
+    box-shadow: var(--ui-shadow-selected);
+  }
+  .ui-button:not(:disabled, .ui-button--text, .ui-icon-button--bare):is(:hover, [data-ui-preview="hover"]) {
+    background-color: var(--ui-hover-white);
+    box-shadow: var(--ui-shadow-hover);
+  }
+  .ui-button:is(.ui-button--primary, [aria-pressed="true"]):not(:disabled, .ui-button--text, .ui-icon-button--bare):is(:hover, [data-ui-preview="hover"]) {
+    background: var(--ui-selected-hover);
+    color: var(--ui-selected-text);
+    box-shadow: var(--ui-shadow-selected-hover);
+  }
   .ui-button.ui-icon-button {
     display: inline-grid;
     place-items: center;
@@ -227,7 +240,6 @@
   .ui-button--text { padding-inline: 0; }
   .ui-button:is(.ui-button--text, .ui-icon-button--bare):focus-visible { color: var(--ui-text); }
   @media (hover: hover) {
-    .ui-button:not(:disabled, .ui-button--text, .ui-icon-button--bare):hover,
     .ui-choice:hover > input:not(:disabled) + span,
     .ui-control:not(:disabled, [readonly]):hover,
     .ui-page-menu a:not([aria-current]):hover {
@@ -236,7 +248,6 @@
     }
     .ui-button:not(:disabled, .ui-button--text, .ui-icon-button--bare):hover,
     .ui-choice:hover > input:not(:disabled) + span { transform: translateY(-1px); }
-    .ui-button:is(.ui-button--primary, [aria-pressed="true"]):not(:disabled, .ui-button--text, .ui-icon-button--bare):hover,
     .ui-choice:hover > input:checked:not(:disabled) + span,
     .ui-page-menu a[aria-current]:hover {
       background: var(--ui-selected-hover);
