@@ -261,11 +261,17 @@
   .ui-card-body > p { margin: 0; }
   .ui-card-body > .ui-label { justify-self: start; }
   .ui-card--media {
+    container-type: inline-size;
+    padding: var(--ui-space-3);
+  }
+  .ui-card-grid--media { grid-template-columns: repeat(auto-fit, minmax(min(100%, 442px), 1fr)); }
+  .ui-card-media-layout {
     display: grid;
-    grid-template-columns: minmax(0, min(32%, 116px)) minmax(0, 1fr);
     gap: var(--ui-space-3);
     align-items: center;
-    padding: var(--ui-space-3);
+  }
+  @container (min-width: 416px) {
+    .ui-card-media-layout { grid-template-columns: min(50%, 224px) minmax(0, 1fr); }
   }
   .ui-card-image {
     display: block;

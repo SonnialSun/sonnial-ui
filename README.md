@@ -60,7 +60,7 @@
 
 面板使用 `ui-panel` 和 `ui-panel-header`。可伸展面板在标题栏右端放置 `ui-panel-toggle`，通过 `aria-controls` 指向带 `ui-panel-body` 的正文，并加载 `ui-panel.js`。面板容器本身没有悬停材质。
 
-卡片使用 `ui-card`。跳转使用链接，就地操作使用按钮。带字段与单一查看入口的摘要用 `ui-card--actionable` 和 `ui-card-action`，卡片其余区域共享同一个链接。独立卡片无需外层容器。列表与宫格分别使用 `ui-card-list` 和 `ui-card-grid`，带侧图用 `ui-card--media`。图片区保持正方形，右侧标题栏放类型标签，描述之后使用 `ui-card-footer`，左侧为图文操作，右侧为详情。定位按钮 `ui-card-locate` 的 `aria-pressed` 为 true 时，图片卡片以白底和原位置的 1 px 深色边框表示选中。
+卡片使用 `ui-card`。跳转使用链接，就地操作使用按钮。带字段与单一查看入口的摘要用 `ui-card--actionable` 和 `ui-card-action`，卡片其余区域共享同一个链接。独立卡片无需外层容器。列表与宫格分别使用 `ui-card-list` 和 `ui-card-grid`，带侧图用 `ui-card--media`。图片区与内容放在 `ui-card-media-layout` 中。图片保持正方形，四周复用 12 px 内边距，宽卡左右排列，窄卡改为图上文下。标题栏放类型标签，描述之后使用 `ui-card-footer`，左侧为图文操作，右侧为详情。定位按钮 `ui-card-locate` 的 `aria-pressed` 为 true 时，图片卡片以白底和原位置的 1 px 深色边框表示选中。
 
 卡片堆叠使用 `ui-card-stack`、`ui-card-stack-front` 与 `ui-card-stack.js`。用 `ui-card-deck` 将卡片堆叠和翻页控件成组。横向翻页控件在卡片下方居中，距卡片 4 px。纵向使用 `ui-card-deck--vertical`，翻页控件在右侧纵向排列；日语模板另外使用圆形发音按钮。
 
