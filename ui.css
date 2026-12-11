@@ -8,12 +8,13 @@
     --ui-surface: #fff;
     --ui-glass: rgb(255 255 255 / 24%);
     --ui-edge: rgb(255 255 255 / 48%);
-    --ui-control-rest: #f7f8fa;
+    --ui-control-rest: rgb(255 255 255 / 57%);
+    --ui-button-edge: #fffd;
     --ui-hover-white: #fff;
     --ui-shadow-hover: 0 6px 18px rgb(36 42 52 / 16%);
     --ui-shadow-selected-hover: 0 8px 21px rgb(20 22 27 / 24%);
     --ui-selected-hover: linear-gradient(#35363a, #242528);
-    --ui-shadow-control: 0 1px 2px rgb(36 42 52 / 7%);
+    --ui-shadow-control: 0 4px 13px rgb(52 70 89 / 8.6%), inset 0 1px 1px rgb(255 255 255 / 75%);
     --ui-shadow-panel: inset 0 1px 1px rgb(255 255 255 / 75%), 0 8px 24px rgb(36 42 52 / 10%);
     --ui-selected: linear-gradient(#26272a, #1b1c1f);
     --ui-selected-text: #f5f6f8;
@@ -198,7 +199,10 @@
   .ui-button:where(:not(:disabled, .ui-button--text, .ui-icon-button--bare)), .ui-control { box-shadow: var(--ui-shadow-control); }
   .ui-button, .ui-choice > span { cursor: pointer; }
   .ui-button:disabled { opacity: .5; cursor: default; }
-  .ui-button:where(:not(.ui-button--text, .ui-icon-button--bare)) { background: var(--ui-control-rest); }
+  .ui-button:where(:not(.ui-button--text, .ui-icon-button--bare)) {
+    background: var(--ui-control-rest);
+    border-color: var(--ui-button-edge);
+  }
   .ui-button--primary, .ui-button[aria-pressed="true"], .ui-choice input:checked + span {
     color: var(--ui-selected-text);
     background: var(--ui-selected);
