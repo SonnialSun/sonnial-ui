@@ -42,7 +42,7 @@ async function main() {
     assert.notEqual(samples['selected-hover'].shadow, samples.selected.shadow);
 
     for (const selector of ['.ui-button--text', '.ui-icon-button--bare']) {
-      const button = page.locator(selector);
+      const button = page.locator(selector).first();
       const before = await material(button);
       await button.hover();
       const after = await material(button);

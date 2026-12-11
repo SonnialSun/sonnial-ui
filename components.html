@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>基础组件 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=shared-material">
-  <link rel="stylesheet" href="catalog.css?v=shared-material">
+  <link rel="stylesheet" href="ui.css?v=control-states">
+  <link rel="stylesheet" href="catalog.css?v=control-states">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -59,11 +59,17 @@
     </ul>
     <div class="specimen">
     <h2 class="ui-section-title">按钮</h2>
+    <h3 class="ui-subsection-title">带底色按钮</h3>
     <div class="row">
       <button class="ui-button" type="button" data-demo>默认按钮</button>
+      <button class="ui-button ui-button--with-icon" type="button" data-demo><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#edit"/></svg><span>编辑</span></button>
       <button class="ui-button" type="button" aria-pressed="true" data-demo>选中按钮</button>
-      <button class="ui-button ui-button--text" type="button" data-demo>纯文字按钮</button>
       <button class="ui-button" type="button" disabled>禁用按钮</button>
+    </div>
+    <h3 class="ui-subsection-title">无底色图文按钮</h3>
+    <div class="row">
+      <button class="ui-button ui-button--text ui-button--with-icon" type="button" data-demo><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#edit"/></svg><span>编辑</span></button>
+      <button class="ui-button ui-button--text ui-button--with-icon" type="button" data-demo><span>展开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></button>
     </div>
     <p id="button-status" role="status">可用 Tab 检查键盘焦点。</p>
     </div>
@@ -101,6 +107,7 @@
       <span class="ui-label">默认</span>
       <span class="ui-label" data-tone="strong">强调</span>
       <span class="ui-label" data-tone="warning">警示</span>
+      <span class="ui-label" data-tone="warning-strong">强警示</span>
     </div>
     </div>
     <div class="specimen">

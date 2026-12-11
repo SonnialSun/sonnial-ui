@@ -46,7 +46,7 @@
 }
 @layer ui-components {
   .shared-ui *, .shared-ui *::before, .shared-ui *::after { box-sizing: border-box; }
-  .shared-ui :focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 3px; }
+  .shared-ui :focus-visible { outline: 2px solid var(--ui-focus); outline-offset: -3px; }
   .ui-page-shell {
     display: grid;
     gap: var(--ui-space-3);
@@ -221,6 +221,13 @@
     color: var(--ui-selected-text);
     box-shadow: var(--ui-shadow-selected-hover);
   }
+  .ui-button--with-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-2);
+  }
+  .ui-button--with-icon .ui-icon { width: 16px; height: 16px; }
   .ui-button.ui-icon-button {
     display: inline-grid;
     place-items: center;
@@ -313,10 +320,17 @@
   @media (forced-colors: active) {
     select.ui-control { appearance: auto; background-image: none; }
   }
+  .ui-control:focus:not(:focus-visible) { outline: none; }
   .ui-control[aria-invalid="true"] { border-color: var(--ui-warning); }
   .ui-error { color: var(--ui-warning); }
   .ui-label {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 4.5em;
+    min-block-size: 24px;
+    line-height: 1.25;
+    white-space: nowrap;
     padding: 0 var(--ui-space-2);
     border: 1px solid var(--ui-line);
     border-radius: var(--ui-radius-label);
@@ -329,8 +343,13 @@
     color: var(--ui-selected-text);
   }
   .ui-label[data-tone="warning"] { color: var(--ui-warning); border-color: var(--ui-warning); }
+  .ui-label[data-tone="warning-strong"] {
+    color: var(--ui-text);
+    background: var(--ui-warning);
+    border-color: var(--ui-warning);
+  }
   .ui-choice { position: relative; display: inline-grid; }
   .ui-choice > span { display: grid; place-items: center; }
   .ui-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .ui-choice input:focus-visible + span { outline: 2px solid var(--ui-focus); outline-offset: 3px; }
+  .ui-choice input:focus-visible + span { outline: 2px solid var(--ui-focus); outline-offset: -3px; }
 }
