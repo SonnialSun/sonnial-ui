@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>基础组件 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=page-layout">
-  <link rel="stylesheet" href="catalog.css?v=page-layout">
+  <link rel="stylesheet" href="ui.css?v=scroll-choice">
+  <link rel="stylesheet" href="catalog.css?v=scroll-choice">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -53,6 +53,12 @@
           <div class="ui-disclosure-body">往期归档的记录按日期排列。</div>
         </details>
       </div>
+    </div>
+    <div class="ui-section-content">
+    <details class="ui-disclosure">
+      <summary class="ui-section-title"><strong>可展开内容分组</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
+      <div class="ui-disclosure-body">适合阅读区的说明、历史或补充信息。</div>
+    </details>
     </div>
     </section>
     <section class="ui-section">
@@ -111,6 +117,10 @@
       <div class="ui-panel">并列面板一</div>
       <div class="ui-panel">并列面板二</div>
     </div>
+    <details class="ui-panel ui-disclosure">
+      <summary><strong>可展开面板</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
+      <div class="ui-disclosure-body">适合筛选条件或设置。收起后保留面板标题。</div>
+    </details>
     </div>
     </section>
     <section class="ui-section">
@@ -122,19 +132,6 @@
       <span class="ui-label" data-tone="warning">警示</span>
       <span class="ui-label" data-tone="warning-strong">强警示</span>
     </div>
-    </div>
-    </section>
-    <section class="ui-section">
-    <h2 class="ui-section-title">可展开容器</h2>
-    <div class="specimen ui-section-content">
-    <details class="ui-panel ui-disclosure">
-      <summary><strong>可展开面板</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
-      <div class="ui-disclosure-body">适合筛选条件或设置。收起后保留面板标题。</div>
-    </details>
-    <details class="ui-disclosure">
-      <summary class="ui-section-title"><strong>可展开内容分组</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
-      <div class="ui-disclosure-body">适合阅读区的说明、历史或补充信息。</div>
-    </details>
     </div>
     </section>
   </div>

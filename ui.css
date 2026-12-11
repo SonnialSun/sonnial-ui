@@ -34,6 +34,7 @@
     --ui-type-section: 18px;
     --ui-type-subsection: 14px;
     --ui-type-body: 14px;
+    --ui-scroll-inline-inset: var(--ui-space-6);
     --ui-gap-section: var(--ui-space-8);
     --ui-gap-subsection: var(--ui-space-6);
     --ui-gap-section-content: var(--ui-space-3);
@@ -107,11 +108,12 @@
       height: calc(100dvh - 2 * var(--ui-space-4));
       padding-block-start: var(--ui-space-4);
     }
+    .ui-page-content > .ui-page-heading { padding-inline: var(--ui-scroll-inline-inset); }
     .ui-page-body {
       min-height: 0;
       overflow-y: auto;
       scrollbar-gutter: stable;
-      padding-inline-end: var(--ui-space-1);
+      padding-inline: var(--ui-scroll-inline-inset);
       padding-block-end: var(--ui-space-6);
     }
     .ui-page-sidebar {
@@ -214,26 +216,28 @@
     padding: var(--ui-space-2) var(--ui-space-3);
     font: inherit;
   }
-  .ui-button:where(:not(:disabled, .ui-button--text, .ui-icon-button--bare)), .ui-control { box-shadow: var(--ui-shadow-control); }
+  .ui-button:where(:not(:disabled, .ui-button--text, .ui-icon-button--bare)),
+  .ui-choice > :where(input:not(:disabled)) + span,
+  .ui-control { box-shadow: var(--ui-shadow-control); }
   .ui-button, .ui-choice > span { cursor: pointer; }
   .ui-button:disabled { opacity: .5; cursor: default; }
-  .ui-button:where(:not(.ui-button--text, .ui-icon-button--bare)) {
+  .ui-button:where(:not(.ui-button--text, .ui-icon-button--bare)), .ui-choice > span {
     background: var(--ui-control-rest);
     border-color: var(--ui-button-edge);
   }
-  .ui-button--primary, .ui-button[aria-pressed="true"], .ui-choice input:checked + span {
+  .ui-button:is(.ui-button--primary, [aria-pressed="true"]), .ui-choice input:checked + span {
     color: var(--ui-selected-text);
     background: var(--ui-selected);
     border-color: transparent;
-  }
-  .ui-button:is(.ui-button--primary, [aria-pressed="true"]) {
     box-shadow: var(--ui-shadow-selected);
   }
-  .ui-button:not(:disabled, .ui-button--text, .ui-icon-button--bare):is(:hover, [data-ui-preview="hover"]) {
+  .ui-button:not(:disabled, .ui-button--text, .ui-icon-button--bare):is(:hover, [data-ui-preview="hover"]),
+  .ui-choice:hover > input:not(:disabled) + span {
     background-color: var(--ui-hover-white);
     box-shadow: var(--ui-shadow-hover);
   }
-  .ui-button:is(.ui-button--primary, [aria-pressed="true"]):not(:disabled, .ui-button--text, .ui-icon-button--bare):is(:hover, [data-ui-preview="hover"]) {
+  .ui-button:is(.ui-button--primary, [aria-pressed="true"]):not(:disabled, .ui-button--text, .ui-icon-button--bare):is(:hover, [data-ui-preview="hover"]),
+  .ui-choice:hover > input:checked:not(:disabled) + span {
     background: var(--ui-selected-hover);
     color: var(--ui-selected-text);
     box-shadow: var(--ui-shadow-selected-hover);
@@ -265,7 +269,6 @@
   .ui-button--text { padding-inline: 0; }
   .ui-button:is(.ui-button--text, .ui-icon-button--bare):focus-visible { color: var(--ui-text); }
   @media (hover: hover) {
-    .ui-choice:hover > input:not(:disabled) + span,
     .ui-control:not(:disabled, [readonly]):hover,
     .ui-page-menu a:not([aria-current]):hover {
       background-color: var(--ui-hover-white);
@@ -273,7 +276,6 @@
     }
     .ui-button:not(:disabled, .ui-button--text, .ui-icon-button--bare):hover,
     .ui-choice:hover > input:not(:disabled) + span { transform: translateY(-1px); }
-    .ui-choice:hover > input:checked:not(:disabled) + span,
     .ui-page-menu a[aria-current]:hover {
       background: var(--ui-selected-hover);
       color: var(--ui-selected-text);
@@ -285,7 +287,7 @@
   @media (hover: hover) and (min-width: 800px) {
     .ui-page-menu a:not([aria-current]):hover { background: var(--ui-glass); box-shadow: none; }
   }
-  .ui-button:not(:disabled):active { transform: none; }
+  .ui-button:not(:disabled):active, .ui-choice:active > input:not(:disabled) + span { transform: none; }
   .ui-disclosure > summary {
     display: flex;
     align-items: center;
@@ -345,7 +347,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-inline-size: 4.5em;
     min-block-size: 24px;
     line-height: 1.25;
     white-space: nowrap;
@@ -368,6 +369,7 @@
   }
   .ui-choice { position: relative; display: inline-grid; }
   .ui-choice > span { display: grid; place-items: center; }
+  .ui-choice > input:disabled + span { opacity: .5; cursor: default; }
   .ui-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .shared-ui .ui-choice input:focus-visible { outline: none; }
 }
