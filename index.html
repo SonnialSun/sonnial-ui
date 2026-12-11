@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>基础样式 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=three-base-colors">
-  <link rel="stylesheet" href="catalog.css?v=three-base-colors">
+  <link rel="stylesheet" href="ui.css?v=layout-spacing">
+  <link rel="stylesheet" href="catalog.css?v=layout-spacing">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -30,34 +30,40 @@
         <div class="ui-section-content ui-flow">
           <div class="ui-subsection">
             <h3 class="ui-subsection-title">三个基色</h3>
-            <ul class="swatches ui-panel-grid ui-subsection-content">
-              <li class="ui-panel"><span class="swatch surface-white"></span>白色 <code>#FFFFFF</code></li>
-              <li class="ui-panel"><span class="swatch ink"></span>正文深色 <code>#17181A</code></li>
-              <li class="ui-panel"><span class="swatch warning"></span>警示与错误 <code>#FC4B24</code></li>
-            </ul>
+            <div class="ui-subsection-content ui-stack">
+              <ul class="swatches ui-panel-grid">
+                <li class="ui-panel"><span class="swatch surface-white"></span>白色 <code>#FFFFFF</code></li>
+                <li class="ui-panel"><span class="swatch ink"></span>正文深色 <code>#17181A</code></li>
+                <li class="ui-panel"><span class="swatch warning"></span>警示与错误 <code>#FC4B24</code></li>
+              </ul>
+            </div>
           </div>
           <div class="ui-subsection">
             <h3 class="ui-subsection-title">派生实色</h3>
-            <p class="ui-description ui-body-description ui-subsection-content">白色与正文深色按比例混合，得到不透明的实色。</p>
-            <ul class="swatches ui-panel-grid ui-subsection-content">
-              <li class="ui-panel"><span class="swatch canvas"></span>画布／堆叠中层 <code>深色 8%</code></li>
-              <li class="ui-panel"><span class="swatch line"></span>边线／堆叠后层 <code>深色 19%</code></li>
-              <li class="ui-panel"><span class="swatch muted-color"></span>辅助文字 <code>深色 68%</code></li>
-              <li class="ui-panel"><span class="swatch selected"></span>选中后悬停 <code>深色 88%</code></li>
-              <li class="ui-panel"><span class="swatch ink"></span>选中底色 <code>深色 100%</code></li>
-            </ul>
+            <div class="ui-subsection-content ui-stack">
+              <p class="ui-body-description">白色与正文深色按比例混合，得到不透明的实色。</p>
+              <ul class="swatches ui-panel-grid">
+                <li class="ui-panel"><span class="swatch canvas"></span>画布／堆叠中层 <code>深色 8%</code></li>
+                <li class="ui-panel"><span class="swatch line"></span>边线／堆叠后层 <code>深色 19%</code></li>
+                <li class="ui-panel"><span class="swatch muted-color"></span>辅助文字 <code>深色 68%</code></li>
+                <li class="ui-panel"><span class="swatch selected"></span>选中后悬停 <code>深色 88%</code></li>
+                <li class="ui-panel"><span class="swatch ink"></span>选中底色 <code>深色 100%</code></li>
+              </ul>
+            </div>
           </div>
           <div class="ui-subsection">
             <h3 class="ui-subsection-title">透明表面与边缘</h3>
-            <ul class="swatches ui-panel-grid ui-subsection-content">
-              <li class="ui-panel"><span class="swatch glass"></span>玻璃面板 <code>白 · 24%</code></li>
-              <li class="ui-panel"><span class="swatch glass-sidebar"></span>侧栏玻璃 <code>白 · 36%</code></li>
-              <li class="ui-panel"><span class="swatch glass-edge"></span>玻璃边缘 <code>白 · 48%</code></li>
-              <li class="ui-panel"><span class="swatch button-rest"></span>浅色按钮底色 <code>白 · 57%</code></li>
-              <li class="ui-panel"><span class="swatch material-highlight"></span>内侧高光 <code>白 · 75%</code></li>
-              <li class="ui-panel"><span class="swatch button-edge"></span>浅色按钮边缘 <code>白 · 86.7%</code></li>
-              <li class="ui-panel"><span class="swatch modal-backdrop"></span>弹窗遮罩 <code>深色 · 20%</code></li>
-            </ul>
+            <div class="ui-subsection-content ui-stack">
+              <ul class="swatches ui-panel-grid">
+                <li class="ui-panel"><span class="swatch glass"></span>玻璃面板 <code>白 · 24%</code></li>
+                <li class="ui-panel"><span class="swatch glass-sidebar"></span>侧栏玻璃 <code>白 · 36%</code></li>
+                <li class="ui-panel"><span class="swatch glass-edge"></span>玻璃边缘 <code>白 · 48%</code></li>
+                <li class="ui-panel"><span class="swatch button-rest"></span>浅色按钮底色 <code>白 · 57%</code></li>
+                <li class="ui-panel"><span class="swatch material-highlight"></span>内侧高光 <code>白 · 75%</code></li>
+                <li class="ui-panel"><span class="swatch button-edge"></span>浅色按钮边缘 <code>白 · 86.7%</code></li>
+                <li class="ui-panel"><span class="swatch modal-backdrop"></span>弹窗遮罩 <code>深色 · 20%</code></li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -141,11 +147,11 @@
           <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#info"/></svg> <span>信息</span></li>
           <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#edit"/></svg> <span>编辑</span></li>
           <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#location"/></svg> <span>地点</span></li>
-          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=three-base-colors#chevron-left"/></svg> <span>向左翻卡</span></li>
-          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=three-base-colors#chevron-up"/></svg> <span>向上翻卡</span></li>
-          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=three-base-colors#arrow-right"/></svg> <span>向右箭头</span></li>
-          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=three-base-colors#settings"/></svg> <span>设置</span></li>
-          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=three-base-colors#speaker"/></svg> <span>发音</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-left"/></svg> <span>向左翻卡</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-up"/></svg> <span>向上翻卡</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#arrow-right"/></svg> <span>向右箭头</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#settings"/></svg> <span>设置</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#speaker"/></svg> <span>发音</span></li>
         </ul>
       </section>
     </div>

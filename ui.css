@@ -335,6 +335,7 @@
   .ui-disclosure-body { padding-top: var(--ui-gap-section-content); }
   .ui-section-content { margin-block-start: var(--ui-gap-section-content); }
   .ui-subsection-content { margin-block-start: var(--ui-gap-subsection-content); }
+  .ui-subsection-content.ui-stack { gap: var(--ui-gap-subsection-content); }
   .ui-flow > .ui-section + .ui-section { margin-block-start: var(--ui-gap-section); }
   .ui-flow > .ui-subsection + .ui-subsection { margin-block-start: var(--ui-gap-subsection); }
   .ui-field { display: grid; gap: var(--ui-space-1); color: var(--ui-muted); }

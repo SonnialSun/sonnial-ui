@@ -1,0 +1,6 @@
+# Sonnial UI 布局
+
+- 生成新页面前阅读 layout.html 的「标题与间距」。复用 ui-page-heading、ui-flow、ui-section 和 ui-subsection。
+- 二级标题后只用一个 ui-subsection-content 容器。需要同时展示辅助说明和内容时，容器加 ui-stack，说明在前、内容在后。
+- 目录自己的 CSS 负责排列示例。标题和分组的间距由 ui.css 提供，禁止用目录选择器或内联样式重设这些间距。
+- 改动布局后，在 Chromium 用 1280、390 和 320 px 核对实际距离，再运行 tests/layout.cjs。脚本需安装 Playwright，并指向当前静态预览地址。
