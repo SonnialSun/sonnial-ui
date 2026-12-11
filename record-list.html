@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>记录列表 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=layout-guide">
-  <link rel="stylesheet" href="catalog.css?v=layout-guide-2">
+  <link rel="stylesheet" href="ui.css?v=page-layout">
+  <link rel="stylesheet" href="catalog.css?v=page-layout">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -20,14 +20,16 @@
       <a href="components.html"><span>基础组件</span><small>控件、标题与容器</small></a>
       <a href="examples.html"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
       <a href="templates.html" aria-current="page"><span>页面模板</span><small>可复制的完整布局</small></a>
+      <a href="layout.html"><span>布局规范</span><small>页面结构、间距与容器</small></a>
     </nav>
   </div>
   <main class="ui-page-content">
-    <a class="template-back" href="templates.html">返回页面模板</a>
     <header class="ui-page-heading">
       <h1 class="ui-page-title">记录列表</h1>
       <p class="ui-page-subtitle">适用于搜索、结果列表和按需展开的历史详情。</p>
+      <a class="template-back" href="templates.html">返回页面模板</a>
     </header>
+    <div class="ui-page-body">
     <div class="ui-flow template-flow">
       <div class="ui-section">
         <h2 class="ui-section-title">搜索与结果</h2>
@@ -44,6 +46,7 @@
         <summary class="ui-section-title"><span role="heading" aria-level="2">历史记录</span><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
         <div class="ui-disclosure-body">往期记录按归档日期排列。</div>
       </details>
+    </div>
     </div>
   </main>
 </div>

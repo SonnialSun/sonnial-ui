@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>基础组件 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=layout-guide">
-  <link rel="stylesheet" href="catalog.css?v=layout-guide-2">
+  <link rel="stylesheet" href="ui.css?v=page-layout">
+  <link rel="stylesheet" href="catalog.css?v=page-layout">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -20,28 +20,30 @@
       <a href="components.html" aria-current="page"><span>基础组件</span><small>控件、标题与容器</small></a>
       <a href="examples.html"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
       <a href="templates.html"><span>页面模板</span><small>可复制的完整布局</small></a>
+      <a href="layout.html"><span>布局规范</span><small>页面结构、间距与容器</small></a>
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">基础组件</h1></header>
-  <section class="catalog-content" id="controls" aria-label="组件展示">
-    <p class="muted">可独立复用的控件。下方展示各组件及其状态。</p>
+    <header class="ui-page-heading"><h1 class="ui-page-title">基础组件</h1><p class="ui-page-subtitle">查看可独立复用的组件与交互状态。</p></header>
+    <div class="ui-page-body">
+  <div class="catalog-content ui-flow" id="controls">
+    <section class="ui-section">
     <h2 class="ui-section-title">标题层级与内容容器</h2>
-    <div class="hierarchy-example" role="group" aria-label="标题层级示例">
+    <div class="hierarchy-example ui-section-content" role="group" aria-label="标题层级示例">
       <header class="ui-page-heading">
         <div class="ui-page-title">记录总览</div>
         <p class="ui-page-subtitle">按时间浏览已保存的记录。</p>
       </header>
       <div class="ui-flow hierarchy-body">
         <section class="ui-section">
-          <h4 class="ui-section-title">最近记录</h4>
+          <h3 class="ui-section-title">最近记录</h3>
           <div class="ui-flow ui-section-content">
             <div class="ui-subsection">
-              <h5 class="ui-subsection-title">本月新增</h5>
+              <h4 class="ui-subsection-title">本月新增</h4>
               <div class="ui-panel ui-subsection-content">体检报告、随访记录</div>
             </div>
             <div class="ui-subsection">
-              <h5 class="ui-subsection-title">待核对</h5>
+              <h4 class="ui-subsection-title">待核对</h4>
               <p class="ui-subsection-content">补充体检报告的记录日期。</p>
             </div>
           </div>
@@ -52,52 +54,68 @@
         </details>
       </div>
     </div>
-    <div class="specimen">
+    </section>
+    <section class="ui-section">
     <h2 class="ui-section-title">按钮</h2>
+    <div class="ui-flow ui-section-content">
+    <div class="ui-subsection">
     <h3 class="ui-subsection-title">带底色按钮</h3>
-    <div class="row">
+    <div class="row ui-subsection-content">
       <button class="ui-button" type="button" data-demo>默认按钮</button>
       <button class="ui-button ui-button--with-icon" type="button" data-demo><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#edit"/></svg><span>编辑</span></button>
       <button class="ui-button" type="button" aria-pressed="true" data-demo>选中按钮</button>
       <button class="ui-button" type="button" disabled>禁用按钮</button>
     </div>
+    </div>
+    <div class="ui-subsection">
     <h3 class="ui-subsection-title">无底色图文按钮</h3>
-    <div class="row">
+    <div class="row ui-subsection-content">
       <button class="ui-button ui-button--text ui-button--with-icon" type="button" data-demo><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#edit"/></svg><span>编辑</span></button>
       <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" type="button" data-demo><span>展开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></button>
     </div>
-    <p id="button-status" role="status">可用 Tab 检查键盘焦点。</p>
+    <p id="button-status" class="ui-subsection-content" role="status">可用 Tab 检查键盘焦点。</p>
     </div>
-    <div class="specimen">
+    </div>
+    </section>
+    <section class="ui-section">
     <h2 class="ui-section-title">图标按钮</h2>
+    <div class="specimen ui-section-content">
     <div class="row">
       <div><button class="ui-button ui-icon-button ui-icon-button--round" type="button" aria-label="圆形图标按钮" data-demo><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#refresh"/></svg></button> 圆形</div>
       <div><button class="ui-button ui-icon-button ui-icon-button--bare" type="button" aria-label="无底色图标按钮" data-demo><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#refresh"/></svg></button> 无边框、无底色</div>
     </div>
     </div>
-    <div class="specimen">
+    </section>
+    <section class="ui-section">
     <h2 class="ui-section-title">输入框与下拉框</h2>
+    <div class="specimen ui-section-content">
     <label class="ui-field">示例下拉框<select class="ui-control"><option>选项 A</option><option>选项 B</option></select></label>
     <label class="ui-field">输入框错误状态 <input class="ui-control" aria-invalid="true" aria-describedby="field-error"></label>
     <p id="field-error" class="ui-error">请输入名称。</p>
     </div>
-    <div class="specimen">
+    </section>
+    <section class="ui-section">
     <h2 class="ui-section-title">单选卡</h2>
+    <div class="specimen ui-section-content">
     <div class="row" role="group" aria-label="单选卡示例">
       <label class="ui-choice"><input type="radio" name="base-choice" checked><span>选项 A</span></label>
       <label class="ui-choice"><input type="radio" name="base-choice"><span>选项 B</span></label>
     </div>
     </div>
-    <div class="specimen">
+    </section>
+    <section class="ui-section">
     <h2 class="ui-section-title">面板</h2>
+    <div class="specimen ui-section-content">
     <div class="ui-panel">单独使用的面板</div>
     <div class="ui-panel-grid">
       <div class="ui-panel">并列面板一</div>
       <div class="ui-panel">并列面板二</div>
     </div>
     </div>
-    <div class="specimen">
+    </section>
+    <section class="ui-section">
     <h2 class="ui-section-title">状态标签</h2>
+    <div class="specimen ui-section-content">
     <div class="row">
       <span class="ui-label">默认</span>
       <span class="ui-label" data-tone="strong">强调</span>
@@ -105,8 +123,10 @@
       <span class="ui-label" data-tone="warning-strong">强警示</span>
     </div>
     </div>
-    <div class="specimen">
+    </section>
+    <section class="ui-section">
     <h2 class="ui-section-title">可展开容器</h2>
+    <div class="specimen ui-section-content">
     <details class="ui-panel ui-disclosure">
       <summary><strong>可展开面板</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
       <div class="ui-disclosure-body">适合筛选条件或设置。收起后保留面板标题。</div>
@@ -116,7 +136,9 @@
       <div class="ui-disclosure-body">适合阅读区的说明、历史或补充信息。</div>
     </details>
     </div>
-  </section>
+    </section>
+  </div>
+    </div>
   </main>
 </div>
 </body>

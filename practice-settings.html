@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>练习设置 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=layout-guide">
-  <link rel="stylesheet" href="catalog.css?v=layout-guide-2">
+  <link rel="stylesheet" href="ui.css?v=page-layout">
+  <link rel="stylesheet" href="catalog.css?v=page-layout">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -20,14 +20,16 @@
       <a href="components.html"><span>基础组件</span><small>控件、标题与容器</small></a>
       <a href="examples.html"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
       <a href="templates.html" aria-current="page"><span>页面模板</span><small>可复制的完整布局</small></a>
+      <a href="layout.html"><span>布局规范</span><small>页面结构、间距与容器</small></a>
     </nav>
   </div>
   <main class="ui-page-content">
-    <a class="template-back" href="templates.html">返回页面模板</a>
     <header class="ui-page-heading">
       <h1 class="ui-page-title">练习设置</h1>
       <p class="ui-page-subtitle">适用于在手机上完成一组简短的表单选择。</p>
+      <a class="template-back" href="templates.html">返回页面模板</a>
     </header>
+    <div class="ui-page-body">
     <div class="ui-flow template-flow">
       <div class="ui-section">
         <h2 class="ui-section-title">选择练习内容</h2>
@@ -42,6 +44,7 @@
         <p id="kana-status" role="status">已选平假名</p>
         </div>
       </div>
+    </div>
     </div>
   </main>
 </div>

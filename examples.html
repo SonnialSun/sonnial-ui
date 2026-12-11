@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>组合示例 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=layout-guide">
-  <link rel="stylesheet" href="catalog.css?v=layout-guide-2">
+  <link rel="stylesheet" href="ui.css?v=page-layout">
+  <link rel="stylesheet" href="catalog.css?v=page-layout">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -20,14 +20,16 @@
       <a href="components.html"><span>基础组件</span><small>控件、标题与容器</small></a>
       <a href="examples.html" aria-current="page"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
       <a href="templates.html"><span>页面模板</span><small>可复制的完整布局</small></a>
+      <a href="layout.html"><span>布局规范</span><small>页面结构、间距与容器</small></a>
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">组合示例</h1></header>
+    <header class="ui-page-heading"><h1 class="ui-page-title">组合示例</h1><p class="ui-page-subtitle">用同一套组件完成健康、旅行与日语练习的界面。</p></header>
+    <div class="ui-page-body">
   <div class="ui-flow catalog-content" id="examples">
-  <p class="muted ui-section-content">同一套基础组件放到具体任务中。用的是示例内容。</p>
   <section class="ui-section" id="health">
     <h2 class="ui-section-title">健康 · 记录筛选</h2>
+    <div class="example-content ui-section-content">
     <p class="muted">复用 输入框、面板、状态标签</p>
     <div class="ui-panel ui-example-body">
     <label class="ui-field">搜索示例记录<input class="ui-control" type="search" id="records-search" placeholder="按名称搜索"></label>
@@ -37,9 +39,11 @@
     </ul>
     <p id="records-status" role="status">共 2 条示例记录</p>
     </div>
+    </div>
   </section>
   <section class="ui-section" id="travel">
     <h2 class="ui-section-title">旅行 · 目的地筛选</h2>
+    <div class="example-content ui-section-content">
     <p class="muted">复用 按钮、下拉框、面板</p>
     <div class="ui-panel ui-example-body">
     <div class="row" role="group" aria-label="筛选方式">
@@ -50,9 +54,11 @@
     <p id="travel-status" role="status"></p>
     </div>
     <ul class="results ui-panel-grid" id="destinations"></ul>
+    </div>
   </section>
   <section class="ui-section" id="kana">
     <h2 class="ui-section-title">日语 · 练习设置</h2>
+    <div class="example-content ui-section-content">
     <p class="muted">复用 面板、单选卡</p>
     <div class="ui-panel ui-example-body">
     <fieldset>
@@ -64,8 +70,10 @@
     </fieldset>
     <p id="kana-status" role="status">已选平假名</p>
     </div>
+    </div>
   </section>
   </div>
+    </div>
   </main>
 </div>
 </body>

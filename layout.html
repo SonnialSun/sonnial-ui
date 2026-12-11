@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=layout-guide">
-  <link rel="stylesheet" href="catalog.css?v=layout-guide-2">
+  <link rel="stylesheet" href="ui.css?v=page-layout">
+  <link rel="stylesheet" href="catalog.css?v=page-layout">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -19,7 +19,8 @@
       <a href="index.html"><span>基础样式</span><small>颜色、排版与材质</small></a>
       <a href="components.html"><span>基础组件</span><small>控件、标题与容器</small></a>
       <a href="examples.html"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
-      <a href="templates.html" aria-current="true"><span>页面模板</span><small>可复制的完整布局</small></a>
+      <a href="templates.html"><span>页面模板</span><small>可复制的完整布局</small></a>
+      <a href="layout.html" aria-current="page"><span>布局规范</span><small>页面结构、间距与容器</small></a>
     </nav>
   </div>
   <main class="ui-page-content">
@@ -27,11 +28,12 @@
       <h1 class="ui-page-title">布局规范</h1>
       <p class="ui-page-subtitle">页面结构、信息层级、间距与内容容器的默认规则。</p>
     </header>
+    <div class="ui-page-body">
     <div class="catalog-content ui-flow">
       <section class="ui-section">
         <h2 class="ui-section-title">页面结构</h2>
         <ul class="layout-rules ui-section-content">
-          <li>桌面从 800 px 起分为左侧导航和右侧内容。224 px 的侧栏面板容纳站点名称和纵向主菜单，列间距为 32 px。</li>
+          <li>桌面从 800 px 起分为左侧导航和右侧内容。224 px 的侧栏面板容纳站点名称和纵向主菜单，列间距为 32 px。右侧只有标题下方的正文滚动，页面主标题始终可见。</li>
           <li>窄屏用单列。站点名称与主菜单直接放在底色上，主菜单项等宽横排，空间不足时换行。主内容跟在菜单下方。</li>
           <li>站点名称用于识别产品。每个内容页有一个独立地址和一个页面主标题；需要说明页面用途时，在主标题下加副标题。</li>
         </ul>
@@ -69,6 +71,7 @@
           <li>桌面、常见手机和 320 px 窄屏都应能阅读内容和操作菜单；整页保持无横向溢出。</li>
         </ul>
       </section>
+    </div>
     </div>
   </main>
 </div>
