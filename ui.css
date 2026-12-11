@@ -386,3 +386,30 @@
   .ui-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .shared-ui .ui-choice input:focus-visible { outline: none; }
 }
+
+@layer ui-components {
+  .ui-page-menu--grouped { grid-template-columns: minmax(0, 1fr); gap: var(--ui-space-3); }
+  .ui-menu-group, .ui-stack { display: grid; gap: var(--ui-space-3); min-width: 0; }
+  .ui-menu-group { gap: var(--ui-space-1); }
+  .ui-menu-group-label { margin: 0; color: var(--ui-muted); font-size: var(--ui-type-secondary); }
+  .ui-menu-links { display: flex; flex-wrap: wrap; gap: var(--ui-space-1); }
+  .ui-menu-links a { flex: 1 1 auto; padding-inline: var(--ui-space-2); }
+  .ui-table-scroll { overflow-x: auto; max-inline-size: 100%; }
+  .ui-table { width: 100%; border-collapse: collapse; }
+  .ui-table caption { text-align: start; padding-block-end: var(--ui-space-2); }
+  .ui-table :is(th, td) { text-align: start; padding: var(--ui-space-3); border-bottom: 1px solid var(--ui-line); }
+  .ui-table thead th { font-size: var(--ui-type-secondary); color: var(--ui-muted); }
+  .ui-table tbody th { font-weight: 600; }
+  .ui-definition { display: grid; grid-template-columns: auto 1fr; gap: var(--ui-space-2) var(--ui-space-3); margin: 0; }
+  .ui-definition dt { color: var(--ui-muted); }
+  .ui-definition dd { margin: 0; }
+  .ui-note { margin: 0; padding: var(--ui-space-3); background: var(--ui-glass); border-radius: var(--ui-radius-control); }
+  .ui-count { display: inline-grid; place-items: center; min-width: 20px; background: var(--ui-warning); color: var(--ui-selected-text); border-radius: 50%; }
+  .ui-popover { color: var(--ui-text); background: var(--ui-surface); max-width: calc(100% - 32px); }
+  .ui-standalone { max-width: 720px; margin: auto; padding: var(--ui-space-8) var(--ui-space-4); }
+  .ui-standalone > .ui-page-heading + .ui-section { margin-block-start: var(--ui-gap-section); }
+  @media (min-width: 800px) {
+    .ui-menu-links { display: grid; }
+    .ui-menu-group-label { padding-inline: var(--ui-space-3); }
+  }
+}

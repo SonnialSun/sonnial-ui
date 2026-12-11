@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>组合示例 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=template-navigation">
-  <link rel="stylesheet" href="catalog.css?v=template-navigation">
+  <link rel="stylesheet" href="ui.css?v=grouped-catalog">
+  <link rel="stylesheet" href="catalog.css?v=grouped-catalog">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -15,12 +15,10 @@
       <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
       <p class="ui-page-subtitle">预览版 0.1</p>
     </header>
-    <nav class="ui-page-menu" aria-label="组件库导航">
-      <a href="index.html"><span>基础样式</span><small>颜色、排版与材质</small></a>
-      <a href="components.html"><span>基础组件</span><small>控件、标题与容器</small></a>
-      <a href="examples.html" aria-current="page"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
-      <a href="templates.html"><span>页面模板</span><small>可复制的完整布局</small></a>
-      <a href="layout.html"><span>布局规范</span><small>页面结构、间距与容器</small></a>
+    <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
+      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a href="index.html">基础样式</a><a href="layout.html">布局规范</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a href="components.html">按钮与表单</a><a href="structure.html">框架与容器</a><a href="data.html">数据展示</a><a href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a href="examples.html" aria-current="page">组合示例</a><a href="templates.html">页面模板</a></div></div>
     </nav>
   </div>
   <main class="ui-page-content">

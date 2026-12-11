@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>框架与容器 · Sonnial UI</title>
+  <link rel="stylesheet" href="ui.css?v=grouped-catalog">
+  <link rel="stylesheet" href="catalog.css?v=grouped-catalog">
+  <script src="catalog.js" defer></script>
+</head>
+<body class="shared-ui">
+<div class="ui-page-shell">
+  <div class="ui-page-sidebar">
+    <header class="ui-page-heading">
+      <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
+      <p class="ui-page-subtitle">预览版 0.1</p>
+    </header>
+    <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
+      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a href="index.html">基础样式</a><a href="layout.html">布局规范</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a href="components.html">按钮与表单</a><a href="structure.html" aria-current="page">框架与容器</a><a href="data.html">数据展示</a><a href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a href="examples.html">组合示例</a><a href="templates.html">页面模板</a></div></div>
+    </nav>
+  </div>
+  <main class="ui-page-content">
+    <header class="ui-page-heading"><h1 class="ui-page-title">框架与容器</h1><p class="ui-page-subtitle">页面标题、内容分组、面板与导航。</p></header>
+    <div class="ui-page-body"><div class="ui-flow catalog-content">
+    <section class="ui-section">
+    <h2 class="ui-section-title">标题层级与内容容器</h2>
+    <div class="hierarchy-example ui-section-content" role="group" aria-label="标题层级示例">
+      <header class="ui-page-heading">
+        <div class="ui-page-title">记录总览</div>
+        <p class="ui-page-subtitle">按时间浏览已保存的记录。</p>
+      </header>
+      <div class="ui-flow hierarchy-body">
+        <section class="ui-section">
+          <h3 class="ui-section-title">最近记录</h3>
+          <div class="ui-flow ui-section-content">
+            <div class="ui-subsection">
+              <h4 class="ui-subsection-title">本月新增</h4>
+              <div class="ui-panel ui-subsection-content">体检报告、随访记录</div>
+            </div>
+            <div class="ui-subsection">
+              <h4 class="ui-subsection-title">待核对</h4>
+              <p class="ui-subsection-content">补充体检报告的记录日期。</p>
+            </div>
+          </div>
+        </section>
+        <details class="ui-section ui-disclosure">
+          <summary class="ui-section-title"><span>历史记录</span><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
+          <div class="ui-disclosure-body">往期归档的记录按日期排列。</div>
+        </details>
+      </div>
+    </div>
+    <div class="ui-section-content">
+    <details class="ui-disclosure">
+      <summary class="ui-section-title"><strong>可展开内容分组</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
+      <div class="ui-disclosure-body">适合阅读区的说明、历史或补充信息。</div>
+    </details>
+    </div>
+    </section>    <section class="ui-section">
+    <h2 class="ui-section-title">面板</h2>
+    <div class="specimen ui-section-content">
+    <div class="ui-panel">单独使用的面板</div>
+    <div class="ui-panel-grid">
+      <div class="ui-panel">并列面板一</div>
+      <div class="ui-panel">并列面板二</div>
+    </div>
+    <details class="ui-panel ui-disclosure">
+      <summary><strong>可展开面板</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
+      <div class="ui-disclosure-body">适合筛选条件或设置。收起后保留面板标题。</div>
+    </details>
+    </div>
+    </section><section class="ui-section"><h2 class="ui-section-title">页内选项卡</h2><div class="ui-section-content ui-stack"><div class="ui-stack" data-ui-tabs>
+<div class="row" role="tablist" aria-label="记录查看方式">
+<button class="ui-button" type="button" role="tab" id="view-summary" aria-controls="panel-summary" aria-selected="true" aria-pressed="true">概览</button>
+<button class="ui-button" type="button" role="tab" id="view-history" aria-controls="panel-history" aria-selected="false" aria-pressed="false" tabindex="-1">历史</button>
+</div><div class="ui-panel" role="tabpanel" id="panel-summary" aria-labelledby="view-summary" tabindex="0">已归档 6 条示例记录。</div>
+<div class="ui-panel" role="tabpanel" id="panel-history" aria-labelledby="view-history" tabindex="0" hidden>最近归档于 12 月 9 日。</div></div></div></section>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>

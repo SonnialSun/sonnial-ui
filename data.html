@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据展示 · Sonnial UI</title>
+  <link rel="stylesheet" href="ui.css?v=grouped-catalog">
+  <link rel="stylesheet" href="catalog.css?v=grouped-catalog">
+  <script src="catalog.js" defer></script>
+</head>
+<body class="shared-ui">
+<div class="ui-page-shell">
+  <div class="ui-page-sidebar">
+    <header class="ui-page-heading">
+      <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
+      <p class="ui-page-subtitle">预览版 0.1</p>
+    </header>
+    <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
+      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a href="index.html">基础样式</a><a href="layout.html">布局规范</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a href="components.html">按钮与表单</a><a href="structure.html">框架与容器</a><a href="data.html" aria-current="page">数据展示</a><a href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a href="examples.html">组合示例</a><a href="templates.html">页面模板</a></div></div>
+    </nav>
+  </div>
+  <main class="ui-page-content">
+    <header class="ui-page-heading"><h1 class="ui-page-title">数据展示</h1><p class="ui-page-subtitle">表格、摘要卡片、日期分组和记录行。</p></header>
+    <div class="ui-page-body"><div class="ui-flow catalog-content">
+<section class="ui-section"><h2 class="ui-section-title">表格</h2><div class="ui-section-content ui-stack"><div class="ui-table-scroll" role="region" aria-label="归档记录表" tabindex="0">
+<table class="ui-table"><caption class="ui-body-description">示例记录</caption><thead><tr><th scope="col">名称</th><th scope="col">归档日期</th><th scope="col">状态</th></tr></thead>
+<tbody><tr><th scope="row">年度检查记录</th><td><time datetime="2026-12-09">2026-12-09</time></td><td><span class="ui-label">已归档</span></td></tr>
+<tr><th scope="row">随访摘要</th><td><time datetime="2026-12-08">2026-12-08</time></td><td><span class="ui-label" data-tone="warning">待核对</span></td></tr></tbody></table></div></div></section><section class="ui-section"><h2 class="ui-section-title">摘要卡片</h2><div class="ui-section-content ui-stack"><div class="ui-panel-grid">
+<article class="ui-panel ui-stack"><h3 class="ui-panel-title">年度检查记录</h3><p class="ui-body-description">合成记录 · 2026 年 12 月</p><dl class="ui-definition"><dt>状态</dt><dd><span class="ui-label">已归档</span></dd><dt>记录数</dt><dd>3 条</dd></dl></article>
+<article class="ui-panel ui-stack"><h3 class="ui-panel-title">随访摘要</h3><p class="ui-body-description">合成记录 · 2026 年 11 月</p><dl class="ui-definition"><dt>状态</dt><dd><span class="ui-label" data-tone="warning">待核对</span></dd><dt>记录数</dt><dd>2 条</dd></dl></article></div></div></section><section class="ui-section"><h2 class="ui-section-title">日期分组与记录行</h2><div class="ui-section-content ui-stack"><div class="ui-flow"><div class="ui-subsection"><h3 class="ui-subsection-title"><time datetime="2026-12">2026 年 12 月</time></h3><ul class="results record-rows ui-subsection-content"><li>年度检查记录</li><li>随访摘要</li></ul></div><div class="ui-subsection"><h3 class="ui-subsection-title"><time datetime="2026-11">2026 年 11 月</time></h3><ul class="results record-rows ui-subsection-content"><li>资料补充记录</li></ul></div></div></div></section>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>

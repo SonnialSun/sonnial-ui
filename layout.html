@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=template-navigation">
-  <link rel="stylesheet" href="catalog.css?v=template-navigation">
+  <link rel="stylesheet" href="ui.css?v=grouped-catalog">
+  <link rel="stylesheet" href="catalog.css?v=grouped-catalog">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -15,12 +15,10 @@
       <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
       <p class="ui-page-subtitle">预览版 0.1</p>
     </header>
-    <nav class="ui-page-menu" aria-label="组件库导航">
-      <a href="index.html"><span>基础样式</span><small>颜色、排版与材质</small></a>
-      <a href="components.html"><span>基础组件</span><small>控件、标题与容器</small></a>
-      <a href="examples.html"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
-      <a href="templates.html"><span>页面模板</span><small>可复制的完整布局</small></a>
-      <a href="layout.html" aria-current="page"><span>布局规范</span><small>页面结构、间距与容器</small></a>
+    <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
+      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a href="index.html">基础样式</a><a href="layout.html" aria-current="page">布局规范</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a href="components.html">按钮与表单</a><a href="structure.html">框架与容器</a><a href="data.html">数据展示</a><a href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a href="examples.html">组合示例</a><a href="templates.html">页面模板</a></div></div>
     </nav>
   </div>
   <main class="ui-page-content">
@@ -41,10 +39,10 @@
       <section class="ui-section">
         <h2 class="ui-section-title">下钻导航</h2>
         <ul class="layout-rules ui-section-content">
-          <li>进入只有一个明确父页的子页时，返回入口放在内容区主标题左侧，使用无底色左箭头。左侧主菜单继续高亮所属模块。</li>
+          <li>进入只有一个明确父页的子页时，返回入口放在内容区主标题左侧，使用无底色左箭头。左侧分组主菜单用于切换主要页面，并高亮当前页。</li>
           <li>返回入口指向实际父页。直接打开子页链接时，也可以回到正确的上一级。</li>
           <li>当页面有多级祖先，而且用户需要辨认路径或跳回不同祖先时，使用主标题上方的面包屑。面包屑的祖先可点击，当前页用普通文字。</li>
-          <li>模板入口使用面板标题、正文辅助说明和图文导航操作。操作呈现为既有的无底色图文样式，底层保留链接语义。</li>
+          <li>模板入口使用面板标题、正文辅助说明和图文导航操作，在新标签页打开独立示例。操作呈现为既有的无底色图文样式，底层保留链接语义。</li>
         </ul>
       </section>
       <section class="ui-section">

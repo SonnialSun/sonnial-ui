@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>状态与反馈 · Sonnial UI</title>
+  <link rel="stylesheet" href="ui.css?v=grouped-catalog">
+  <link rel="stylesheet" href="catalog.css?v=grouped-catalog">
+  <script src="catalog.js" defer></script>
+</head>
+<body class="shared-ui">
+<div class="ui-page-shell">
+  <div class="ui-page-sidebar">
+    <header class="ui-page-heading">
+      <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
+      <p class="ui-page-subtitle">预览版 0.1</p>
+    </header>
+    <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
+      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a href="index.html">基础样式</a><a href="layout.html">布局规范</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a href="components.html">按钮与表单</a><a href="structure.html">框架与容器</a><a href="data.html">数据展示</a><a href="feedback.html" aria-current="page">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a href="examples.html">组合示例</a><a href="templates.html">页面模板</a></div></div>
+    </nav>
+  </div>
+  <main class="ui-page-content">
+    <header class="ui-page-heading"><h1 class="ui-page-title">状态与反馈</h1><p class="ui-page-subtitle">标签、计数、说明与反馈状态。</p></header>
+    <div class="ui-page-body"><div class="ui-flow catalog-content">
+    <section class="ui-section">
+    <h2 class="ui-section-title">状态标签</h2>
+    <div class="specimen ui-section-content">
+    <div class="row">
+      <span class="ui-label">默认</span>
+      <span class="ui-label" data-tone="strong">强调</span>
+      <span class="ui-label" data-tone="warning">警示</span>
+      <span class="ui-label" data-tone="warning-strong">强警示</span>
+    </div>
+    </div>
+    </section><section class="ui-section"><h2 class="ui-section-title">说明、计数及浮层</h2><div class="ui-section-content ui-stack"><p class="ui-note">日期用于浏览分组。同日记录仍可以来自不同来源。</p><p>待处理 <span class="ui-count">3</span></p>
+<div><button class="ui-button ui-button--text ui-button--with-icon" type="button" popovertarget="reference-note"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#info"/></svg><span>查看说明</span></button>
+<div class="ui-panel ui-popover" id="reference-note" popover><h3 class="ui-panel-title">记录来源</h3><p class="ui-body-description">本目录使用合成记录。</p></div></div></div></section><section class="ui-section"><h2 class="ui-section-title">加载、空状态与错误</h2><div class="ui-section-content ui-stack"><div class="ui-panel"><strong>正在加载</strong><p class="ui-body-description">正在读取记录。</p></div>
+<div class="ui-panel"><strong>没有匹配记录</strong><p class="ui-body-description">可以修改筛选条件。</p></div>
+<div class="ui-panel ui-stack"><div><strong>读取失败</strong><p class="ui-body-description" role="status" id="retry-status">可以再试一次。</p></div><div><button class="ui-button" id="retry-example" type="button">重试</button></div></div></div></section>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>

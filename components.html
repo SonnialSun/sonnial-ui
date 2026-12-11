@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>基础组件 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=template-navigation">
-  <link rel="stylesheet" href="catalog.css?v=template-navigation">
+  <title>按钮与表单 · Sonnial UI</title>
+  <link rel="stylesheet" href="ui.css?v=grouped-catalog">
+  <link rel="stylesheet" href="catalog.css?v=grouped-catalog">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -15,52 +15,15 @@
       <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
       <p class="ui-page-subtitle">预览版 0.1</p>
     </header>
-    <nav class="ui-page-menu" aria-label="组件库导航">
-      <a href="index.html"><span>基础样式</span><small>颜色、排版与材质</small></a>
-      <a href="components.html" aria-current="page"><span>基础组件</span><small>控件、标题与容器</small></a>
-      <a href="examples.html"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
-      <a href="templates.html"><span>页面模板</span><small>可复制的完整布局</small></a>
-      <a href="layout.html"><span>布局规范</span><small>页面结构、间距与容器</small></a>
+    <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
+      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a href="index.html">基础样式</a><a href="layout.html">布局规范</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a href="components.html" aria-current="page">按钮与表单</a><a href="structure.html">框架与容器</a><a href="data.html">数据展示</a><a href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a href="examples.html">组合示例</a><a href="templates.html">页面模板</a></div></div>
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">基础组件</h1><p class="ui-page-subtitle">查看可独立复用的组件与交互状态。</p></header>
-    <div class="ui-page-body">
-  <div class="catalog-content ui-flow" id="controls">
-    <section class="ui-section">
-    <h2 class="ui-section-title">标题层级与内容容器</h2>
-    <div class="hierarchy-example ui-section-content" role="group" aria-label="标题层级示例">
-      <header class="ui-page-heading">
-        <div class="ui-page-title">记录总览</div>
-        <p class="ui-page-subtitle">按时间浏览已保存的记录。</p>
-      </header>
-      <div class="ui-flow hierarchy-body">
-        <section class="ui-section">
-          <h3 class="ui-section-title">最近记录</h3>
-          <div class="ui-flow ui-section-content">
-            <div class="ui-subsection">
-              <h4 class="ui-subsection-title">本月新增</h4>
-              <div class="ui-panel ui-subsection-content">体检报告、随访记录</div>
-            </div>
-            <div class="ui-subsection">
-              <h4 class="ui-subsection-title">待核对</h4>
-              <p class="ui-subsection-content">补充体检报告的记录日期。</p>
-            </div>
-          </div>
-        </section>
-        <details class="ui-section ui-disclosure">
-          <summary class="ui-section-title"><span>历史记录</span><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
-          <div class="ui-disclosure-body">往期归档的记录按日期排列。</div>
-        </details>
-      </div>
-    </div>
-    <div class="ui-section-content">
-    <details class="ui-disclosure">
-      <summary class="ui-section-title"><strong>可展开内容分组</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
-      <div class="ui-disclosure-body">适合阅读区的说明、历史或补充信息。</div>
-    </details>
-    </div>
-    </section>
+    <header class="ui-page-heading"><h1 class="ui-page-title">按钮与表单</h1><p class="ui-page-subtitle">按钮、输入和单选的标准交互。</p></header>
+    <div class="ui-page-body"><div class="ui-flow catalog-content">
     <section class="ui-section">
     <h2 class="ui-section-title">按钮</h2>
     <div class="ui-flow ui-section-content">
@@ -108,34 +71,8 @@
       <label class="ui-choice"><input type="radio" name="base-choice"><span>选项 B</span></label>
     </div>
     </div>
-    </section>
-    <section class="ui-section">
-    <h2 class="ui-section-title">面板</h2>
-    <div class="specimen ui-section-content">
-    <div class="ui-panel">单独使用的面板</div>
-    <div class="ui-panel-grid">
-      <div class="ui-panel">并列面板一</div>
-      <div class="ui-panel">并列面板二</div>
-    </div>
-    <details class="ui-panel ui-disclosure">
-      <summary><strong>可展开面板</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
-      <div class="ui-disclosure-body">适合筛选条件或设置。收起后保留面板标题。</div>
-    </details>
-    </div>
-    </section>
-    <section class="ui-section">
-    <h2 class="ui-section-title">状态标签</h2>
-    <div class="specimen ui-section-content">
-    <div class="row">
-      <span class="ui-label">默认</span>
-      <span class="ui-label" data-tone="strong">强调</span>
-      <span class="ui-label" data-tone="warning">警示</span>
-      <span class="ui-label" data-tone="warning-strong">强警示</span>
-    </div>
-    </div>
-    </section>
-  </div>
-    </div>
+    </section><section class="ui-section"><h2 class="ui-section-title">搜索与清除</h2><div class="ui-section-content ui-stack"><label class="ui-field">搜索记录<input class="ui-control" type="search" id="gallery-search"></label><div><button class="ui-button ui-button--text ui-button--with-icon" type="button" id="clear-gallery-search" hidden><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#close"/></svg><span>清除搜索</span></button></div></div></section>
+    </div></div>
   </main>
 </div>
 </body>

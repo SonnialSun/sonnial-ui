@@ -60,3 +60,59 @@ for (const option of document.querySelectorAll('[name="script"]')) {
     document.querySelector('#kana-status').textContent = `已选${option.value}`;
   });
 }
+
+const searchDemo = document.querySelector('#gallery-search');
+const clearSearch = document.querySelector('#clear-gallery-search');
+if (searchDemo && clearSearch) {
+  searchDemo.addEventListener('input', () => { clearSearch.hidden = !searchDemo.value; });
+  clearSearch.addEventListener('click', () => {
+    searchDemo.value = '';
+    clearSearch.hidden = true;
+    searchDemo.focus();
+  });
+}
+
+for (const group of document.querySelectorAll('[data-ui-tabs]')) {
+  const tabs = [...group.querySelectorAll('[role="tab"]')];
+  function activateTab(active) {
+    for (const tab of tabs) {
+      const selected = tab === active;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.setAttribute('aria-pressed', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+    }
+  }
+  for (const [index, tab] of tabs.entries()) {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', event => {
+      const offsets = {ArrowRight: 1, ArrowLeft: -1};
+      const offset = offsets[event.key];
+      if (offset === undefined) return;
+      event.preventDefault();
+      const target = tabs[(index + offset + tabs.length) % tabs.length];
+      activateTab(target);
+      target.focus();
+    });
+  }
+}
+
+document.querySelector('#retry-example')?.addEventListener('click', () => {
+  document.querySelector('#retry-status').textContent = '已重新读取示例。';
+});
+
+document.querySelector('#archive-query')?.addEventListener('input', event => {
+  const query = event.target.value.trim();
+  const rows = [...document.querySelectorAll('#archive tbody tr')];
+  for (const row of rows) row.hidden = !row.textContent.includes(query);
+  const count = rows.filter(row => !row.hidden).length;
+  document.querySelector('#archive-count').textContent = `共 ${count} 条记录`;
+});
+
+document.querySelector('#practice-form')?.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = new FormData(event.currentTarget);
+  const status = document.querySelector('#kana-status');
+  const audio = values.has('audio') ? '显示发音提示' : '隐藏发音提示';
+  status.textContent = `已应用：${values.get('script')} · ${values.get('range')} · ${audio}`;
+});

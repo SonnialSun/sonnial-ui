@@ -1,54 +1,20 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>记录列表 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=template-navigation">
-  <link rel="stylesheet" href="catalog.css?v=template-navigation">
-  <script src="catalog.js" defer></script>
-</head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>资料档案 · 个人记录</title>
+<link rel="stylesheet" href="ui.css?v=grouped-catalog"><link rel="stylesheet" href="catalog.css?v=grouped-catalog"><script src="catalog.js" defer></script></head>
 <body class="shared-ui">
 <div class="ui-page-shell">
-  <div class="ui-page-sidebar">
-    <header class="ui-page-heading">
-      <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
-      <p class="ui-page-subtitle">预览版 0.1</p>
-    </header>
-    <nav class="ui-page-menu" aria-label="组件库导航">
-      <a href="index.html"><span>基础样式</span><small>颜色、排版与材质</small></a>
-      <a href="components.html"><span>基础组件</span><small>控件、标题与容器</small></a>
-      <a href="examples.html"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
-      <a href="templates.html" aria-current="true"><span>页面模板</span><small>可复制的完整布局</small></a>
-      <a href="layout.html"><span>布局规范</span><small>页面结构、间距与容器</small></a>
-    </nav>
-  </div>
-  <main class="ui-page-content">
-    <header class="ui-page-heading ui-page-heading--with-back">
-      <a class="ui-button ui-icon-button ui-icon-button--bare ui-page-back" href="templates.html" aria-label="返回页面模板"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#arrow-left"/></svg></a>
-      <h1 class="ui-page-title">记录列表</h1>
-      <p class="ui-page-subtitle">适用于搜索、结果列表和按需展开的历史详情。</p>
-    </header>
-    <div class="ui-page-body">
-    <div class="ui-flow template-flow">
-      <div class="ui-section">
-        <h2 class="ui-section-title">搜索与结果</h2>
-        <div class="ui-panel ui-example-body ui-section-content">
-        <label class="ui-field">搜索示例记录<input class="ui-control" type="search" id="records-search" placeholder="按名称搜索"></label>
-        <ul class="results record-rows" id="records">
-          <li>示例体检报告 <span class="ui-label">报告</span></li>
-          <li>示例随访记录 <span class="ui-label">随访</span></li>
-        </ul>
-        <p id="records-status" role="status">共 2 条示例记录</p>
-        </div>
-      </div>
-      <details class="ui-section ui-disclosure">
-        <summary class="ui-section-title"><span role="heading" aria-level="2">历史记录</span><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
-        <div class="ui-disclosure-body">往期记录按归档日期排列。</div>
-      </details>
-    </div>
-    </div>
-  </main>
-</div>
+<aside class="ui-page-sidebar"><header class="ui-page-heading"><span class="ui-site-name">个人记录</span></header>
+<nav class="ui-page-menu" aria-label="资料档案"><a href="#overview">概览</a><a href="#archive">归档列表</a></nav></aside>
+<main class="ui-page-content"><header class="ui-page-heading"><h1 class="ui-page-title">资料档案</h1><p class="ui-page-subtitle">浏览和筛选已归档资料。</p></header>
+<div class="ui-page-body ui-flow">
+<section class="ui-section" id="overview"><h2 class="ui-section-title">概览</h2><div class="ui-section-content"><div class="ui-panel-grid">
+<article class="ui-panel ui-stack"><h3 class="ui-panel-title">年度检查记录</h3><p class="ui-body-description">合成记录 · 2026 年 12 月</p><dl class="ui-definition"><dt>状态</dt><dd><span class="ui-label">已归档</span></dd><dt>记录数</dt><dd>3 条</dd></dl></article>
+<article class="ui-panel ui-stack"><h3 class="ui-panel-title">随访摘要</h3><p class="ui-body-description">合成记录 · 2026 年 11 月</p><dl class="ui-definition"><dt>状态</dt><dd><span class="ui-label" data-tone="warning">待核对</span></dd><dt>记录数</dt><dd>2 条</dd></dl></article></div></div></section>
+<section class="ui-section" id="archive"><h2 class="ui-section-title">归档列表</h2><div class="ui-section-content ui-stack">
+<div class="ui-panel ui-stack"><label class="ui-field">按名称筛选<input class="ui-control" id="archive-query" type="search" placeholder="例：随访"></label><p id="archive-count" role="status">共 2 条记录</p></div><div class="ui-table-scroll" role="region" aria-label="归档记录表" tabindex="0">
+<table class="ui-table"><caption class="ui-body-description">示例记录</caption><thead><tr><th scope="col">名称</th><th scope="col">归档日期</th><th scope="col">状态</th></tr></thead>
+<tbody><tr><th scope="row">年度检查记录</th><td><time datetime="2026-12-09">2026-12-09</time></td><td><span class="ui-label">已归档</span></td></tr>
+<tr><th scope="row">随访摘要</th><td><time datetime="2026-12-08">2026-12-08</time></td><td><span class="ui-label" data-tone="warning">待核对</span></td></tr></tbody></table></div></div></section></div></main></div>
 </body>
 </html>

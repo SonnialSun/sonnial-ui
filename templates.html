@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>页面模板 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=template-navigation">
-  <link rel="stylesheet" href="catalog.css?v=template-navigation">
+  <link rel="stylesheet" href="ui.css?v=grouped-catalog">
+  <link rel="stylesheet" href="catalog.css?v=grouped-catalog">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -15,16 +15,14 @@
       <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
       <p class="ui-page-subtitle">预览版 0.1</p>
     </header>
-    <nav class="ui-page-menu" aria-label="组件库导航">
-      <a href="index.html"><span>基础样式</span><small>颜色、排版与材质</small></a>
-      <a href="components.html"><span>基础组件</span><small>控件、标题与容器</small></a>
-      <a href="examples.html"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
-      <a href="templates.html" aria-current="page"><span>页面模板</span><small>可复制的完整布局</small></a>
-      <a href="layout.html"><span>布局规范</span><small>页面结构、间距与容器</small></a>
+    <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
+      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a href="index.html">基础样式</a><a href="layout.html">布局规范</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a href="components.html">按钮与表单</a><a href="structure.html">框架与容器</a><a href="data.html">数据展示</a><a href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a href="examples.html">组合示例</a><a href="templates.html" aria-current="page">页面模板</a></div></div>
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">页面模板</h1><p class="ui-page-subtitle">用完整页面示例理解组件如何组织。</p></header>
+    <header class="ui-page-heading"><h1 class="ui-page-title">页面模板</h1><p class="ui-page-subtitle">在独立页面查看完整布局和交互。</p></header>
     <div class="ui-page-body">
   <div class="catalog-content ui-flow">
   <section class="ui-section" aria-labelledby="template-list">
@@ -33,12 +31,12 @@
       <li class="ui-panel">
         <h3 class="ui-panel-title">记录列表</h3>
         <p class="ui-subsection-content ui-body-description">适用于搜索、结果列表和按需展开的历史详情。</p>
-        <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="record-list.html" aria-label="查看记录列表模板"><span>查看模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-right"/></svg></a>
+        <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="record-list.html" target="_blank" rel="noopener" aria-label="在新标签页打开：记录列表"><span>在新标签页打开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-right"/></svg></a>
       </li>
       <li class="ui-panel">
         <h3 class="ui-panel-title">练习设置</h3>
         <p class="ui-subsection-content ui-body-description">适用于在手机上完成一组简短的表单选择。</p>
-        <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="practice-settings.html" aria-label="查看练习设置模板"><span>查看模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-right"/></svg></a>
+        <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="practice-settings.html" target="_blank" rel="noopener" aria-label="在新标签页打开：练习设置"><span>在新标签页打开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-right"/></svg></a>
       </li>
     </ul>
   </section>
