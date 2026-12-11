@@ -68,10 +68,12 @@ function setMode(value) {
 function flip(step) {
   const nextIndex = index + step;
   if (nextIndex < 0 || nextIndex >= decks[mode][scope.value].length) return;
-  index = nextIndex;
-  revealed = false;
-  soundStatus.textContent = '';
-  render();
+  animateCardStack(card.closest('[data-ui-card-stack]'), step, () => {
+    index = nextIndex;
+    revealed = false;
+    soundStatus.textContent = '';
+    render();
+  });
 }
 
 for (const button of document.querySelectorAll('[data-mode]')) {

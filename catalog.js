@@ -118,11 +118,13 @@ for (const stackExample of document.querySelectorAll('[data-stack-demo]')) {
   function flipExample(step) {
     const destination = index + step;
     if (destination < 0 || destination >= examples.length) return;
-    index = destination;
-    stackExample.querySelector('[data-stack-example]').textContent = examples[index];
-    stackExample.querySelector('[data-stack-count]').textContent = `${index + 1} / ${examples.length}`;
-    previous.disabled = index === 0;
-    next.disabled = index === examples.length - 1;
+    animateCardStack(stackExample.querySelector('[data-ui-card-stack]'), step, () => {
+      index = destination;
+      stackExample.querySelector('[data-stack-example]').textContent = examples[index];
+      stackExample.querySelector('[data-stack-count]').textContent = `${index + 1} / ${examples.length}`;
+      previous.disabled = index === 0;
+      next.disabled = index === examples.length - 1;
+    });
   }
 
   previous.addEventListener('click', () => flipExample(-1));
