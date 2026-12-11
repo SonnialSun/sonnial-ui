@@ -132,6 +132,17 @@ async function verifyLayout() {
       assert.deepEqual(geometry.mediaCards, Array.from({length: 6}, () => [true, true, true, true, '4px', '4px', 12, 12, width === 1280 ? 12 : null, 202, '定位']),
         `图片卡片布局及图文按钮间距 @ ${width}px`);
       assert.equal(geometry.overflow, false, `框架与容器横向溢出 @ ${width}px`);
+      assert.equal(await page.getByText('组件登记', {exact: true}).count(), 0);
+      assert.equal(await page.locator('.ui-page-menu a:not(.ui-menu-item)').count(), 0);
+      const filter = page.locator('.ui-filter-option').filter({hasText: '待核对'}).first();
+      const surface = filter.locator('span');
+      const rest = await surface.evaluate(element => getComputedStyle(element).backgroundColor);
+      assert.equal(rest, 'rgba(0, 0, 0, 0)');
+      await filter.hover();
+      assert.equal(await surface.evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(255, 255, 255)');
+      await filter.click();
+      await page.mouse.move(0, 0);
+      assert.equal(await surface.evaluate(element => getComputedStyle(element).color), 'rgb(255, 255, 255)');
       await panel.press('Enter');
       assert.equal(await page.locator('#card-filter-fields').isHidden(), true);
       assert.equal(await panel.getAttribute('aria-expanded'), 'false');

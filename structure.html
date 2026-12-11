@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>框架与容器 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=health-components">
+  <link rel="stylesheet" href="ui.css?v=shared-menu-filter">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="ui-panel.js" defer></script>
   <script src="catalog.js?v=health-components" defer></script>
@@ -19,9 +19,9 @@
       <p class="ui-page-subtitle">预览版 0.1</p>
     </header>
     <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
-      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a href="index.html">基础样式</a><a href="layout.html">布局规范</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a href="components.html">按钮与表单</a><a href="structure.html" aria-current="page">框架与容器</a><a href="data.html">数据展示</a><a href="feedback.html">状态与反馈</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a href="examples.html">组合示例</a><a href="templates.html">页面模板</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="structure.html" aria-current="page">框架与容器</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
     </nav>
   </div>
   <main class="ui-page-content">
@@ -74,28 +74,25 @@
           <section class="ui-panel" aria-labelledby="card-filter-title">
             <header class="ui-panel-header">
               <h3 class="ui-panel-title" id="card-filter-title">可伸展面板</h3>
-              <div class="ui-panel-header-actions">
-                <a class="ui-button ui-button--text ui-button--with-icon" href="layout.html#filter-panel"><span>组件登记</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
-                <button class="ui-button ui-icon-button ui-icon-button--bare ui-panel-toggle" type="button" aria-label="筛选条件" aria-expanded="true" aria-controls="card-filter-fields"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></button>
-              </div>
+              <button class="ui-button ui-icon-button ui-icon-button--bare ui-panel-toggle" type="button" aria-label="筛选条件" aria-expanded="true" aria-controls="card-filter-fields"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></button>
             </header>
             <div class="ui-panel-body ui-section-content ui-filter-fields" id="card-filter-fields">
               <fieldset>
                 <legend>状态</legend>
                 <div class="ui-filter-options">
-                  <label class="ui-choice"><input type="radio" name="demo-filter-status" checked><span>全部</span></label>
-                  <label class="ui-choice"><input type="radio" name="demo-filter-status"><span>待核对</span></label>
-                  <label class="ui-choice"><input type="radio" name="demo-filter-status"><span>已核验</span></label>
-                  <label class="ui-choice"><input type="radio" name="demo-filter-status"><span>有冲突</span></label>
+                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-status" checked><span>全部</span></label>
+                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-status"><span>待核对</span></label>
+                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-status"><span>已核验</span></label>
+                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-status"><span>有冲突</span></label>
                 </div>
               </fieldset>
               <fieldset>
                 <legend>时间</legend>
                 <div class="ui-filter-options">
-                  <label class="ui-choice"><input type="radio" name="demo-filter-time" checked><span>全部</span></label>
-                  <label class="ui-choice"><input type="radio" name="demo-filter-time"><span>近一月</span></label>
-                  <label class="ui-choice"><input type="radio" name="demo-filter-time"><span>近一年</span></label>
-                  <label class="ui-choice"><input type="radio" name="demo-filter-time"><span>自定义</span></label>
+                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-time" checked><span>全部</span></label>
+                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-time"><span>近一月</span></label>
+                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-time"><span>近一年</span></label>
+                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-time"><span>自定义</span></label>
                 </div>
               </fieldset>
               <div class="ui-filter-search">
@@ -108,11 +105,8 @@
       </div>
     </section>
     <section class="ui-section">
-      <div class="ui-panel-header ui-section-title">
-        <h2 class="ui-panel-title" id="menu-items">菜单项</h2>
-        <a class="ui-button ui-button--text ui-button--with-icon" href="layout.html#menu-item-spec"><span>组件登记</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
-      </div>
-      <div class="ui-section-content ui-flow">
+      <h2 class="ui-section-title" id="menu-items">菜单项</h2>
+      <div class="ui-section-content ui-stack">
         <p class="ui-body-description ui-reading">分组标题放在菜单行上方。计数标记位于主标题行末尾，可带提示文字，也可只显示圆点数字。</p>
         <div class="ui-grid">
           <div class="ui-subsection">
