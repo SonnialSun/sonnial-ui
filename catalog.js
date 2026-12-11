@@ -142,8 +142,9 @@ for (const example of document.querySelectorAll('[data-media-card-demo]')) {
   const locations = example.querySelectorAll('.ui-card-locate');
   for (const location of locations) {
     location.addEventListener('click', () => {
+      const select = location.getAttribute('aria-pressed') !== 'true';
       for (const control of locations) {
-        control.setAttribute('aria-pressed', String(control === location));
+        control.setAttribute('aria-pressed', String(select && control === location));
       }
     });
   }

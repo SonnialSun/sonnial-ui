@@ -245,7 +245,8 @@
       box-shadow: var(--ui-shadow-hover);
     }
   }
-  .ui-card:is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"])) {
+  .ui-card:is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), .ui-card--media:has(.ui-card-locate[aria-pressed="true"])) {
+    background-color: var(--ui-surface);
     border-color: var(--ui-text);
   }
   .ui-card-list, .ui-card-grid {
@@ -264,16 +265,15 @@
     grid-template-columns: minmax(0, min(32%, 116px)) minmax(0, 1fr);
     gap: var(--ui-space-3);
     align-items: center;
-    padding-inline-start: 0;
-    padding-block: 0;
+    padding: var(--ui-space-3);
   }
   .ui-card-image {
     display: block;
     inline-size: 100%;
-    block-size: 100%;
+    block-size: auto;
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: calc(var(--ui-radius-panel) - 1px) 0 0 calc(var(--ui-radius-panel) - 1px);
+    border-radius: var(--ui-radius-control);
   }
   .ui-card-image-placeholder {
     display: grid;
@@ -282,21 +282,17 @@
     color: var(--ui-muted);
     font-size: var(--ui-type-secondary);
   }
-  .ui-card--media:has(.ui-card-locate[aria-pressed="true"]) {
-    background-color: var(--ui-surface);
-    border-color: var(--ui-text);
-  }
-  .ui-card--media .ui-card-body { padding-block: var(--ui-space-3); }
   .ui-card--media .ui-card-heading { align-items: start; }
-  .ui-card-details { white-space: nowrap; }
+  .ui-card-heading > .ui-label { flex: none; }
+  .ui-card-details { margin-inline-start: auto; white-space: nowrap; }
   .ui-card-details[aria-expanded="true"] .ui-icon { rotate: 90deg; }
-  .ui-card-meta, .ui-card-actions {
+  .ui-card-footer, .ui-card-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     column-gap: var(--ui-space-3);
   }
-  .ui-card-meta { row-gap: var(--ui-space-1); }
+  .ui-card-footer { align-items: end; }
   .ui-card-actions .ui-button { white-space: nowrap; }
   .ui-card-actions .ui-button[aria-pressed="true"] { color: var(--ui-text); }
   .ui-card--actionable { position: relative; }
@@ -374,9 +370,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--ui-space-2);
+    gap: var(--ui-space-1);
   }
-  .ui-button--icon-after { gap: var(--ui-space-1); }
   .ui-button--with-icon .ui-icon { width: 16px; height: 16px; }
   .ui-button.ui-icon-button {
     display: inline-grid;

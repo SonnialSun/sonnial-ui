@@ -49,6 +49,21 @@ async function verifyLayout() {
             rect(subtitle).top - rect(title).bottom, rect(copy).top - rect(subtitle).bottom],
           alignment: Math.abs(center(toggle.querySelector('.ui-panel-collapse')) - center(toggle.querySelector('svg'))),
           border: [selection.borderTopWidth, selection.borderTopColor, selection.color],
+          selectedBackground: selection.backgroundColor,
+          mediaCards: [...document.querySelectorAll('.ui-card--media')].map(card => {
+            const image = rect(card.querySelector('.ui-card-image'));
+            const detail = card.querySelector('.ui-card-details');
+            const label = card.querySelector('.ui-card-heading > .ui-label');
+            const description = card.querySelector('.ui-body-description');
+            return [
+              Math.abs(image.width - image.height) < 0.5,
+              getComputedStyle(card).backgroundColor !== 'rgb(255, 255, 255)',
+              rect(description).bottom <= rect(detail).top,
+              Math.abs(rect(detail).right - rect(label).right) < 0.5,
+              getComputedStyle(card.querySelector('.ui-card-locate')).columnGap,
+              getComputedStyle(detail).columnGap,
+            ];
+          }),
           overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
         };
       });
@@ -56,6 +71,9 @@ async function verifyLayout() {
       assert.deepEqual(geometry.gaps, [4, 4, 8], `字段和卡片间距 @ ${width}px`);
       assert.ok(geometry.alignment < 0.5, `收起按钮文字与箭头对齐 @ ${width}px`);
       assert.deepEqual(geometry.border, ['1px', geometry.border[2], geometry.border[2]], `选中边框 @ ${width}px`);
+      assert.equal(geometry.selectedBackground, 'rgb(255, 255, 255)', `独立卡片选中背景 @ ${width}px`);
+      assert.deepEqual(geometry.mediaCards, Array.from({length: 4}, () => [true, true, true, true, '4px', '4px']),
+        `图片卡片布局及图文按钮间距 @ ${width}px`);
       assert.equal(geometry.overflow, false, `框架与容器横向溢出 @ ${width}px`);
       await panel.press('Enter');
       assert.equal(await page.locator('#card-filter-fields').isHidden(), true);
