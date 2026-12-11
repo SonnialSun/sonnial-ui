@@ -58,6 +58,10 @@
 
 日语练习模板保留独立练习页面，练习设置与全局设置复用 ui.css 和 ui-dialog.js 的响应式对话框。桌面端采用健康项目的右侧抽屉结构，窄屏居中。
 
+面板使用 `ui-panel` 和 `ui-panel-header`。可伸展面板在标题栏右端放置 `ui-panel-toggle`，通过 `aria-controls` 指向带 `ui-panel-body` 的正文，并加载 `ui-panel.js`。面板容器本身没有悬停材质。
+
+卡片使用 `ui-card`。跳转使用链接，就地操作使用按钮。带字段与单一查看入口的摘要用 `ui-card--actionable` 和 `ui-card-action`，卡片其余区域共享同一个链接。独立卡片无需外层容器。列表与宫格分别使用 `ui-card-list` 和 `ui-card-grid`，带侧图用 `ui-card--media`。
+
 卡片堆叠使用 `ui-card-stack`、`ui-card-stack-front` 与 `ui-card-stack.js`。用 `ui-card-deck` 将卡片堆叠和翻页控件成组。横向翻页控件在卡片下方居中，距卡片 4 px。纵向使用 `ui-card-deck--vertical`，翻页控件在右侧纵向排列；日语模板另外使用圆形发音按钮。
 
 卡片堆叠的露边、翻动手势和分页箭头使用同一方向。横向变体左右露边；纵向变体上下露边。日语练习模板使用与原页一致的横向层片、左右折角、扬声器及齿轮图标。

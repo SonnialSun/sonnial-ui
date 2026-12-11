@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>框架与容器 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=card-deck">
+  <link rel="stylesheet" href="ui.css?v=cards-panels">
   <link rel="stylesheet" href="catalog.css?v=layout-spacing">
   <script src="catalog.js?v=layout-spacing" defer></script>
   <script src="ui-dialog.js" defer></script>
@@ -60,32 +60,95 @@
     </details>
     </div>
     </section>    <section class="ui-section">
-    <h2 class="ui-section-title">面板</h2>
-    <div class="specimen ui-section-content">
-    <div class="ui-panel">单独使用的面板</div>
-    <div class="ui-panel-grid">
-      <div class="ui-panel">并列面板一</div>
-      <div class="ui-panel">并列面板二</div>
-    </div>
-    <details class="ui-panel ui-disclosure">
-      <summary><strong>可展开面板</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
-      <div class="ui-disclosure-body">适合筛选条件或设置。收起后保留面板标题。</div>
-    </details>
-    </div>
-    </section><section class="ui-section"><h2 class="ui-section-title">页内选项卡</h2><div class="ui-section-content ui-stack"><div class="ui-stack" data-ui-tabs>
+      <h2 class="ui-section-title" id="panels">面板</h2>
+      <div class="ui-section-content ui-flow">
+        <div class="ui-subsection">
+          <h3 class="ui-subsection-title">固定面板</h3>
+          <div class="ui-subsection-content ui-panel">
+            <header class="ui-panel-header"><h4 class="ui-panel-title">归档概览</h4></header>
+            <p class="ui-section-content ui-body-description">近期整理的记录按归档日期排列。</p>
+          </div>
+        </div>
+        <div class="ui-subsection">
+          <h3 class="ui-subsection-title">可伸展面板</h3>
+          <section class="ui-subsection-content ui-panel" aria-labelledby="card-filter-title">
+            <header class="ui-panel-header">
+              <h4 class="ui-panel-title" id="card-filter-title">筛选条件</h4>
+              <button class="ui-button ui-button--text ui-panel-toggle" type="button" aria-expanded="true" aria-controls="card-filter-fields">
+                <span class="ui-panel-expand">展开</span><span class="ui-panel-collapse">收起</span>
+                <svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg>
+              </button>
+            </header>
+            <div class="ui-panel-body ui-section-content ui-stack" id="card-filter-fields">
+              <fieldset>
+                <legend class="ui-panel-title">状态</legend>
+                <div class="row">
+                  <label class="ui-choice"><input type="radio" name="demo-filter-status" checked><span>全部</span></label>
+                  <label class="ui-choice"><input type="radio" name="demo-filter-status"><span>待核对</span></label>
+                  <label class="ui-choice"><input type="radio" name="demo-filter-status"><span>已核验</span></label>
+                </div>
+              </fieldset>
+              <label>搜索记录 <input class="ui-control" type="search" placeholder="输入记录名称"></label>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="ui-section"><h2 class="ui-section-title">页内选项卡</h2><div class="ui-section-content ui-stack"><div class="ui-stack" data-ui-tabs>
 <div class="row" role="tablist" aria-label="记录查看方式">
 <button class="ui-button" type="button" role="tab" id="view-summary" aria-controls="panel-summary" aria-selected="true" aria-pressed="true">概览</button>
 <button class="ui-button" type="button" role="tab" id="view-history" aria-controls="panel-history" aria-selected="false" aria-pressed="false" tabindex="-1">历史</button>
 </div><div class="ui-panel" role="tabpanel" id="panel-summary" aria-labelledby="view-summary" tabindex="0">已归档 6 条示例记录。</div>
 <div class="ui-panel" role="tabpanel" id="panel-history" aria-labelledby="view-history" tabindex="0" hidden>最近归档于 12 月 9 日。</div></div></div></section>
-<section class="ui-section"><h2 class="ui-section-title">卡片堆叠与翻页</h2>
-<div class="ui-section-content ui-flow">
+<section class="ui-section">
+  <h2 class="ui-section-title" id="cards">卡片</h2>
+  <div class="ui-section-content ui-flow">
+    <div class="ui-subsection">
+      <h3 class="ui-subsection-title">独立卡片与交互状态</h3>
+      <div class="ui-subsection-content ui-card-grid">
+        <div class="ui-stack">
+          <p class="ui-body-description">默认状态</p>
+          <a class="ui-card" href="record-list.html">
+            <div class="ui-card-body"><h4 class="ui-panel-title">记录列表</h4><p class="ui-body-description">按时间浏览已保存的记录。</p></div>
+          </a>
+        </div>
+        <div class="ui-stack">
+          <p class="ui-body-description">悬停状态预览</p>
+          <a class="ui-card" href="record-list.html" data-ui-preview="hover">
+            <div class="ui-card-body"><h4 class="ui-panel-title">记录列表</h4><p class="ui-body-description">按时间浏览已保存的记录。</p></div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="ui-subsection">
+      <h3 class="ui-subsection-title">图片卡片列表</h3>
+      <div class="ui-subsection-content ui-stack">
+        <div class="ui-card-list">
+          <a class="ui-card ui-card--media" href="https://commons.wikimedia.org/wiki/File:Gokayama_Blick_auf_Suganuma_01.jpg">
+            <img class="ui-card-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Gokayama_Blick_auf_Suganuma_01.jpg/960px-Gokayama_Blick_auf_Suganuma_01.jpg" alt="从山坡俯瞰菅沼合掌造聚落" loading="lazy" decoding="async">
+            <div class="ui-card-body"><h4 class="ui-panel-title">菅沼合掌造聚落</h4><p class="ui-body-description" lang="ja">菅沼合掌造り集落</p><p class="ui-body-description">日本 · 富山县 · 历史聚落</p></div>
+          </a>
+          <a class="ui-card ui-card--media" href="https://commons.wikimedia.org/wiki/File:Eiheiji_Visitor%27s_Gate.jpg">
+            <img class="ui-card-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Eiheiji_Visitor%27s_Gate.jpg/960px-Eiheiji_Visitor%27s_Gate.jpg" alt="永平寺通用门" loading="lazy" decoding="async">
+            <div class="ui-card-body"><h4 class="ui-panel-title">永平寺</h4><p class="ui-body-description" lang="ja">永平寺</p><p class="ui-body-description">日本 · 福井县 · 寺院</p></div>
+          </a>
+        </div>
+        <p class="ui-body-description">图片署名（按展示顺序）：Zairon，<a class="ui-button ui-button--text" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>；Kstigarbha，<a class="ui-button ui-button--text" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</p>
+      </div>
+    </div>
+    <div class="ui-subsection">
+      <h3 class="ui-subsection-title">卡片宫格</h3>
+      <div class="ui-subsection-content ui-card-grid">
+        <a class="ui-card" href="data.html#summary-cards"><div class="ui-card-body"><h4 class="ui-panel-title">摘要卡片</h4><p class="ui-body-description">查看状态、结构化字段与操作入口。</p></div></a>
+        <a class="ui-card" href="practice-settings.html"><div class="ui-card-body"><h4 class="ui-panel-title">日语练习</h4><p class="ui-body-description">打开练习模板并试用翻卡。</p></div></a>
+      </div>
+    </div>
   <div class="ui-subsection" data-stack-demo>
     <h3 class="ui-subsection-title">横向堆叠</h3>
     <div class="ui-subsection-content ui-stack">
       <p class="ui-body-description">卡片两侧露出层片，左右滑动切换。</p>
       <div class="ui-card-deck">
-        <div class="ui-card-stack ui-card-stack--horizontal" data-ui-card-stack="horizontal"><div class="ui-panel ui-card-stack-front stack-demo-panel"><p class="ui-page-title" lang="ja" data-stack-example>あ</p></div></div>
+        <div class="ui-card-stack ui-card-stack--horizontal" data-ui-card-stack="horizontal"><div class="ui-card ui-card-stack-front stack-demo-panel"><p class="ui-page-title" lang="ja" data-stack-example>あ</p></div></div>
         <nav class="ui-card-pager" aria-label="横向堆叠翻页">
           <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-previous aria-label="上一张" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-left"/></svg></button>
           <output class="ui-body-description" data-stack-count aria-live="polite">1 / 3</output>
@@ -99,7 +162,7 @@
     <div class="ui-subsection-content ui-stack">
       <p class="ui-body-description">卡片上下露出层片，上下滑动切换。</p>
       <div class="ui-card-deck ui-card-deck--vertical">
-        <div class="ui-card-stack ui-card-stack--vertical" data-ui-card-stack="vertical"><div class="ui-panel ui-card-stack-front stack-demo-panel"><p class="ui-page-title" lang="ja" data-stack-example>あ</p></div></div>
+        <div class="ui-card-stack ui-card-stack--vertical" data-ui-card-stack="vertical"><div class="ui-card ui-card-stack-front stack-demo-panel"><p class="ui-page-title" lang="ja" data-stack-example>あ</p></div></div>
         <nav class="ui-card-pager" aria-label="纵向堆叠翻页">
           <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-previous aria-label="上一张" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-up"/></svg></button>
           <output class="ui-body-description" data-stack-count aria-live="polite">1 / 3</output>

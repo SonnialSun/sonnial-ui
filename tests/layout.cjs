@@ -9,11 +9,12 @@ async function verifyLayout() {
     for (const width of [1280, 390, 320]) {
       await page.setViewportSize({width, height: 820});
       await page.goto(base);
-      const layout = await page.locator('#colors').evaluate(section => {
+      const layout = await page.locator('#colors').evaluate(title => {
+        const section = title.closest('section');
         const rect = element => element.getBoundingClientRect();
         const groups = [...section.querySelectorAll('.ui-subsection')];
         return {
-          titleToContent: rect(section.querySelector('.ui-section-content')).top - rect(section.querySelector('h2')).bottom,
+          titleToContent: rect(section.querySelector('.ui-section-content')).top - rect(title).bottom,
           sectionGaps: groups.slice(1).map((group, index) => rect(group).top - rect(groups[index]).bottom),
           firstGaps: groups.map(group => rect(group.querySelector('.ui-subsection-content').firstElementChild).top - rect(group.querySelector('h3')).bottom),
           descriptionGap: groups.map(group => {
