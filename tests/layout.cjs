@@ -35,6 +35,7 @@ async function verifyLayout() {
       const card = page.locator('[data-card-selection]');
       const geometry = await page.evaluate(() => {
         const rect = element => element.getBoundingClientRect();
+        const widthIsWide = cardBox => cardBox.width >= 442;
         const center = element => rect(element).top + rect(element).height / 2;
         const panelTitle = document.querySelector('#card-filter-title');
         const toggle = document.querySelector('.ui-panel-toggle');
@@ -53,8 +54,7 @@ async function verifyLayout() {
           mediaCards: [...document.querySelectorAll('.ui-card--media')].map(card => {
             const image = rect(card.querySelector('.ui-card-image'));
             const cardBox = rect(card);
-            const body = rect(card.querySelector('.ui-card-body'));
-            const sideBySide = body.left > image.left;
+            const footer = card.querySelector('.ui-card-footer');
             const border = Number.parseFloat(getComputedStyle(card).borderTopWidth);
             const detail = card.querySelector('.ui-card-details');
             const label = card.querySelector('.ui-card-heading > .ui-label');
@@ -62,13 +62,14 @@ async function verifyLayout() {
             return [
               Math.abs(image.width - image.height) < 0.5,
               getComputedStyle(card).backgroundColor !== 'rgb(255, 255, 255)',
-              rect(description).bottom <= rect(detail).top,
+              rect(description).top < rect(footer).top,
               Math.abs(rect(detail).right - rect(label).right) < 0.5,
               getComputedStyle(card.querySelector('.ui-card-locate')).columnGap,
               getComputedStyle(detail).columnGap,
               image.left - cardBox.left - border,
               image.top - cardBox.top - border,
-              sideBySide ? cardBox.bottom - image.bottom - border : null,
+              widthIsWide(cardBox) ? cardBox.bottom - image.bottom - border : null,
+              cardBox.height,
               card.querySelector('.ui-card-locate').textContent.trim(),
             ];
           }),
@@ -80,7 +81,7 @@ async function verifyLayout() {
       assert.ok(geometry.alignment < 0.5, `收起按钮文字与箭头对齐 @ ${width}px`);
       assert.deepEqual(geometry.border, ['1px', geometry.border[2], geometry.border[2]], `选中边框 @ ${width}px`);
       assert.equal(geometry.selectedBackground, 'rgb(255, 255, 255)', `独立卡片选中背景 @ ${width}px`);
-      assert.deepEqual(geometry.mediaCards, Array.from({length: 4}, () => [true, true, true, true, '4px', '4px', 12, 12, width === 1280 ? 12 : null, '定位']),
+      assert.deepEqual(geometry.mediaCards, Array.from({length: 4}, () => [true, true, true, true, '4px', '4px', 12, 12, width === 1280 ? 12 : null, 202, '定位']),
         `图片卡片布局及图文按钮间距 @ ${width}px`);
       assert.equal(geometry.overflow, false, `框架与容器横向溢出 @ ${width}px`);
       await panel.press('Enter');

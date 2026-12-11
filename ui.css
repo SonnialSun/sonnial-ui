@@ -266,15 +266,31 @@
   }
   .ui-card-grid--media { grid-template-columns: repeat(auto-fit, minmax(min(100%, 442px), 1fr)); }
   .ui-card-media-layout {
+    /* Reserve space for the text and the standard 44 px action row. */
+    --ui-card-media-text-height: 124px;
+    block-size: calc(var(--ui-card-media-text-height) + var(--ui-gap-subsection-content) + var(--ui-control-height));
     display: grid;
-    gap: var(--ui-space-3);
-    align-items: center;
+    grid-template-columns: min(38%, 120px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: var(--ui-space-3);
+    row-gap: var(--ui-gap-subsection-content);
   }
+  .ui-card-media-layout > .ui-card-body {
+    align-content: start;
+    min-block-size: 0;
+    overflow: auto;
+  }
+  .ui-card-media-layout > .ui-card-footer { grid-column: 1 / -1; }
   @container (min-width: 416px) {
-    .ui-card-media-layout { grid-template-columns: min(50%, 224px) minmax(0, 1fr); }
+    .ui-card-media-layout {
+      grid-template-columns: calc(var(--ui-card-media-text-height) + var(--ui-gap-subsection-content) + var(--ui-control-height)) minmax(0, 1fr);
+    }
+    .ui-card-media-layout > .ui-card-image { grid-row: 1 / -1; }
+    .ui-card-media-layout > .ui-card-footer { grid-column: 2; }
   }
   .ui-card-image {
     display: block;
+    align-self: start;
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: 1;
