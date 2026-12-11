@@ -5,6 +5,7 @@ h2:not(.ui-section-title) { font-size: 20px; }
 .row { display: flex; flex-wrap: wrap; gap: var(--ui-space-2) var(--ui-space-3); }
 .muted { color: var(--ui-muted); }
 .results { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--ui-space-2); }
+.results.ui-section-content { margin-block-start: var(--ui-gap-section-content); }
 .swatches { list-style: none; padding: 0; margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
 .swatch { display: block; min-height: 34px; border-radius: var(--ui-radius-label); margin-bottom: var(--ui-space-2); }
 .canvas { background: var(--ui-canvas); }
@@ -49,5 +50,5 @@ summary { cursor: pointer; }
 #examples > p { margin-bottom: var(--ui-gap-section-content); }
 #examples .ui-example-body, #travel > .results { margin-top: var(--ui-gap-section-content); }
 #tokens > .ui-section .ui-section-content > .swatches { margin-block-start: 0; }
-.layout-rules { padding-inline-start: var(--ui-space-6); }
+.layout-rules { margin-block-end: 0; padding-inline-start: var(--ui-space-6); }
 .layout-rules > li + li { margin-block-start: var(--ui-space-2); }
