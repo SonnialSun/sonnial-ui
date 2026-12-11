@@ -154,6 +154,8 @@ for (const example of document.querySelectorAll('[data-media-card-demo]')) {
     details.addEventListener('click', () => {
       content.hidden = !content.hidden;
       details.setAttribute('aria-expanded', String(!content.hidden));
+      const body = content.parentElement;
+      body.scrollTop = content.hidden ? 0 : body.scrollHeight;
     });
   }
 
