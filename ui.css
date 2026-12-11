@@ -18,8 +18,7 @@
     --ui-shadow-control: 0 4px 13px rgb(52 70 89 / 8.6%), inset 0 1px 1px rgb(255 255 255 / 75%);
     --ui-shadow-panel: inset 0 1px 1px rgb(255 255 255 / 75%), 0 8px 24px rgb(36 42 52 / 10%);
     --ui-selected: linear-gradient(#26272a, #1b1c1f);
-    --ui-selected-text: #f5f6f8;
-    --ui-focus: #36526f;
+    --ui-selected-text: #fff;
     --ui-warning: #fc4b24;
     --ui-radius-panel: 16px;
     --ui-radius-control: 8px;
@@ -46,7 +45,11 @@
 }
 @layer ui-components {
   .shared-ui *, .shared-ui *::before, .shared-ui *::after { box-sizing: border-box; }
-  .shared-ui :focus-visible { outline: 2px solid var(--ui-focus); outline-offset: -3px; }
+  .shared-ui :focus-visible,
+  .shared-ui .ui-choice input:focus-visible + span {
+    outline: 1px solid var(--ui-text);
+    outline-offset: 0;
+  }
   .ui-page-shell {
     display: grid;
     gap: var(--ui-space-3);
@@ -227,6 +230,7 @@
     justify-content: center;
     gap: var(--ui-space-2);
   }
+  .ui-button--icon-after { gap: var(--ui-space-1); }
   .ui-button--with-icon .ui-icon { width: 16px; height: 16px; }
   .ui-button.ui-icon-button {
     display: inline-grid;
@@ -332,9 +336,9 @@
     line-height: 1.25;
     white-space: nowrap;
     padding: 0 var(--ui-space-2);
-    border: 1px solid var(--ui-line);
+    border: 1px solid var(--ui-text);
     border-radius: var(--ui-radius-label);
-    color: var(--ui-muted);
+    color: var(--ui-text);
     font-size: 13px;
   }
   .ui-label[data-tone="strong"] {
@@ -344,12 +348,12 @@
   }
   .ui-label[data-tone="warning"] { color: var(--ui-warning); border-color: var(--ui-warning); }
   .ui-label[data-tone="warning-strong"] {
-    color: var(--ui-text);
+    color: var(--ui-selected-text);
     background: var(--ui-warning);
     border-color: var(--ui-warning);
   }
   .ui-choice { position: relative; display: inline-grid; }
   .ui-choice > span { display: grid; place-items: center; }
   .ui-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .ui-choice input:focus-visible + span { outline: 2px solid var(--ui-focus); outline-offset: -3px; }
+  .shared-ui .ui-choice input:focus-visible { outline: none; }
 }
