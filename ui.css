@@ -134,7 +134,7 @@
     display: grid;
     gap: var(--ui-space-1);
   }
-  .ui-page-title, .ui-page-subtitle, .ui-section-title, .ui-subsection-title { margin: 0; }
+  .ui-page-title, .ui-page-subtitle, .ui-section-title, .ui-subsection-title, .ui-panel-title { margin: 0; }
   .ui-page-title {
     font-size: var(--ui-type-page);
     font-weight: 600;
@@ -152,7 +152,7 @@
     font-weight: 600;
     line-height: 28px;
   }
-  .ui-subsection-title {
+  .ui-subsection-title, .ui-panel-title {
     font-size: var(--ui-type-subsection);
     font-weight: 600;
     line-height: 1.5;

@@ -3,7 +3,6 @@ h1, h2, p { margin: 0; }
 h1:not(.ui-page-title) { font-size: clamp(26px, 6vw, 38px); }
 h2:not(.ui-section-title) { font-size: 20px; }
 .row { display: flex; flex-wrap: wrap; gap: var(--ui-space-2) var(--ui-space-3); }
-section { display: grid; gap: var(--ui-space-3); margin-bottom: var(--ui-space-4); }
 .muted { color: var(--ui-muted); }
 .results { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--ui-space-2); }
 .swatches { list-style: none; padding: 0; margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
@@ -22,16 +21,13 @@ summary { cursor: pointer; }
 
 .hierarchy-example { margin-block: var(--ui-space-4) 0; }
 .hierarchy-body { margin-top: var(--ui-gap-section); }
-.hierarchy-example section { display: block; margin-bottom: 0; }
 .hierarchy-example p.ui-subsection-content { margin-top: var(--ui-gap-subsection-content); }
-.hierarchy-notes { margin-block: 0; padding-inline-start: var(--ui-space-6); color: var(--ui-muted); }
-.specimen { display: grid; gap: var(--ui-gap-subsection-content); margin-top: var(--ui-gap-section-content); }
+.specimen { display: grid; gap: var(--ui-gap-section-content); margin-top: var(--ui-gap-section); }
 
 .template-back { display: inline-block; margin-bottom: var(--ui-space-4); color: var(--ui-muted); }
 .template-flow { margin-top: var(--ui-gap-section); }
 
 .catalog-content { margin-top: var(--ui-gap-section); }
-.specimen + .specimen { margin-top: var(--ui-gap-section); }
 .type-scale { display: grid; gap: var(--ui-space-3); margin-block-end: 0; }
 .type-scale > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--ui-space-2); }
 .type-scale dd { margin: 0; color: var(--ui-muted); }
@@ -48,3 +44,10 @@ summary { cursor: pointer; }
 .shadow-comparison figcaption { margin-top: var(--ui-space-2); }
 
 .shadow-sample { display: block; pointer-events: none; }
+
+#controls > .ui-subsection-title { margin-block: var(--ui-gap-subsection) var(--ui-gap-subsection-content); }
+#examples > p { margin-bottom: var(--ui-gap-section-content); }
+#examples .ui-example-body, #travel > .results { margin-top: var(--ui-gap-section-content); }
+#tokens > .ui-section .ui-section-content > .swatches { margin-block-start: 0; }
+.layout-rules { padding-inline-start: var(--ui-space-6); }
+.layout-rules > li + li { margin-block-start: var(--ui-space-2); }

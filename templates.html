@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>页面模板 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=icon-focus-label">
-  <link rel="stylesheet" href="catalog.css?v=icon-focus-label">
+  <link rel="stylesheet" href="ui.css?v=layout-guide">
+  <link rel="stylesheet" href="catalog.css?v=layout-guide">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -23,19 +23,26 @@
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">页面模板</h1></header>
-  <section class="catalog-content" aria-label="模板列表">
-    <ul class="results ui-panel-grid">
+    <header class="ui-page-heading"><h1 class="ui-page-title">页面模板</h1><p class="ui-page-subtitle">用完整页面示例理解组件如何组织。</p></header>
+  <div class="catalog-content ui-flow">
+  <section class="ui-section">
+    <h2 class="ui-section-title">布局规范</h2>
+    <p class="ui-section-content">查看页面结构、标题、间距和容器规则。 <a href="layout.html">打开布局规范</a></p>
+  </section>
+  <section class="ui-section" aria-labelledby="template-list">
+    <h2 class="ui-section-title" id="template-list">模板示例</h2>
+    <ul class="results ui-panel-grid ui-section-content">
       <li class="ui-panel">
-        <h2 class="ui-section-title"><a href="record-list.html">记录列表</a></h2>
+        <h3 class="ui-panel-title"><a href="record-list.html">记录列表</a></h3>
         <p class="ui-subsection-content">适用于搜索、结果列表和按需展开的历史详情。</p>
       </li>
       <li class="ui-panel">
-        <h2 class="ui-section-title"><a href="practice-settings.html">练习设置</a></h2>
+        <h3 class="ui-panel-title"><a href="practice-settings.html">练习设置</a></h3>
         <p class="ui-subsection-content">适用于在手机上完成一组简短的表单选择。</p>
       </li>
     </ul>
   </section>
+  </div>
   </main>
 </div>
 </body>
