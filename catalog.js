@@ -108,11 +108,3 @@ document.querySelector('#archive-query')?.addEventListener('input', event => {
   const count = rows.filter(row => !row.hidden).length;
   document.querySelector('#archive-count').textContent = `共 ${count} 条记录`;
 });
-
-document.querySelector('#practice-form')?.addEventListener('submit', event => {
-  event.preventDefault();
-  const values = new FormData(event.currentTarget);
-  const status = document.querySelector('#kana-status');
-  const audio = values.has('audio') ? '显示发音提示' : '隐藏发音提示';
-  status.textContent = `已应用：${values.get('script')} · ${values.get('range')} · ${audio}`;
-});

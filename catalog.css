@@ -46,3 +46,23 @@ summary { cursor: pointer; }
 .layout-rules { margin-block-end: 0; padding-inline-start: var(--ui-space-6); }
 .layout-rules > li + li { margin-block-start: var(--ui-space-2); }
 .shared-ui [hidden] { display: none !important; }
+
+.practice-page { display: grid; gap: var(--ui-space-3); }
+.practice-heading { display: flex; align-items: start; justify-content: space-between; gap: var(--ui-space-3); margin-bottom: var(--ui-space-2); }
+.practice-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ui-space-2); }
+.practice-modes .ui-button { padding-inline: var(--ui-space-1); }
+.practice-settings { padding: var(--ui-space-2) var(--ui-space-4); }
+.practice-scope { display: block; }
+.practice-deck { display: grid; gap: var(--ui-space-2); }
+.practice-card {
+  display: grid;
+  place-content: center;
+  gap: var(--ui-space-3);
+  min-height: clamp(220px, 40svh, 390px);
+  color: var(--ui-text);
+  font: inherit;
+  cursor: pointer;
+}
+.practice-glyph { font-size: clamp(40px, 13vw, 96px); line-height: 1.2; }
+.practice-pager { display: flex; align-items: center; justify-content: space-between; }
+#next-card .ui-icon { rotate: 180deg; }
