@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>基础样式 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css">
-  <link rel="stylesheet" href="catalog.css">
+  <link rel="stylesheet" href="ui.css?v=shadow-2">
+  <link rel="stylesheet" href="catalog.css?v=shadow-2">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -55,7 +55,20 @@
             <h3 class="ui-subsection-title">阴影</h3>
             <div class="ui-subsection-content">
     <ul class="results">
-      <li><button class="ui-button" type="button" data-demo>控件 · 微阴影</button><span id="button-status" role="status"></span></li>
+      <li class="shadow-comparison">
+        <figure>
+          <div class="shadow-sample shadow-sample--default" aria-hidden="true"></div>
+          <figcaption>默认阴影</figcaption>
+        </figure>
+        <figure>
+          <div class="shadow-sample shadow-sample--hover" aria-hidden="true"></div>
+          <figcaption>Hover 阴影</figcaption>
+        </figure>
+        <figure>
+          <div class="shadow-sample shadow-sample--selected" aria-hidden="true"></div>
+          <figcaption>选中态 Hover 阴影</figcaption>
+        </figure>
+      </li>
       <li class="ui-panel">面板 · 内侧高光与外投影</li>
     </ul>
             </div>

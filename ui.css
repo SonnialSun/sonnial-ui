@@ -177,8 +177,17 @@
     stroke-linejoin: round;
     vertical-align: middle;
   }
-  .ui-button, .ui-control, .ui-choice > span {
-    min-height: 44px;
+  .ui-button {
+    appearance: none;
+    min-height: var(--ui-control-height);
+    padding: var(--ui-space-2) var(--ui-space-3);
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  .ui-button:where(:not(.ui-button--text, .ui-icon-button--bare)),
+  .ui-control, .ui-choice > span {
+    min-height: var(--ui-control-height);
     border: 1px solid var(--ui-line);
     border-radius: var(--ui-radius-control);
     color: inherit;
@@ -186,10 +195,10 @@
     padding: var(--ui-space-2) var(--ui-space-3);
     font: inherit;
   }
-  .ui-button:not(:disabled), .ui-control { box-shadow: var(--ui-shadow-control); }
+  .ui-button:where(:not(:disabled, .ui-button--text, .ui-icon-button--bare)), .ui-control { box-shadow: var(--ui-shadow-control); }
   .ui-button, .ui-choice > span { cursor: pointer; }
   .ui-button:disabled { opacity: .5; cursor: default; }
-  .ui-button { background: var(--ui-control-rest); }
+  .ui-button:where(:not(.ui-button--text, .ui-icon-button--bare)) { background: var(--ui-control-rest); }
   .ui-button--primary, .ui-button[aria-pressed="true"], .ui-choice input:checked + span {
     color: var(--ui-selected-text);
     background: var(--ui-selected);
@@ -206,11 +215,12 @@
   }
   .ui-icon-button--round { border-radius: 50%; }
   .ui-button:is(.ui-button--text, .ui-icon-button--bare) {
-    border-color: transparent;
-    background: transparent;
+    border: 0;
+    background: none;
     color: var(--ui-muted);
     box-shadow: none;
   }
+  .ui-button--text { padding-inline: 0; }
   .ui-button:is(.ui-button--text, .ui-icon-button--bare):focus-visible { color: var(--ui-text); }
   @media (hover: hover) {
     .ui-button:not(:disabled, .ui-button--text, .ui-icon-button--bare):hover,
