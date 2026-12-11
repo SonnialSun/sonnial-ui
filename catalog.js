@@ -109,19 +109,18 @@ document.querySelector('#archive-query')?.addEventListener('input', event => {
   document.querySelector('#archive-count').textContent = `共 ${count} 条记录`;
 });
 
-const stackExample = document.querySelector('#stack-demo');
-if (stackExample) {
+for (const stackExample of document.querySelectorAll('[data-stack-demo]')) {
   const examples = ['あ', 'い', 'う'];
-  const previous = stackExample.querySelector('#stack-previous');
-  const next = stackExample.querySelector('#stack-next');
+  const previous = stackExample.querySelector('[data-stack-previous]');
+  const next = stackExample.querySelector('[data-stack-next]');
   let index = 0;
 
   function flipExample(step) {
     const destination = index + step;
     if (destination < 0 || destination >= examples.length) return;
     index = destination;
-    stackExample.querySelector('#stack-example-card').textContent = examples[index];
-    stackExample.querySelector('#stack-count').textContent = `${index + 1} / ${examples.length}`;
+    stackExample.querySelector('[data-stack-example]').textContent = examples[index];
+    stackExample.querySelector('[data-stack-count]').textContent = `${index + 1} / ${examples.length}`;
     previous.disabled = index === 0;
     next.disabled = index === examples.length - 1;
   }

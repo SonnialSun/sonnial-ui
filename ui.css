@@ -457,35 +457,41 @@
 
 @layer ui-components {
   .ui-card-stack {
+    --ui-stack-edge: clamp(6px, 1.6vw, 11px);
+    --ui-stack-back: linear-gradient(155deg, #e6edf3, #cfdbe5);
+    --ui-stack-middle: linear-gradient(155deg, #f5f8fa, #dfe7ee);
     position: relative;
     isolation: isolate;
-    margin-inline: var(--ui-space-4);
-    padding-block-end: var(--ui-space-3);
-    touch-action: pan-y;
     user-select: none;
   }
+  .ui-card-stack--horizontal { margin-inline: calc(2 * var(--ui-stack-edge)); touch-action: pan-y pinch-zoom; }
+  .ui-card-stack--vertical { margin-block: calc(2 * var(--ui-stack-edge)); touch-action: pan-x pinch-zoom; }
   .ui-card-stack::before, .ui-card-stack::after {
     position: absolute;
     z-index: -1;
     content: "";
     border: 1px solid var(--ui-edge);
     border-radius: var(--ui-radius-panel);
-    background: var(--ui-canvas);
     box-shadow: var(--ui-shadow-control);
     pointer-events: none;
   }
-  .ui-card-stack::before { inset: 12px 20px 0; }
-  .ui-card-stack::after { inset: 6px 10px var(--ui-space-2); }
+  .ui-card-stack::before { background: var(--ui-stack-back); }
+  .ui-card-stack::after { background: var(--ui-stack-middle); }
+  .ui-card-stack--horizontal::before { inset: 20px calc(-2 * var(--ui-stack-edge)); }
+  .ui-card-stack--horizontal::after { inset: 10px calc(-1 * var(--ui-stack-edge)); }
+  .ui-card-stack--vertical::before { inset: calc(-2 * var(--ui-stack-edge)) 20px; }
+  .ui-card-stack--vertical::after { inset: calc(-1 * var(--ui-stack-edge)) 10px; }
   .ui-card-stack-front {
     width: 100%;
-    background: var(--ui-surface);
+    background: linear-gradient(155deg, #fcfdfe, #f2f5f8 70%, #edf1f5);
     transform: translateX(var(--ui-stack-shift, 0px));
   }
+  .ui-card-stack--vertical .ui-card-stack-front { transform: translateY(var(--ui-stack-shift, 0px)); }
   .ui-card-pager {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: var(--ui-space-2);
   }
-  .ui-card-pager output { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+  .ui-card-pager output { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
 }
