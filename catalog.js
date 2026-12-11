@@ -1,5 +1,8 @@
 for (const button of document.querySelectorAll('[data-demo]')) {
   button.addEventListener('click', () => {
+    if (button.hasAttribute('aria-pressed')) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+    }
     const status = document.querySelector('#button-status');
     status.textContent = `已触发${button.getAttribute('aria-label') || button.textContent}`;
   });

@@ -8,6 +8,11 @@
     --ui-surface: #fff;
     --ui-glass: rgb(255 255 255 / 24%);
     --ui-edge: rgb(255 255 255 / 48%);
+    --ui-control-rest: #f7f8fa;
+    --ui-hover-white: #fff;
+    --ui-shadow-hover: 0 6px 18px rgb(36 42 52 / 16%);
+    --ui-shadow-selected-hover: 0 8px 21px rgb(20 22 27 / 24%);
+    --ui-selected-hover: linear-gradient(#35363a, #242528);
     --ui-shadow-control: 0 1px 2px rgb(36 42 52 / 7%);
     --ui-shadow-panel: inset 0 1px 1px rgb(255 255 255 / 75%), 0 8px 24px rgb(36 42 52 / 10%);
     --ui-selected: linear-gradient(#26272a, #1b1c1f);
@@ -77,7 +82,6 @@
     text-decoration: none;
   }
   .ui-page-menu a small { display: none; }
-  .ui-page-menu a:not([aria-current]):hover { background: var(--ui-glass); }
   .ui-page-menu a[aria-current] {
     border-color: transparent;
     background: var(--ui-selected);
@@ -185,7 +189,7 @@
   .ui-button:not(:disabled), .ui-control { box-shadow: var(--ui-shadow-control); }
   .ui-button, .ui-choice > span { cursor: pointer; }
   .ui-button:disabled { opacity: .5; cursor: default; }
-  .ui-button:not(:disabled):hover, .ui-choice:hover > span { border-color: var(--ui-muted); }
+  .ui-button { background: var(--ui-control-rest); }
   .ui-button--primary, .ui-button[aria-pressed="true"], .ui-choice input:checked + span {
     color: var(--ui-selected-text);
     background: var(--ui-selected);
@@ -201,14 +205,37 @@
     line-height: 1;
   }
   .ui-icon-button--round { border-radius: 50%; }
-  .ui-button.ui-icon-button--bare {
+  .ui-button:is(.ui-button--text, .ui-icon-button--bare) {
     border-color: transparent;
     background: transparent;
     color: var(--ui-muted);
     box-shadow: none;
   }
-  .ui-button.ui-icon-button--bare:not(:disabled):hover,
-  .ui-button.ui-icon-button--bare:focus-visible { color: var(--ui-text); }
+  .ui-button:is(.ui-button--text, .ui-icon-button--bare):focus-visible { color: var(--ui-text); }
+  @media (hover: hover) {
+    .ui-button:not(:disabled, .ui-button--text, .ui-icon-button--bare):hover,
+    .ui-choice:hover > input:not(:disabled) + span,
+    .ui-control:not(:disabled, [readonly]):hover,
+    .ui-page-menu a:not([aria-current]):hover {
+      background-color: var(--ui-hover-white);
+      box-shadow: var(--ui-shadow-hover);
+    }
+    .ui-button:not(:disabled, .ui-button--text, .ui-icon-button--bare):hover,
+    .ui-choice:hover > input:not(:disabled) + span { transform: translateY(-1px); }
+    .ui-button:is(.ui-button--primary, [aria-pressed="true"]):not(:disabled, .ui-button--text, .ui-icon-button--bare):hover,
+    .ui-choice:hover > input:checked:not(:disabled) + span,
+    .ui-page-menu a[aria-current]:hover {
+      background: var(--ui-selected-hover);
+      color: var(--ui-selected-text);
+      box-shadow: var(--ui-shadow-selected-hover);
+    }
+    .ui-button:is(.ui-button--text, .ui-icon-button--bare):not(:disabled):hover,
+    .ui-disclosure > summary:hover .ui-disclosure-action { color: var(--ui-text); }
+  }
+  @media (hover: hover) and (min-width: 800px) {
+    .ui-page-menu a:not([aria-current]):hover { background: var(--ui-glass); box-shadow: none; }
+  }
+  .ui-button:not(:disabled):active { transform: none; }
   .ui-disclosure > summary {
     display: flex;
     align-items: center;
