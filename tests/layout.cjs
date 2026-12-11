@@ -79,16 +79,21 @@ async function verifyLayout() {
         const center = element => rect(element).top + rect(element).height / 2;
         const panelTitle = document.querySelector('#card-filter-title');
         const toggle = document.querySelector('.ui-panel-toggle');
-        const label = document.querySelector('#card-filter-fields .ui-field > span');
+        const search = document.querySelector('#panel-search');
+        const filterRows = [...document.querySelectorAll('.ui-filter-options')];
+        const searchIcon = search.previousElementSibling;
+        const menu = document.querySelector('[data-menu-demo]');
         const title = document.querySelector('#selected-card-title');
         const subtitle = title.nextElementSibling;
         const copy = document.querySelector('#selected-card-copy');
         const selection = getComputedStyle(title.closest('.ui-card'));
         return {
           type: [panelTitle, title, subtitle, copy].map(element => getComputedStyle(element).fontSize),
-          gaps: [rect(label.nextElementSibling).top - rect(label).bottom,
-            rect(subtitle).top - rect(title).bottom, rect(copy).top - rect(subtitle).bottom],
-          alignment: Math.abs(center(toggle.querySelector('.ui-panel-collapse')) - center(toggle.querySelector('svg'))),
+          gaps: [rect(subtitle).top - rect(title).bottom, rect(copy).top - rect(subtitle).bottom],
+          filterAlignment: filterRows.map(row => rect(row.firstElementChild).left - rect(search).left),
+          searchAlignment: Math.abs(center(search) - center(searchIcon)),
+          menuTarget: rect(menu.querySelector('.ui-menu-item')).height,
+          alignment: Math.abs(center(toggle) - center(toggle.querySelector('svg'))),
           border: [selection.borderTopWidth, selection.borderTopColor, selection.color],
           selectedBackground: selection.backgroundColor,
           mediaCards: [...document.querySelectorAll('.ui-card--media')].map(card => {
@@ -117,8 +122,11 @@ async function verifyLayout() {
         };
       });
       assert.deepEqual(geometry.type, ['18px', '18px', '13px', '14px'], `面板和卡片字号 @ ${width}px`);
-      assert.deepEqual(geometry.gaps, [4, 4, 8], `字段和卡片间距 @ ${width}px`);
-      assert.ok(geometry.alignment < 0.5, `收起按钮文字与箭头对齐 @ ${width}px`);
+      assert.deepEqual(geometry.gaps, [4, 8], `卡片间距 @ ${width}px`);
+      assert.deepEqual(geometry.filterAlignment, [0, 0], `筛选控件对齐 @ ${width}px`);
+      assert.ok(geometry.searchAlignment < 0.5, `搜索图标对齐 @ ${width}px`);
+      assert.ok(geometry.menuTarget >= 44, `菜单热区 @ ${width}px`);
+      assert.ok(geometry.alignment < 0.5, `收起按钮与箭头对齐 @ ${width}px`);
       assert.deepEqual(geometry.border, ['1px', geometry.border[2], geometry.border[2]], `选中边框 @ ${width}px`);
       assert.equal(geometry.selectedBackground, 'rgb(255, 255, 255)', `独立卡片选中背景 @ ${width}px`);
       assert.deepEqual(geometry.mediaCards, Array.from({length: 6}, () => [true, true, true, true, '4px', '4px', 12, 12, width === 1280 ? 12 : null, 202, '定位']),

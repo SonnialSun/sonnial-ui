@@ -165,3 +165,12 @@ for (const example of document.querySelectorAll('[data-media-card-demo]')) {
     });
   }
 }
+
+for (const menu of document.querySelectorAll('[data-menu-demo]')) {
+  menu.addEventListener('click', event => {
+    const item = event.target.closest('.ui-menu-item');
+    if (!item) return;
+    menu.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    item.setAttribute('aria-current', 'true');
+  });
+}

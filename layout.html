@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=content-grid">
+  <link rel="stylesheet" href="ui.css?v=health-components">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js" defer></script>
 </head>
@@ -63,11 +63,11 @@
         </div>
       </section>
       <section class="ui-section">
-        <h2 class="ui-section-title">内容容器</h2>
+        <h2 class="ui-section-title" id="filter-panel">内容容器</h2>
         <ul class="layout-rules ui-section-content ui-reading">
           <li>页面标题与内容分组标题可直接放在底色上。筛选、设置或需要持续可见的一组内容可放在面板中。</li>
           <li>面板统一包住一组内容，默认四周各留 24 px；内部列表用普通行。独立面板需要并列时，用公共网格按容器宽度换列。</li>
-          <li>面板自己的标题使用内容一级标题的字号（18 px），标题栏不加分隔线。按需阅读的历史、说明等可使用折叠分组；关闭状态仍保留标题和操作提示。留在当前任务中的轻量设置用可展开面板；需要独立操作的设置用响应式对话框，移动端居中，桌面端从右侧打开。对话框标题与正文使用同一条左对齐线，正文按并列主题使用一级标题。只有主题本身需要细分时才使用二级标题。</li>
+          <li>面板自己的标题使用内容一级标题的字号（18 px），标题栏不加分隔线。按需阅读的历史、说明等可使用折叠分组；关闭状态仍保留标题和操作提示。留在当前任务中的轻量设置用可伸展面板，标题栏右侧放收起箭头。筛选项采用左标签、右控件的行布局，状态、时间和搜索沿同一条控件起始线对齐；需要独立操作的设置用响应式对话框，移动端居中，桌面端从右侧打开。对话框标题与正文使用同一条左对齐线，正文按并列主题使用一级标题。只有主题本身需要细分时才使用二级标题。</li>
         </ul>
       </section>
       <section class="ui-section" aria-labelledby="columns">
@@ -93,6 +93,10 @@
             </div>
           </div>
         </div>
+      </section>
+      <section class="ui-section">
+        <h2 class="ui-section-title" id="menu-item-spec">菜单分组与菜单项</h2>
+        <p class="ui-section-content ui-reading">分组标题使用辅助文字。菜单行共用至少 44 px 的操作区、12 px 水平内边距和深色选中材质。双行在主标题下增加辅助文字，可在前面加序号。计数放在主标题行末尾，提示文字沿用行文字色，数字沿用警示橙红色，也可只显示数字圆点。</p>
       </section>
       <section class="ui-section">
         <h2 class="ui-section-title">对齐与窄屏</h2>
