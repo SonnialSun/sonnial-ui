@@ -454,3 +454,38 @@
     .ui-dialog--responsive .ui-dialog-header .ui-panel-title { font-size: 22px; }
   }
 }
+
+@layer ui-components {
+  .ui-card-stack {
+    position: relative;
+    isolation: isolate;
+    margin-inline: var(--ui-space-4);
+    padding-block-end: var(--ui-space-3);
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .ui-card-stack::before, .ui-card-stack::after {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    border: 1px solid var(--ui-edge);
+    border-radius: var(--ui-radius-panel);
+    background: var(--ui-canvas);
+    box-shadow: var(--ui-shadow-control);
+    pointer-events: none;
+  }
+  .ui-card-stack::before { inset: 12px 20px 0; }
+  .ui-card-stack::after { inset: 6px 10px var(--ui-space-2); }
+  .ui-card-stack-front {
+    width: 100%;
+    background: var(--ui-surface);
+    transform: translateX(var(--ui-stack-shift, 0px));
+  }
+  .ui-card-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-2);
+  }
+  .ui-card-pager output { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+}

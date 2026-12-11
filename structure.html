@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>框架与容器 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=kana-template">
-  <link rel="stylesheet" href="catalog.css?v=kana-template">
+  <link rel="stylesheet" href="ui.css?v=practice-stack">
+  <link rel="stylesheet" href="catalog.css?v=practice-stack">
   <script src="catalog.js" defer></script>
   <script src="ui-dialog.js" defer></script>
+  <script src="ui-card-stack.js" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell">
@@ -77,10 +78,20 @@
 <button class="ui-button" type="button" role="tab" id="view-history" aria-controls="panel-history" aria-selected="false" aria-pressed="false" tabindex="-1">历史</button>
 </div><div class="ui-panel" role="tabpanel" id="panel-summary" aria-labelledby="view-summary" tabindex="0">已归档 6 条示例记录。</div>
 <div class="ui-panel" role="tabpanel" id="panel-history" aria-labelledby="view-history" tabindex="0" hidden>最近归档于 12 月 9 日。</div></div></div></section>
+<section class="ui-section"><h2 class="ui-section-title">卡片堆叠与翻页</h2>
+<div class="ui-section-content ui-stack" id="stack-demo">
+  <p class="ui-body-description">左右滑动卡片，或使用下方的箭头切换。</p>
+  <div class="ui-card-stack" data-ui-card-stack><div class="ui-panel ui-card-stack-front stack-demo-panel"><p class="ui-page-title" lang="ja" id="stack-example-card">あ</p></div></div>
+  <nav class="ui-card-pager" aria-label="示例翻页">
+    <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" id="stack-previous" aria-label="上一张示例" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=practice-stack#arrow-left"/></svg></button>
+    <output class="ui-body-description" id="stack-count" aria-live="polite">1 / 3</output>
+    <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" id="stack-next" aria-label="下一张示例"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=practice-stack#arrow-right"/></svg></button>
+  </nav>
+</div></section>
 <section class="ui-section"><h2 class="ui-section-title">响应式弹窗与抽屉</h2>
 <div class="ui-section-content"><button class="ui-button" type="button" aria-haspopup="dialog" aria-controls="demo-dialog" data-ui-dialog="demo-dialog">打开设置示例</button></div>
 <dialog class="ui-dialog ui-dialog--responsive" id="demo-dialog" aria-labelledby="demo-dialog-title">
-<header class="ui-dialog-header"><h3 class="ui-panel-title" id="demo-dialog-title">设置示例</h3><form method="dialog"><button class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭设置示例" autofocus><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=kana-template#close"/></svg></button></form></header>
+<header class="ui-dialog-header"><h3 class="ui-panel-title" id="demo-dialog-title">设置示例</h3><form method="dialog"><button class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭设置示例" autofocus><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=practice-stack#close"/></svg></button></form></header>
 <div class="ui-dialog-body"><p>窄屏显示居中弹窗。桌面沿右侧展开，内容可独立滚动。</p></div>
 </dialog></section>
     </div></div>

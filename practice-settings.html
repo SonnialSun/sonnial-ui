@@ -4,52 +4,59 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>日语练习 · Sonnial UI 页面模板</title>
-  <link rel="stylesheet" href="ui.css?v=kana-template">
-  <link rel="stylesheet" href="catalog.css?v=kana-template">
+  <link rel="stylesheet" href="ui.css?v=practice-stack">
+  <link rel="stylesheet" href="catalog.css?v=practice-stack">
   <script src="ui-dialog.js" defer></script>
+  <script src="ui-card-stack.js" defer></script>
   <script src="practice.js" defer></script>
 </head>
 <body class="shared-ui">
 <main class="ui-standalone practice-page">
   <header class="practice-heading">
-    <div class="ui-page-heading"><h1 class="ui-page-title">日语练习</h1><p class="ui-page-subtitle">点卡片看答案，用左右方向键换卡。</p></div>
-    <button class="ui-button ui-icon-button ui-icon-button--round" type="button" aria-label="全局设置" aria-haspopup="dialog" aria-controls="practice-global" data-ui-dialog="practice-global"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=kana-template#settings"/></svg></button>
+    <div class="ui-page-heading"><h1 class="ui-page-title">日语练习</h1><p class="ui-page-subtitle">点卡片看答案，左右滑动或按方向键换卡。</p></div>
+    <button class="ui-button ui-icon-button ui-icon-button--round" type="button" aria-label="全局设置" aria-haspopup="dialog" aria-controls="practice-global" data-ui-dialog="practice-global"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=practice-stack#settings"/></svg></button>
   </header>
   <nav class="practice-modes" aria-label="练习内容">
     <button class="ui-button" type="button" data-mode="kana" aria-pressed="true">假名练习</button>
     <button class="ui-button" type="button" data-mode="words" aria-pressed="false">常用词语</button>
     <button class="ui-button" type="button" data-mode="phrases" aria-pressed="false">常用短句</button>
   </nav>
-  <details class="ui-panel ui-disclosure practice-settings">
-    <summary>
-      <span><strong class="ui-panel-title">练习设置</strong><span class="ui-body-description practice-scope" id="practice-scope">平假名 · 基本假名</span></span>
-      <span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=kana-template#chevron-down"/></svg></span>
-    </summary>
-    <div class="ui-disclosure-body ui-stack">
+  <button class="ui-panel practice-settings" type="button" aria-haspopup="dialog" aria-controls="practice-options" data-ui-dialog="practice-options">
+    <span><strong class="ui-panel-title">练习设置</strong><span class="ui-body-description practice-scope" id="practice-scope">平假名 · 基本假名</span></span>
+    <svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=practice-stack#chevron-right"/></svg>
+  </button>
+  <section class="practice-deck" aria-label="练习卡片">
+    <div class="ui-card-stack practice-stack" data-ui-card-stack>
+    <button class="ui-panel ui-card-stack-front practice-card" id="practice-card" type="button">
+      <span id="practice-prompt" class="practice-glyph" lang="ja">あ</span>
+      <span id="practice-answer" class="ui-body-description" aria-live="polite">点击查看读音</span>
+    </button>
+    <button class="ui-button ui-icon-button ui-icon-button--round practice-play" type="button" id="practice-play" aria-label="播放日语发音" data-stack-control><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=practice-stack#play"/></svg></button>
+    </div>
+    <nav class="ui-card-pager" aria-label="翻卡">
+      <button class="ui-button ui-icon-button ui-icon-button--bare" id="previous-card" type="button" aria-label="上一张" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=practice-stack#arrow-left"/></svg></button>
+      <output class="ui-body-description" id="practice-count" aria-live="polite"></output>
+      <button class="ui-button ui-icon-button ui-icon-button--bare" id="next-card" type="button" aria-label="下一张"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=practice-stack#arrow-right"/></svg></button>
+    </nav>
+    <p class="ui-body-description" id="practice-audio-status" role="status"></p>
+  </section>
+</main>
+<dialog class="ui-dialog ui-dialog--responsive" id="practice-options" aria-labelledby="practice-options-title">
+  <header class="ui-dialog-header"><h2 class="ui-panel-title" id="practice-options-title">练习设置</h2>
+    <form method="dialog"><button class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭练习设置" autofocus><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=practice-stack#close"/></svg></button></form>
+  </header>
+  <div class="ui-dialog-body ui-stack">
       <fieldset id="script-field"><legend class="ui-panel-title">文字类型</legend><div class="row">
         <label class="ui-choice"><input type="radio" name="script" value="hira" checked><span lang="ja">ひらがな</span></label>
         <label class="ui-choice"><input type="radio" name="script" value="kata"><span lang="ja">カタカナ</span></label>
       </div></fieldset>
       <label class="ui-field">练习范围<select class="ui-control" id="deck-scope"></select></label>
-    </div>
-  </details>
-  <section class="practice-deck" aria-label="练习卡片">
-    <button class="ui-panel practice-card" id="practice-card" type="button">
-      <span id="practice-prompt" class="practice-glyph" lang="ja">あ</span>
-      <span id="practice-answer" class="ui-body-description" aria-live="polite">点击查看读音</span>
-    </button>
-    <nav class="practice-pager" aria-label="翻卡">
-      <button class="ui-button ui-icon-button ui-icon-button--bare" id="previous-card" type="button" aria-label="上一张" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=kana-template#arrow-left"/></svg></button>
-      <output class="ui-body-description" id="practice-count" aria-live="polite"></output>
-      <button class="ui-button ui-icon-button ui-icon-button--bare" id="next-card" type="button" aria-label="下一张"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=kana-template#arrow-left"/></svg></button>
-    </nav>
-    <p class="ui-body-description" id="practice-audio-status" role="status"></p>
-  </section>
-</main>
+  </div>
+</dialog>
 <dialog class="ui-dialog ui-dialog--responsive" id="practice-global" aria-labelledby="practice-global-title">
   <header class="ui-dialog-header">
     <h2 class="ui-panel-title" id="practice-global-title">全局设置</h2>
-    <form method="dialog"><button class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭全局设置" autofocus><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=kana-template#close"/></svg></button></form>
+    <form method="dialog"><button class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭全局设置" autofocus><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=practice-stack#close"/></svg></button></form>
   </header>
   <div class="ui-dialog-body ui-stack">
     <label class="ui-field">答案显示<select class="ui-control" id="answer-mode"><option value="reveal">点击后显示</option><option value="always">始终显示</option></select></label>

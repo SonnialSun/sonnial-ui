@@ -51,7 +51,7 @@ summary { cursor: pointer; }
 .practice-heading { display: flex; align-items: start; justify-content: space-between; gap: var(--ui-space-3); margin-bottom: var(--ui-space-2); }
 .practice-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ui-space-2); }
 .practice-modes .ui-button { padding-inline: var(--ui-space-1); }
-.practice-settings { padding: var(--ui-space-2) var(--ui-space-4); }
+.practice-settings { display: flex; justify-content: space-between; align-items: center; min-height: 64px; padding: var(--ui-space-2) var(--ui-space-4); text-align: start; font: inherit; color: var(--ui-text); cursor: pointer; }
 .practice-scope { display: block; }
 .practice-deck { display: grid; gap: var(--ui-space-2); }
 .practice-card {
@@ -59,10 +59,12 @@ summary { cursor: pointer; }
   place-content: center;
   gap: var(--ui-space-3);
   min-height: clamp(220px, 40svh, 390px);
+  padding-bottom: 64px;
   color: var(--ui-text);
   font: inherit;
   cursor: pointer;
 }
 .practice-glyph { font-size: clamp(40px, 13vw, 96px); line-height: 1.2; }
-.practice-pager { display: flex; align-items: center; justify-content: space-between; }
-#next-card .ui-icon { rotate: 180deg; }
+
+.practice-play { position: absolute; inset-inline-start: 50%; bottom: var(--ui-space-6); translate: -50% 0; }
+.stack-demo-panel { display: grid; min-height: 160px; place-items: center; }

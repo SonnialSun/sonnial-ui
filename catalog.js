@@ -108,3 +108,25 @@ document.querySelector('#archive-query')?.addEventListener('input', event => {
   const count = rows.filter(row => !row.hidden).length;
   document.querySelector('#archive-count').textContent = `共 ${count} 条记录`;
 });
+
+const stackExample = document.querySelector('#stack-demo');
+if (stackExample) {
+  const examples = ['あ', 'い', 'う'];
+  const previous = stackExample.querySelector('#stack-previous');
+  const next = stackExample.querySelector('#stack-next');
+  let index = 0;
+
+  function flipExample(step) {
+    const destination = index + step;
+    if (destination < 0 || destination >= examples.length) return;
+    index = destination;
+    stackExample.querySelector('#stack-example-card').textContent = examples[index];
+    stackExample.querySelector('#stack-count').textContent = `${index + 1} / ${examples.length}`;
+    previous.disabled = index === 0;
+    next.disabled = index === examples.length - 1;
+  }
+
+  previous.addEventListener('click', () => flipExample(-1));
+  next.addEventListener('click', () => flipExample(1));
+  stackExample.addEventListener('ui-card-swipe', event => flipExample(event.detail));
+}

@@ -25,7 +25,6 @@ const prompt = document.querySelector('#practice-prompt');
 const answer = document.querySelector('#practice-answer');
 const previous = document.querySelector('#previous-card');
 const next = document.querySelector('#next-card');
-const settings = document.querySelector('#practice-global');
 const answerMode = document.querySelector('#answer-mode');
 const audio = document.querySelector('#practice-sound');
 const soundStatus = document.querySelector('#practice-audio-status');
@@ -85,10 +84,8 @@ scope.addEventListener('change', resetCard);
 answerMode.addEventListener('change', render);
 previous.addEventListener('click', () => flip(-1));
 next.addEventListener('click', () => flip(1));
-card.addEventListener('click', () => {
-  revealed = !revealed;
-  render();
-  if (!audio.checked) return;
+function playPronunciation() {
+  soundStatus.textContent = '';
   if (!('speechSynthesis' in window)) {
     soundStatus.textContent = '当前浏览器不支持朗读。';
     return;
@@ -102,9 +99,17 @@ card.addEventListener('click', () => {
   };
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(speech);
+}
+
+document.querySelector('#practice-play').addEventListener('click', playPronunciation);
+document.querySelector('[data-ui-card-stack]').addEventListener('ui-card-swipe', event => flip(event.detail));
+card.addEventListener('click', () => {
+  revealed = !revealed;
+  render();
+  if (audio.checked) playPronunciation();
 });
 document.addEventListener('keydown', event => {
-  if (settings.open || event.target.closest('input, select, textarea, summary')) return;
+  if (document.querySelector('dialog[open]') || event.target.closest('input, select, textarea, summary')) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     flip(event.key === 'ArrowLeft' ? -1 : 1);
