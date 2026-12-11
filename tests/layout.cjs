@@ -6,6 +6,30 @@ async function verifyLayout() {
   try {
     const page = await browser.newPage();
     const base = process.env.UI_TEST_URL || 'http://127.0.0.1:8000/';
+    for (const width of [800, 1280, 1440, 1920, 2560]) {
+      await page.setViewportSize({width, height: 820});
+      await page.goto(base);
+      const desktop = await page.evaluate(() => {
+        const rect = selector => document.querySelector(selector).getBoundingClientRect();
+        const shell = rect('.ui-page-shell');
+        const content = rect('.ui-page-content');
+        return {
+          shellWidth: shell.width,
+          shellLeft: shell.left,
+          sidebar: rect('.ui-page-sidebar').width,
+          content: content.width,
+          gutter: content.left - rect('.ui-page-sidebar').right,
+          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        };
+      });
+      const shellWidth = Math.min(width, 1920);
+      assert.equal(desktop.shellWidth, shellWidth, `页面框架宽度 @ ${width}px`);
+      assert.equal(desktop.shellLeft, (width - shellWidth) / 2, `框架居中 @ ${width}px`);
+      assert.equal(desktop.sidebar, 224, `侧栏宽度 @ ${width}px`);
+      assert.equal(desktop.gutter, 32, `列间距 @ ${width}px`);
+      assert.equal(desktop.content, shellWidth - 2 * 24 - 224 - 32, `右侧内容宽度 @ ${width}px`);
+      assert.equal(desktop.overflow, false, `页面横向溢出 @ ${width}px`);
+    }
     for (const width of [1280, 390, 320]) {
       await page.setViewportSize({width, height: 820});
       await page.goto(base);
