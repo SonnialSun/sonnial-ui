@@ -240,7 +240,7 @@
     box-shadow: var(--ui-shadow-hover);
   }
   @media (hover: hover) {
-    .ui-card:is(a[href], button:not(:disabled), .ui-card--actionable):hover {
+    .ui-card:is(a[href], button:not(:disabled), .ui-card--actionable, .ui-card--media:has(button:enabled)):hover {
       background-color: var(--ui-hover-white);
       box-shadow: var(--ui-shadow-hover);
     }
@@ -282,7 +282,23 @@
     color: var(--ui-muted);
     font-size: var(--ui-type-secondary);
   }
+  .ui-card--media:has(.ui-card-locate[aria-pressed="true"]) {
+    background-color: var(--ui-surface);
+    border-color: var(--ui-text);
+  }
   .ui-card--media .ui-card-body { padding-block: var(--ui-space-3); }
+  .ui-card--media .ui-card-heading { align-items: start; }
+  .ui-card-details { white-space: nowrap; }
+  .ui-card-details[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  .ui-card-meta, .ui-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--ui-space-3);
+  }
+  .ui-card-meta { row-gap: var(--ui-space-1); }
+  .ui-card-actions .ui-button { white-space: nowrap; }
+  .ui-card-actions .ui-button[aria-pressed="true"] { color: var(--ui-text); }
   .ui-card--actionable { position: relative; }
   .ui-card--actionable .ui-card-action::after {
     position: absolute;
@@ -471,6 +487,8 @@
     color: var(--ui-text);
     font-size: 13px;
   }
+  .ui-label--with-icon { gap: var(--ui-space-1); }
+  .ui-label--with-icon .ui-icon { inline-size: 14px; block-size: 14px; }
   .ui-label[data-tone="strong"] {
     background: var(--ui-selected);
     border-color: transparent;

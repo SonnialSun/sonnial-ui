@@ -137,3 +137,28 @@ for (const card of document.querySelectorAll('[data-card-selection]')) {
     card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true'));
   });
 }
+
+for (const example of document.querySelectorAll('[data-media-card-demo]')) {
+  const locations = example.querySelectorAll('.ui-card-locate');
+  for (const location of locations) {
+    location.addEventListener('click', () => {
+      for (const control of locations) {
+        control.setAttribute('aria-pressed', String(control === location));
+      }
+    });
+  }
+
+  for (const details of example.querySelectorAll('.ui-card-details')) {
+    const content = document.getElementById(details.getAttribute('aria-controls'));
+    details.addEventListener('click', () => {
+      content.hidden = !content.hidden;
+      details.setAttribute('aria-expanded', String(!content.hidden));
+    });
+  }
+
+  for (const favorite of example.querySelectorAll('[data-demo-favorite]')) {
+    favorite.addEventListener('click', () => {
+      favorite.setAttribute('aria-pressed', String(favorite.getAttribute('aria-pressed') !== 'true'));
+    });
+  }
+}

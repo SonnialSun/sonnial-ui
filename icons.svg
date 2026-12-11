@@ -7,6 +7,8 @@
   <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6m2-12v6h-6"/></symbol>
   <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
   <symbol id="edit" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/></symbol>
+  <symbol id="sight" viewBox="0 0 24 24"><path d="m3 19 6-10 4 5 3-4 5 9H3Z"/><circle cx="17" cy="5" r="2"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4Z"/></symbol>
   <symbol id="location" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
   <symbol id="settings" viewBox="0 0 24 24"><path d="M19.54 9.55L23.35 10.01L23.35 13.99L19.54 14.45L19.06 15.60L21.43 18.60L18.60 21.43L15.60 19.06L14.45 19.54L13.99 23.35L10.01 23.35L9.55 19.54L8.40 19.06L5.40 21.43L2.57 18.60L4.94 15.60L4.46 14.45L0.65 13.99L0.65 10.01L4.46 9.55L4.94 8.40L2.57 5.40L5.40 2.57L8.40 4.94L9.55 4.46L10.01 0.65L13.99 0.65L14.45 4.46L15.60 4.94L18.60 2.57L21.43 5.40L19.06 8.40ZM12 8.1a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 1 0 0-7.8Z" fill="currentColor" fill-rule="evenodd" stroke="none"/></symbol>
   <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
