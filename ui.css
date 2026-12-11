@@ -7,6 +7,7 @@
 
     --ui-surface: var(--ui-white);
     --ui-canvas: color-mix(in srgb, var(--ui-text) 8%, var(--ui-white));
+    --ui-stack-middle: color-mix(in srgb, var(--ui-canvas) 50%, var(--ui-surface));
     --ui-line: color-mix(in srgb, var(--ui-text) 19%, var(--ui-white));
     --ui-muted: color-mix(in srgb, var(--ui-text) 68%, var(--ui-white));
     --ui-selected: var(--ui-text);
@@ -465,10 +466,18 @@
 }
 
 @layer ui-components {
+  .ui-card-deck {
+    display: grid;
+    gap: var(--ui-space-1);
+  }
+  .ui-card-deck--vertical {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--ui-space-2);
+  }
   .ui-card-stack {
     --ui-stack-edge: clamp(6px, 1.6vw, 11px);
-    --ui-stack-back: var(--ui-line);
-    --ui-stack-middle: var(--ui-canvas);
+    --ui-stack-back: var(--ui-canvas);
     --ui-stack-front: var(--ui-surface);
     position: relative;
     isolation: isolate;
@@ -504,5 +513,7 @@
     justify-content: center;
     gap: var(--ui-space-2);
   }
-  .ui-card-pager output { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+  .ui-card-deck--vertical .ui-card-pager { flex-direction: column; gap: var(--ui-space-1); }
+  .ui-card-pager output { min-inline-size: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+  .ui-card-deck--vertical .ui-card-pager output { min-inline-size: 0; }
 }

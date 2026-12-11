@@ -7,6 +7,7 @@ h2:not(.ui-section-title) { font-size: 20px; }
 .results { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--ui-space-2); }
 .results.ui-section-content { margin-block-start: var(--ui-gap-section-content); }
 .swatches { list-style: none; padding: 0; margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
+.stack-middle { background: var(--ui-stack-middle); }
 .swatch { display: block; min-height: 34px; border-radius: var(--ui-radius-label); margin-bottom: var(--ui-space-2); }
 .canvas { background: var(--ui-canvas); }
 .surface-white { background: var(--ui-surface); }

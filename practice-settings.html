@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>日语练习 · Sonnial UI 页面模板</title>
-  <link rel="stylesheet" href="ui.css?v=layout-spacing">
+  <link rel="stylesheet" href="ui.css?v=card-deck">
   <link rel="stylesheet" href="catalog.css?v=layout-spacing">
   <script src="ui-dialog.js" defer></script>
   <script src="ui-card-stack.js?v=layout-spacing" defer></script>
@@ -26,18 +26,20 @@
     <svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-right"/></svg>
   </button>
   <section class="practice-deck" aria-label="练习卡片">
-    <div class="ui-card-stack ui-card-stack--horizontal practice-stack" data-ui-card-stack>
-    <button class="ui-panel ui-card-stack-front practice-card" id="practice-card" type="button">
-      <span id="practice-prompt" class="practice-glyph" lang="ja">あ</span>
-      <span id="practice-answer" class="ui-body-description" aria-live="polite">点击查看读音</span>
-    </button>
-    <button class="ui-button ui-icon-button ui-icon-button--round practice-play" type="button" id="practice-play" aria-label="播放日语发音" data-stack-control><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#speaker"/></svg></button>
+    <div class="ui-card-deck">
+      <div class="ui-card-stack ui-card-stack--horizontal" data-ui-card-stack>
+        <button class="ui-panel ui-card-stack-front practice-card" id="practice-card" type="button">
+          <span id="practice-prompt" class="practice-glyph" lang="ja">あ</span>
+          <span id="practice-answer" class="ui-body-description" aria-live="polite">点击查看读音</span>
+        </button>
+        <button class="ui-button ui-icon-button ui-icon-button--round practice-play" type="button" id="practice-play" aria-label="播放日语发音" data-stack-control><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#speaker"/></svg></button>
+      </div>
+      <nav class="ui-card-pager" aria-label="翻卡">
+        <button class="ui-button ui-icon-button ui-icon-button--bare" id="previous-card" type="button" aria-label="上一张" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-left"/></svg></button>
+        <output class="ui-body-description" id="practice-count" aria-live="polite"></output>
+        <button class="ui-button ui-icon-button ui-icon-button--bare" id="next-card" type="button" aria-label="下一张"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-right"/></svg></button>
+      </nav>
     </div>
-    <nav class="ui-card-pager" aria-label="翻卡">
-      <button class="ui-button ui-icon-button ui-icon-button--bare" id="previous-card" type="button" aria-label="上一张" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-left"/></svg></button>
-      <output class="ui-body-description" id="practice-count" aria-live="polite"></output>
-      <button class="ui-button ui-icon-button ui-icon-button--bare" id="next-card" type="button" aria-label="下一张"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-right"/></svg></button>
-    </nav>
     <p class="ui-body-description" id="practice-audio-status" role="status"></p>
   </section>
 </main>

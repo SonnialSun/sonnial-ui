@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>框架与容器 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=layout-spacing">
+  <link rel="stylesheet" href="ui.css?v=card-deck">
   <link rel="stylesheet" href="catalog.css?v=layout-spacing">
   <script src="catalog.js?v=layout-spacing" defer></script>
   <script src="ui-dialog.js" defer></script>
@@ -84,24 +84,28 @@
     <h3 class="ui-subsection-title">横向堆叠</h3>
     <div class="ui-subsection-content ui-stack">
       <p class="ui-body-description">卡片两侧露出层片，左右滑动切换。</p>
-      <div class="ui-card-stack ui-card-stack--horizontal" data-ui-card-stack="horizontal"><div class="ui-panel ui-card-stack-front stack-demo-panel"><p class="ui-page-title" lang="ja" data-stack-example>あ</p></div></div>
-      <nav class="ui-card-pager" aria-label="横向堆叠翻页">
-        <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-previous aria-label="上一张" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-left"/></svg></button>
-        <output class="ui-body-description" data-stack-count aria-live="polite">1 / 3</output>
-        <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-next aria-label="下一张"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-right"/></svg></button>
-      </nav>
+      <div class="ui-card-deck">
+        <div class="ui-card-stack ui-card-stack--horizontal" data-ui-card-stack="horizontal"><div class="ui-panel ui-card-stack-front stack-demo-panel"><p class="ui-page-title" lang="ja" data-stack-example>あ</p></div></div>
+        <nav class="ui-card-pager" aria-label="横向堆叠翻页">
+          <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-previous aria-label="上一张" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-left"/></svg></button>
+          <output class="ui-body-description" data-stack-count aria-live="polite">1 / 3</output>
+          <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-next aria-label="下一张"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-right"/></svg></button>
+        </nav>
+      </div>
     </div>
   </div>
   <div class="ui-subsection" data-stack-demo>
     <h3 class="ui-subsection-title">纵向堆叠</h3>
     <div class="ui-subsection-content ui-stack">
       <p class="ui-body-description">卡片上下露出层片，上下滑动切换。</p>
-      <div class="ui-card-stack ui-card-stack--vertical" data-ui-card-stack="vertical"><div class="ui-panel ui-card-stack-front stack-demo-panel"><p class="ui-page-title" lang="ja" data-stack-example>あ</p></div></div>
-      <nav class="ui-card-pager" aria-label="纵向堆叠翻页">
-        <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-previous aria-label="上一张" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-up"/></svg></button>
-        <output class="ui-body-description" data-stack-count aria-live="polite">1 / 3</output>
-        <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-next aria-label="下一张"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-down"/></svg></button>
-      </nav>
+      <div class="ui-card-deck ui-card-deck--vertical">
+        <div class="ui-card-stack ui-card-stack--vertical" data-ui-card-stack="vertical"><div class="ui-panel ui-card-stack-front stack-demo-panel"><p class="ui-page-title" lang="ja" data-stack-example>あ</p></div></div>
+        <nav class="ui-card-pager" aria-label="纵向堆叠翻页">
+          <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-previous aria-label="上一张" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-up"/></svg></button>
+          <output class="ui-body-description" data-stack-count aria-live="polite">1 / 3</output>
+          <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-next aria-label="下一张"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-down"/></svg></button>
+        </nav>
+      </div>
     </div>
   </div>
 </div></section>
