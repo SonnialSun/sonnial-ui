@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>基础样式 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=neutral-motion">
-  <link rel="stylesheet" href="catalog.css?v=neutral-motion">
+  <link rel="stylesheet" href="ui.css?v=palette-sections">
+  <link rel="stylesheet" href="catalog.css?v=palette-sections">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -29,11 +29,17 @@
         <h2 class="ui-section-title" id="colors">颜色</h2>
         <div class="ui-section-content">
     <ul class="swatches ui-panel-grid">
-      <li class="ui-panel"><span class="swatch canvas"></span>画布 <code>#eceef1</code></li>
+      <li class="ui-panel"><span class="swatch canvas"></span>画布／堆叠中层 <code>#ECEEF1</code></li>
+      <li class="ui-panel"><span class="swatch surface-white"></span>表面白／堆叠前层 <code>#FFFFFF</code></li>
       <li class="ui-panel"><span class="swatch ink"></span>正文 <code>#17181a</code></li>
       <li class="ui-panel"><span class="swatch muted-color"></span>辅助文字 <code>#5e6269</code></li>
-      <li class="ui-panel"><span class="swatch line"></span>边线 <code>#d4d6da</code></li>
-      <li class="ui-panel"><span class="swatch selected"></span>选中态</li>
+      <li class="ui-panel"><span class="swatch line"></span>边线／堆叠后层 <code>#D4D6DA</code></li>
+      <li class="ui-panel"><span class="swatch glass"></span>玻璃表面 <code>白 · 24%</code></li>
+      <li class="ui-panel"><span class="swatch glass-edge"></span>玻璃边缘 <code>白 · 48%</code></li>
+      <li class="ui-panel"><span class="swatch button-rest"></span>默认控件底色 <code>白 · 57%</code></li>
+      <li class="ui-panel"><span class="swatch button-edge"></span>默认按钮边缘 <code>白 · 87%</code></li>
+      <li class="ui-panel"><span class="swatch selected"></span>选中态 <code>#26272A → #1B1C1F</code></li>
+      <li class="ui-panel"><span class="swatch selected-hover"></span>选中态 Hover <code>#35363A → #242528</code></li>
       <li class="ui-panel"><span class="swatch warning"></span>警示与错误 <code>#FC4B24</code></li>
     </ul>
         </div>
@@ -100,11 +106,11 @@
           <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#info"/></svg> <span>信息</span></li>
           <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#edit"/></svg> <span>编辑</span></li>
           <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#location"/></svg> <span>地点</span></li>
-          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=neutral-motion#chevron-left"/></svg> <span>向左翻卡</span></li>
-          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=neutral-motion#chevron-up"/></svg> <span>向上翻卡</span></li>
-          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=neutral-motion#arrow-right"/></svg> <span>向右箭头</span></li>
-          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=neutral-motion#settings"/></svg> <span>设置</span></li>
-          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=neutral-motion#speaker"/></svg> <span>发音</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=palette-sections#chevron-left"/></svg> <span>向左翻卡</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=palette-sections#chevron-up"/></svg> <span>向上翻卡</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=palette-sections#arrow-right"/></svg> <span>向右箭头</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=palette-sections#settings"/></svg> <span>设置</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=palette-sections#speaker"/></svg> <span>发音</span></li>
         </ul>
       </section>
     </div>

@@ -458,9 +458,9 @@
 @layer ui-components {
   .ui-card-stack {
     --ui-stack-edge: clamp(6px, 1.6vw, 11px);
-    --ui-stack-back: #e0e0e0;
-    --ui-stack-middle: #ededed;
-    --ui-stack-front: #fafafa;
+    --ui-stack-back: var(--ui-line);
+    --ui-stack-middle: var(--ui-canvas);
+    --ui-stack-front: var(--ui-surface);
     position: relative;
     isolation: isolate;
     user-select: none;
@@ -471,9 +471,9 @@
     position: absolute;
     z-index: -1;
     content: "";
-    border: 1px solid #fff;
+    border: 1px solid var(--ui-edge);
     border-radius: var(--ui-radius-panel);
-    box-shadow: 0 2px 8px rgb(0 0 0 / 9%);
+    box-shadow: var(--ui-shadow-control);
     pointer-events: none;
   }
   .ui-card-stack::before { background: var(--ui-stack-back); }
@@ -485,7 +485,7 @@
   .ui-card-stack-front {
     width: 100%;
     background: var(--ui-stack-front);
-    box-shadow: 0 6px 22px rgb(0 0 0 / 12%);
+    box-shadow: var(--ui-shadow-panel);
     transform: translateX(var(--ui-stack-shift, 0px));
   }
   .ui-card-stack--vertical .ui-card-stack-front { transform: translateY(var(--ui-stack-shift, 0px)); }
