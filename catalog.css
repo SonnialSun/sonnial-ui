@@ -24,7 +24,6 @@ summary { cursor: pointer; }
 .hierarchy-example p.ui-subsection-content { margin-top: var(--ui-gap-subsection-content); }
 .specimen, .example-content { display: grid; gap: var(--ui-gap-section-content); }
 
-.template-back { justify-self: start; color: var(--ui-muted); }
 
 .type-scale { display: grid; gap: var(--ui-space-3); margin-block-end: 0; }
 .type-scale > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--ui-space-2); }

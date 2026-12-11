@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=body-description">
-  <link rel="stylesheet" href="catalog.css?v=body-description">
+  <link rel="stylesheet" href="ui.css?v=template-navigation">
+  <link rel="stylesheet" href="catalog.css?v=template-navigation">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -36,6 +36,15 @@
           <li>桌面从 800 px 起分为左侧导航和右侧内容。224 px 的侧栏面板容纳站点名称和纵向主菜单，列间距为 32 px。右侧只有标题下方的正文滚动，页面主标题始终可见。正文滚动区左右各留 24 px，为投影和焦点轮廓留出空间；滚动条位于留白之外。页标题与正文共用左对齐线。</li>
           <li>窄屏用单列。站点名称与主菜单直接放在底色上，主菜单项等宽横排，空间不足时换行。主内容跟在菜单下方。</li>
           <li>站点名称用于识别产品。每个内容页有一个独立地址和一个页面主标题；需要说明页面用途时，在主标题下加副标题。</li>
+        </ul>
+      </section>
+      <section class="ui-section">
+        <h2 class="ui-section-title">下钻导航</h2>
+        <ul class="layout-rules ui-section-content">
+          <li>进入只有一个明确父页的子页时，返回入口放在内容区主标题左侧，使用无底色左箭头。左侧主菜单继续高亮所属模块。</li>
+          <li>返回入口指向实际父页。直接打开子页链接时，也可以回到正确的上一级。</li>
+          <li>当页面有多级祖先，而且用户需要辨认路径或跳回不同祖先时，使用主标题上方的面包屑。面包屑的祖先可点击，当前页用普通文字。</li>
+          <li>模板入口使用面板标题、正文辅助说明和图文导航操作。操作呈现为既有的无底色图文样式，底层保留链接语义。</li>
         </ul>
       </section>
       <section class="ui-section">

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>记录列表 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=body-description">
-  <link rel="stylesheet" href="catalog.css?v=body-description">
+  <link rel="stylesheet" href="ui.css?v=template-navigation">
+  <link rel="stylesheet" href="catalog.css?v=template-navigation">
   <script src="catalog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -19,15 +19,15 @@
       <a href="index.html"><span>基础样式</span><small>颜色、排版与材质</small></a>
       <a href="components.html"><span>基础组件</span><small>控件、标题与容器</small></a>
       <a href="examples.html"><span>组合示例</span><small>健康、旅行与日语练习</small></a>
-      <a href="templates.html" aria-current="page"><span>页面模板</span><small>可复制的完整布局</small></a>
+      <a href="templates.html" aria-current="true"><span>页面模板</span><small>可复制的完整布局</small></a>
       <a href="layout.html"><span>布局规范</span><small>页面结构、间距与容器</small></a>
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading">
+    <header class="ui-page-heading ui-page-heading--with-back">
+      <a class="ui-button ui-icon-button ui-icon-button--bare ui-page-back" href="templates.html" aria-label="返回页面模板"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#arrow-left"/></svg></a>
       <h1 class="ui-page-title">记录列表</h1>
       <p class="ui-page-subtitle">适用于搜索、结果列表和按需展开的历史详情。</p>
-      <a class="template-back" href="templates.html">返回页面模板</a>
     </header>
     <div class="ui-page-body">
     <div class="ui-flow template-flow">

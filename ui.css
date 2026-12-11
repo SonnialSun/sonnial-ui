@@ -150,6 +150,12 @@
     display: grid;
     gap: var(--ui-space-1);
   }
+  .ui-page-heading--with-back {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--ui-space-2);
+  }
+  .ui-page-heading--with-back > .ui-page-subtitle { grid-column: 2; }
   .ui-page-title, .ui-page-subtitle, .ui-section-title, .ui-subsection-title, .ui-panel-title { margin: 0; }
   .ui-page-title {
     font-size: var(--ui-type-page);
@@ -204,6 +210,7 @@
     stroke-linejoin: round;
     vertical-align: middle;
   }
+  a.ui-button { text-decoration: none; }
   .ui-button {
     appearance: none;
     min-height: var(--ui-control-height);
