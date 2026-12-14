@@ -340,6 +340,53 @@
     background-color: var(--ui-surface);
     border-color: var(--ui-text);
   }
+  .ui-flight-card { display: grid; gap: var(--ui-space-2); overflow-wrap: anywhere; }
+  .ui-flight-card-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--ui-space-2);
+  }
+  .ui-flight-card-heading .ui-button {
+    margin-block: calc((var(--ui-card-title-line) - var(--ui-control-height)) / 2);
+    white-space: nowrap;
+  }
+  .ui-flight-card-route {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--ui-space-2);
+  }
+  .ui-flight-card-endpoint { min-inline-size: 0; font-size: var(--ui-type-secondary); }
+  .ui-flight-card-endpoint:last-child { text-align: end; }
+  .ui-flight-card-endpoint :is(span, time) { display: block; color: var(--ui-muted); }
+  .ui-flight-card-endpoint > strong {
+    display: block;
+    font-size: var(--ui-type-page);
+    line-height: 1.2;
+  }
+  .ui-flight-card-route > .ui-icon { color: var(--ui-muted); }
+  .ui-flight-card-operator {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--ui-space-2);
+    border-block-start: 1px dashed var(--ui-line);
+    padding-block-start: var(--ui-space-2);
+    color: var(--ui-muted);
+    font-size: var(--ui-type-secondary);
+  }
+  .ui-flight-card-brand { display: flex; align-items: center; gap: var(--ui-space-2); min-inline-size: 0; }
+  .ui-flight-card-logo {
+    flex: none;
+    inline-size: 56px;
+    block-size: 24px;
+    object-fit: contain;
+    padding: var(--ui-space-1);
+    border-radius: var(--ui-radius-label);
+    background: var(--ui-surface);
+  }
   .ui-card-list { display: grid; gap: var(--ui-space-3); }
   .ui-grid, .ui-card-grid, .ui-panel-grid {
     --ui-grid-min: 250px;

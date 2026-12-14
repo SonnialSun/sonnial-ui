@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卡片 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=card-categories">
+  <link rel="stylesheet" href="ui.css?v=flight-card-alignment">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js?v=health-components" defer></script>
   <script src="ui-card-stack.js?v=layout-spacing" defer></script>
@@ -366,6 +366,27 @@
   </div>
   <p class="ui-subsection-content ui-body-description" id="photo-credits"><a href="https://unsplash.com/t/nature">Unsplash 自然照片</a> · <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Mary Brennan</a>、<a href="https://unsplash.com/photos/a-view-of-a-mountain-with-trees-in-the-foreground-Wk53M_jU_0w">Ali Kazal</a>、<a href="https://unsplash.com/photos/majestic-mountains-loom-above-a-dense-forest-HBsmzKuGyuI">Andrei R. Popescu</a>、<a href="https://unsplash.com/photos/landscape-photography-of-trees-reflection-on-water-aYQ6ijVfE-k">Pietro De Grandi</a> · <a href="https://unsplash.com/license">授权说明</a></p>
 </div>
+  </div>
+</section>
+<section class="ui-section" aria-labelledby="flight-cards">
+  <h2 class="ui-section-title" id="flight-cards">航班卡片</h2>
+  <div class="ui-section-content ui-grid ui-grid--wide">
+    <article class="ui-card ui-flight-card">
+      <div class="ui-flight-card-heading">
+        <h3 class="ui-card-title">去程航班</h3>
+        <button type="button" class="ui-button ui-button--text ui-button--with-icon ui-flight-card-action" popovertarget="demo-flight-route">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
+          <span>查看航段</span>
+        </button>
+      </div>
+      <div class="ui-flight-card-route">
+        <div class="ui-flight-card-endpoint"><span>出发</span><strong>PVG</strong><div>上海浦东 T2</div><time>18:35 · 北京时间</time></div>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
+        <div class="ui-flight-card-endpoint"><span>抵达</span><strong>HND</strong><div>东京羽田 T3</div><time>22:30 · 日本时间</time></div>
+      </div>
+      <div class="ui-flight-card-operator"><span class="ui-flight-card-brand">示例航空</span><strong>QA 208</strong></div>
+    </article>
+    <div class="ui-card ui-popover" popover id="demo-flight-route">上海浦东 → 东京羽田</div>
   </div>
 </section>
 <section class="ui-section">
