@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卡片 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=cover-grid-photos">
+  <link rel="stylesheet" href="ui.css?v=card-categories">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js?v=health-components" defer></script>
   <script src="ui-card-stack.js?v=layout-spacing" defer></script>
@@ -17,130 +17,19 @@
       <p class="ui-page-subtitle">预览版 0.1</p>
     </header>
     <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
-      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="structure.html">框架与容器</a><a class="ui-menu-item" href="cards.html" aria-current="page">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item ui-filter-option" href="index.html">基础样式</a><a class="ui-menu-item ui-filter-option" href="layout.html">布局规范</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item ui-filter-option" href="components.html">按钮与表单</a><a class="ui-menu-item ui-filter-option" href="structure.html">框架与容器</a><a class="ui-menu-item ui-filter-option" href="cards.html" aria-current="page">卡片</a><a class="ui-menu-item ui-filter-option" href="data.html">数据展示</a><a class="ui-menu-item ui-filter-option" href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item ui-filter-option" href="examples.html">组合示例</a><a class="ui-menu-item ui-filter-option" href="templates.html">页面模板</a></div></div>
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">卡片</h1><p class="ui-page-subtitle">基础、摘要、图片和堆叠卡片。</p></header>
+    <header class="ui-page-heading"><h1 class="ui-page-title">卡片</h1><p class="ui-page-subtitle">文字、图片与堆叠卡片。</p></header>
     <div class="ui-page-body"><div class="catalog-content ui-flow">
 <section class="ui-section">
-  <h2 class="ui-section-title" id="compact-cards">紧缩型图片卡片</h2>
-  <div class="ui-section-content ui-grid ui-compact-card-list" role="list">
-    <article class="ui-card ui-card--compact-media" role="listitem">
-      <img class="ui-card-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
-      <div class="ui-card-body">
-        <div class="ui-card-header">
-          <h3 class="ui-card-title" title="奥林匹克春季游">奥林匹克春季游</h3>
-          <time class="ui-card-subtitle" datetime="2027-03-24">2027-03-24</time>
-        </div>
-        <span class="ui-label" data-tone="warning-strong">进行中</span>
-      </div>
-    </article>
-    <article class="ui-card ui-card--compact-media" role="listitem">
-      <img class="ui-card-image" src="assets/unsplash-rockies.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
-      <div class="ui-card-body">
-        <div class="ui-card-header">
-          <h3 class="ui-card-title" title="落基山周末行">落基山周末行</h3>
-          <time class="ui-card-subtitle" datetime="2027-05-02">2027-05-02</time>
-        </div>
-        <span class="ui-label">计划中</span>
-      </div>
-    </article>
-    <article class="ui-card ui-card--compact-media" role="listitem">
-      <img class="ui-card-image" src="assets/unsplash-tovel.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
-      <div class="ui-card-body">
-        <div class="ui-card-header">
-          <h3 class="ui-card-title" title="托韦尔湖">托韦尔湖</h3>
-          <p class="ui-card-subtitle">意大利 · 特伦蒂诺</p>
-        </div>
-        <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-      </div>
-    </article>
-  </div>
-</section>
-<section class="ui-section">
-  <h2 class="ui-section-title" id="cover-cards">大图卡片</h2>
+  <h2 class="ui-section-title" id="text-cards">文字卡片</h2>
   <div class="ui-section-content ui-flow">
-    <div class="ui-subsection">
-      <h3 class="ui-subsection-title" id="cover-single">单列</h3>
-      <div class="ui-subsection-content ui-card-cover-grid ui-card-cover-grid--single" aria-labelledby="cover-single">
-        <article class="ui-card ui-card--cover">
-          <div class="ui-card-photo ui-card-photo--cover">
-            <img class="ui-card-cover-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" decoding="async">
-          </div>
-          <div class="ui-card-body ui-card-cover-caption">
-            <div class="ui-card-header">
-              <h3 class="ui-card-title">奥林匹克山林</h3>
-              <p class="ui-card-subtitle">美国 · 华盛顿州</p>
-            </div>
-            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-          </div>
-        </article>
-      </div>
-    </div>
-    <div class="ui-subsection">
-      <h3 class="ui-subsection-title" id="cover-waterfall">双列瀑布流</h3>
-      <div class="ui-subsection-content ui-card-cover-grid ui-card-cover-grid--waterfall" aria-labelledby="cover-waterfall">
-        <article class="ui-card ui-card--cover">
-          <div class="ui-card-photo ui-card-photo--cover">
-            <img class="ui-card-cover-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" decoding="async">
-          </div>
-          <div class="ui-card-body ui-card-cover-caption">
-            <div class="ui-card-header">
-              <h3 class="ui-card-title">奥林匹克山林</h3>
-              <p class="ui-card-subtitle">美国 · 华盛顿州</p>
-            </div>
-            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-          </div>
-        </article>
-        <article class="ui-card ui-card--cover">
-          <div class="ui-card-photo ui-card-photo--cover">
-            <img class="ui-card-cover-image" src="assets/unsplash-dolomites-720.jpg" width="720" height="540" alt="" fetchpriority="high">
-          </div>
-          <div class="ui-card-body ui-card-cover-caption">
-            <div class="ui-card-header">
-              <h3 class="ui-card-title">多洛米蒂山</h3>
-              <p class="ui-card-subtitle">意大利 · 贝卢诺</p>
-            </div>
-            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-          </div>
-        </article>
-        <article class="ui-card ui-card--cover">
-          <div class="ui-card-photo ui-card-photo--cover">
-            <img class="ui-card-cover-image" src="assets/unsplash-rockies.jpg" width="1000" height="750" alt="" decoding="async">
-          </div>
-          <div class="ui-card-body ui-card-cover-caption">
-            <div class="ui-card-header">
-              <h3 class="ui-card-title">加拿大落基山</h3>
-              <p class="ui-card-subtitle">加拿大 · 落基山脉</p>
-            </div>
-            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-          </div>
-        </article>
-        <article class="ui-card ui-card--cover">
-          <div class="ui-card-photo ui-card-photo--cover">
-            <img class="ui-card-cover-image" src="assets/unsplash-tovel.jpg" width="1000" height="750" alt="" decoding="async">
-          </div>
-          <div class="ui-card-body ui-card-cover-caption">
-            <div class="ui-card-header">
-              <h3 class="ui-card-title">托韦尔湖</h3>
-              <p class="ui-card-subtitle">意大利 · 特伦蒂诺</p>
-            </div>
-            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </div>
-  <p class="ui-section-content ui-body-description" id="photo-credits"><a href="https://unsplash.com/t/nature">Unsplash 自然照片</a> · <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Mary Brennan</a>、<a href="https://unsplash.com/photos/a-view-of-a-mountain-with-trees-in-the-foreground-Wk53M_jU_0w">Ali Kazal</a>、<a href="https://unsplash.com/photos/majestic-mountains-loom-above-a-dense-forest-HBsmzKuGyuI">Andrei R. Popescu</a>、<a href="https://unsplash.com/photos/landscape-photography-of-trees-reflection-on-water-aYQ6ijVfE-k">Pietro De Grandi</a> · <a href="https://unsplash.com/license">授权说明</a></p>
-</section>
-<section class="ui-section">
-  <h2 class="ui-section-title" id="cards">基础与侧图卡片</h2>
-  <div class="ui-section-content ui-flow">
-    <div class="ui-subsection">
-      <h3 class="ui-subsection-title">独立卡片与交互状态</h3>
+<div class="ui-subsection">
+      <h3 class="ui-subsection-title">基础卡片与交互状态</h3>
       <div class="ui-subsection-content ui-grid">
         <div class="ui-stack">
           <p class="ui-body-description">默认状态</p>
@@ -171,8 +60,76 @@
         </div>
       </div>
     </div>
-    <div class="ui-subsection">
-      <h3 class="ui-subsection-title">图片卡片列表</h3>
+<div class="ui-subsection">
+  <h3 class="ui-subsection-title" id="summary-cards">摘要卡片</h3>
+  <div class="ui-subsection-content ui-grid">
+    <article class="ui-card ui-card--actionable ui-card--summary">
+      <div class="ui-card-body">
+        <div class="ui-card-heading">
+          <div class="ui-card-header"><h4 class="ui-card-title">年度检查记录</h4><p class="ui-card-subtitle">合成记录 · 2026 年 12 月</p></div>
+          <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-action ui-card-details" href="record-list.html" aria-label="详情：年度检查记录"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+        </div>
+        <dl class="ui-definition"><dt>归档日期</dt><dd><time datetime="2026-12-09">2026-12-09</time></dd><dt>记录数</dt><dd>3 条</dd></dl>
+        <span class="ui-label">已归档</span>
+      </div>
+    </article>
+    <article class="ui-card ui-card--actionable ui-card--summary">
+      <div class="ui-card-body">
+        <div class="ui-card-heading">
+          <div class="ui-card-header"><h4 class="ui-card-title">随访摘要</h4><p class="ui-card-subtitle">合成记录 · 2026 年 11 月</p></div>
+          <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-action ui-card-details" href="record-list.html" aria-label="详情：随访摘要"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+        </div>
+        <dl class="ui-definition"><dt>随访月份</dt><dd><time datetime="2026-11">2026 年 11 月</time></dd><dt>记录数</dt><dd>2 条</dd></dl>
+        <span class="ui-label" data-tone="warning">待核对</span>
+      </div>
+    </article>
+  </div>
+</div>
+  </div>
+</section>
+<section class="ui-section">
+  <h2 class="ui-section-title" id="cards">图片卡片</h2>
+  <div class="ui-section-content ui-flow">
+<div class="ui-subsection">
+  <h3 class="ui-subsection-title" id="compact-cards">紧缩型</h3>
+  <div class="ui-subsection-content ui-grid ui-compact-card-list" role="list">
+    <article class="ui-card ui-card--compact-media" role="listitem">
+      <img class="ui-card-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
+      <div class="ui-card-body">
+        <div class="ui-card-header">
+          <h4 class="ui-card-title" title="奥林匹克春季游">奥林匹克春季游</h4>
+          <time class="ui-card-subtitle" datetime="2027-03-24">2027-03-24</time>
+        </div>
+        <span class="ui-label" data-tone="warning-strong">进行中</span>
+      </div>
+    </article>
+    <article class="ui-card ui-card--compact-media" role="listitem">
+      <img class="ui-card-image" src="assets/unsplash-rockies.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
+      <div class="ui-card-body">
+        <div class="ui-card-header">
+          <h4 class="ui-card-title" title="落基山周末行">落基山周末行</h4>
+          <time class="ui-card-subtitle" datetime="2027-05-02">2027-05-02</time>
+        </div>
+        <span class="ui-label">计划中</span>
+      </div>
+    </article>
+    <article class="ui-card ui-card--compact-media" role="listitem">
+      <img class="ui-card-image" src="assets/unsplash-tovel.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
+      <div class="ui-card-body">
+        <div class="ui-card-header">
+          <h4 class="ui-card-title" title="托韦尔湖">托韦尔湖</h4>
+          <p class="ui-card-subtitle">意大利 · 特伦蒂诺</p>
+        </div>
+        <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+      </div>
+    </article>
+  </div>
+</div>
+  <div class="ui-subsection">
+    <h3 class="ui-subsection-title" id="side-cards">侧图型</h3>
+    <div class="ui-subsection-content ui-flow">
+<div class="ui-subsection">
+      <h4 class="ui-subsection-title">列表</h4>
       <div class="ui-subsection-content ui-card-list" data-media-card-demo>
         <article class="ui-card ui-card--media">
           <div class="ui-card-media-layout">
@@ -182,7 +139,7 @@
             </div>
             <div class="ui-card-body">
               <div class="ui-card-heading">
-                <div class="ui-card-header"><h4 class="ui-card-title">奥林匹克山林</h4><p class="ui-card-subtitle" lang="en">Olympic National Forest</p></div>
+                <div class="ui-card-header"><h5 class="ui-card-title">奥林匹克山林</h5><p class="ui-card-subtitle" lang="en">Olympic National Forest</p></div>
                 <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="奥林匹克山林详情" aria-expanded="false" aria-controls="list-olympic-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
               </div>
               <div class="ui-card-media-copy">
@@ -207,7 +164,7 @@
             </div>
             <div class="ui-card-body">
               <div class="ui-card-heading">
-                <div class="ui-card-header"><h4 class="ui-card-title">加拿大落基山</h4><p class="ui-card-subtitle" lang="en">Canadian Rockies</p></div>
+                <div class="ui-card-header"><h5 class="ui-card-title">加拿大落基山</h5><p class="ui-card-subtitle" lang="en">Canadian Rockies</p></div>
                 <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="加拿大落基山详情" aria-expanded="false" aria-controls="list-rockies-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
               </div>
               <div class="ui-card-media-copy">
@@ -227,7 +184,7 @@
       </div>
     </div>
     <div class="ui-subsection">
-      <h3 class="ui-subsection-title">图片卡片宫格</h3>
+      <h4 class="ui-subsection-title">宫格</h4>
       <div class="ui-subsection-content ui-grid ui-grid--wide" data-media-card-demo>
         <article class="ui-card ui-card--media">
           <div class="ui-card-media-layout">
@@ -237,7 +194,7 @@
             </div>
             <div class="ui-card-body">
               <div class="ui-card-heading">
-                <div class="ui-card-header"><h4 class="ui-card-title">奥林匹克山林</h4><p class="ui-card-subtitle" lang="en">Olympic National Forest</p></div>
+                <div class="ui-card-header"><h5 class="ui-card-title">奥林匹克山林</h5><p class="ui-card-subtitle" lang="en">Olympic National Forest</p></div>
                 <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="奥林匹克山林详情" aria-expanded="false" aria-controls="grid-olympic-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
               </div>
               <div class="ui-card-media-copy">
@@ -262,7 +219,7 @@
             </div>
             <div class="ui-card-body">
               <div class="ui-card-heading">
-                <div class="ui-card-header"><h4 class="ui-card-title">加拿大落基山</h4><p class="ui-card-subtitle" lang="en">Canadian Rockies</p></div>
+                <div class="ui-card-header"><h5 class="ui-card-title">加拿大落基山</h5><p class="ui-card-subtitle" lang="en">Canadian Rockies</p></div>
                 <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="加拿大落基山详情" aria-expanded="false" aria-controls="grid-rockies-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
               </div>
               <div class="ui-card-media-copy">
@@ -287,7 +244,7 @@
             </div>
             <div class="ui-card-body">
               <div class="ui-card-heading">
-                <div class="ui-card-header"><h4 class="ui-card-title">多洛米蒂山</h4><p class="ui-card-subtitle" lang="en">Dolomites</p></div>
+                <div class="ui-card-header"><h5 class="ui-card-title">多洛米蒂山</h5><p class="ui-card-subtitle" lang="en">Dolomites</p></div>
                 <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="多洛米蒂山详情" aria-expanded="false" aria-controls="grid-dolomites-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
               </div>
               <div class="ui-card-media-copy">
@@ -312,7 +269,7 @@
             </div>
             <div class="ui-card-body">
               <div class="ui-card-heading">
-                <div class="ui-card-header"><h4 class="ui-card-title">托韦尔湖</h4><p class="ui-card-subtitle" lang="en">Lago di Tovel</p></div>
+                <div class="ui-card-header"><h5 class="ui-card-title">托韦尔湖</h5><p class="ui-card-subtitle" lang="en">Lago di Tovel</p></div>
                 <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="托韦尔湖详情" aria-expanded="false" aria-controls="grid-tovel-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
               </div>
               <div class="ui-card-media-copy">
@@ -331,7 +288,86 @@
         </article>
       </div>
     </div>
-</div></section>
+    </div>
+  </div>
+<div class="ui-subsection">
+  <h3 class="ui-subsection-title" id="cover-cards">大图型</h3>
+  <div class="ui-subsection-content ui-flow">
+    <div class="ui-subsection">
+      <h4 class="ui-subsection-title" id="cover-single">单列</h4>
+      <div class="ui-subsection-content ui-card-cover-grid ui-card-cover-grid--single" aria-labelledby="cover-single">
+        <article class="ui-card ui-card--cover">
+          <div class="ui-card-photo ui-card-photo--cover">
+            <img class="ui-card-cover-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" decoding="async">
+          </div>
+          <div class="ui-card-body ui-card-cover-caption">
+            <div class="ui-card-header">
+              <h5 class="ui-card-title">奥林匹克山林</h5>
+              <p class="ui-card-subtitle">美国 · 华盛顿州</p>
+            </div>
+            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="ui-subsection">
+      <h4 class="ui-subsection-title" id="cover-waterfall">双列瀑布流</h4>
+      <div class="ui-subsection-content ui-card-cover-grid ui-card-cover-grid--waterfall" aria-labelledby="cover-waterfall">
+        <article class="ui-card ui-card--cover">
+          <div class="ui-card-photo ui-card-photo--cover">
+            <img class="ui-card-cover-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" decoding="async">
+          </div>
+          <div class="ui-card-body ui-card-cover-caption">
+            <div class="ui-card-header">
+              <h5 class="ui-card-title">奥林匹克山林</h5>
+              <p class="ui-card-subtitle">美国 · 华盛顿州</p>
+            </div>
+            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+          </div>
+        </article>
+        <article class="ui-card ui-card--cover">
+          <div class="ui-card-photo ui-card-photo--cover">
+            <img class="ui-card-cover-image" src="assets/unsplash-dolomites-720.jpg" width="720" height="540" alt="" fetchpriority="high">
+          </div>
+          <div class="ui-card-body ui-card-cover-caption">
+            <div class="ui-card-header">
+              <h5 class="ui-card-title">多洛米蒂山</h5>
+              <p class="ui-card-subtitle">意大利 · 贝卢诺</p>
+            </div>
+            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+          </div>
+        </article>
+        <article class="ui-card ui-card--cover">
+          <div class="ui-card-photo ui-card-photo--cover">
+            <img class="ui-card-cover-image" src="assets/unsplash-rockies.jpg" width="1000" height="750" alt="" decoding="async">
+          </div>
+          <div class="ui-card-body ui-card-cover-caption">
+            <div class="ui-card-header">
+              <h5 class="ui-card-title">加拿大落基山</h5>
+              <p class="ui-card-subtitle">加拿大 · 落基山脉</p>
+            </div>
+            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+          </div>
+        </article>
+        <article class="ui-card ui-card--cover">
+          <div class="ui-card-photo ui-card-photo--cover">
+            <img class="ui-card-cover-image" src="assets/unsplash-tovel.jpg" width="1000" height="750" alt="" decoding="async">
+          </div>
+          <div class="ui-card-body ui-card-cover-caption">
+            <div class="ui-card-header">
+              <h5 class="ui-card-title">托韦尔湖</h5>
+              <p class="ui-card-subtitle">意大利 · 特伦蒂诺</p>
+            </div>
+            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <p class="ui-subsection-content ui-body-description" id="photo-credits"><a href="https://unsplash.com/t/nature">Unsplash 自然照片</a> · <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Mary Brennan</a>、<a href="https://unsplash.com/photos/a-view-of-a-mountain-with-trees-in-the-foreground-Wk53M_jU_0w">Ali Kazal</a>、<a href="https://unsplash.com/photos/majestic-mountains-loom-above-a-dense-forest-HBsmzKuGyuI">Andrei R. Popescu</a>、<a href="https://unsplash.com/photos/landscape-photography-of-trees-reflection-on-water-aYQ6ijVfE-k">Pietro De Grandi</a> · <a href="https://unsplash.com/license">授权说明</a></p>
+</div>
+  </div>
+</section>
 <section class="ui-section">
   <h2 class="ui-section-title" id="stacked-cards">堆叠卡片</h2>
   <div class="ui-section-content ui-flow">
@@ -364,31 +400,6 @@
     </div>
   </div>
 </div></section>
-<section class="ui-section">
-  <h2 class="ui-section-title" id="summary-cards">摘要卡片</h2>
-  <div class="ui-section-content ui-grid">
-    <article class="ui-card ui-card--actionable ui-card--summary">
-      <div class="ui-card-body">
-        <div class="ui-card-heading">
-          <div class="ui-card-header"><h3 class="ui-card-title">年度检查记录</h3><p class="ui-card-subtitle">合成记录 · 2026 年 12 月</p></div>
-          <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-action ui-card-details" href="record-list.html" aria-label="详情：年度检查记录"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
-        </div>
-        <dl class="ui-definition"><dt>归档日期</dt><dd><time datetime="2026-12-09">2026-12-09</time></dd><dt>记录数</dt><dd>3 条</dd></dl>
-        <span class="ui-label">已归档</span>
-      </div>
-    </article>
-    <article class="ui-card ui-card--actionable ui-card--summary">
-      <div class="ui-card-body">
-        <div class="ui-card-heading">
-          <div class="ui-card-header"><h3 class="ui-card-title">随访摘要</h3><p class="ui-card-subtitle">合成记录 · 2026 年 11 月</p></div>
-          <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-action ui-card-details" href="record-list.html" aria-label="详情：随访摘要"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
-        </div>
-        <dl class="ui-definition"><dt>随访月份</dt><dd><time datetime="2026-11">2026 年 11 月</time></dd><dt>记录数</dt><dd>2 条</dd></dl>
-        <span class="ui-label" data-tone="warning">待核对</span>
-      </div>
-    </article>
-  </div>
-</section>
     </div></div>
   </main>
 </div>

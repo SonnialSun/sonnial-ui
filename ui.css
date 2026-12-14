@@ -94,10 +94,20 @@
       border-radius: var(--ui-radius-panel);
       text-align: center;
     }
-    .ui-page-menu .ui-menu-item:not([aria-current]) {
+    .ui-page-menu .ui-menu-item:not([aria-current], .ui-filter-option) {
       border-color: var(--ui-edge);
       background-color: var(--ui-surface);
       box-shadow: var(--ui-shadow-control);
+    }
+  }
+  @media (width < 800px) {
+    .ui-page-menu .ui-menu-item.ui-filter-option { border-radius: var(--ui-radius-control); }
+    .ui-page-menu .ui-menu-links > .ui-filter-option { flex: 0 1 auto; }
+  }
+  @media (width < 800px) and (hover: hover) {
+    .ui-page-menu .ui-filter-option:not([aria-current]):hover {
+      background-color: var(--ui-hover-white);
+      box-shadow: var(--ui-shadow-hover);
     }
   }
   @media (min-width: 800px) {
