@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卡片 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=card-catalog">
+  <link rel="stylesheet" href="ui.css?v=portrait-cards">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js?v=health-components" defer></script>
   <script src="ui-card-stack.js?v=layout-spacing" defer></script>
@@ -27,8 +27,8 @@
     <div class="ui-page-body"><div class="catalog-content ui-flow">
 <section class="ui-section">
   <h2 class="ui-section-title" id="compact-cards">紧缩型图片卡片</h2>
-  <div class="ui-section-content ui-card-list">
-    <article class="ui-card ui-card--compact-media">
+  <div class="ui-section-content ui-grid" role="list">
+    <article class="ui-card ui-card--compact-media" role="listitem">
       <img class="ui-card-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
       <div class="ui-card-body">
         <div class="ui-card-header">
@@ -38,14 +38,13 @@
         <span class="ui-label" data-tone="strong">进行中</span>
       </div>
     </article>
-    <article class="ui-card ui-card--compact-media">
+    <article class="ui-card ui-card--compact-media" role="listitem">
       <img class="ui-card-image" src="assets/unsplash-rockies.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
       <div class="ui-card-body">
         <div class="ui-card-header">
           <h3 class="ui-card-title" title="落基山周末行">落基山周末行</h3>
           <time class="ui-card-subtitle" datetime="2027-05-02">2027-05-02</time>
         </div>
-        <p class="ui-card-subtitle ui-card-compact-meta">加拿大 · 山峰与森林</p>
         <span class="ui-label">计划中</span>
       </div>
     </article>
@@ -53,7 +52,7 @@
 </section>
 <section class="ui-section">
   <h2 class="ui-section-title" id="cover-cards">大图卡片</h2>
-  <div class="ui-section-content ui-grid">
+  <div class="ui-section-content ui-grid ui-card-cover-grid">
     <article class="ui-card ui-card--cover">
       <img class="ui-card-cover-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
       <div class="ui-card-header ui-card-cover-caption">
