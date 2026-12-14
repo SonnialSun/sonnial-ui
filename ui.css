@@ -368,10 +368,15 @@
     padding: var(--ui-space-3);
     background: var(--ui-canvas);
   }
-  .ui-card-cover-image {
+  .ui-card-photo { position: relative; align-self: start; min-inline-size: 0; }
+  .ui-card-type {
     position: absolute;
-    z-index: -1;
-    inset: 0;
+    inset-block-start: var(--ui-space-2);
+    inset-inline-start: var(--ui-space-2);
+  }
+  .ui-card-photo--cover { position: absolute; inset: 0; z-index: -1; }
+  .ui-card-cover-image {
+    display: block;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
@@ -399,14 +404,19 @@
     row-gap: var(--ui-gap-subsection-content);
   }
   .ui-card-media-layout > .ui-card-body {
-    align-content: start;
+    grid-template-rows: auto minmax(0, 1fr);
     min-block-size: 0;
+  }
+  .ui-card-media-copy {
+    display: grid;
+    align-content: start;
+    gap: var(--ui-space-2);
     overflow: auto;
   }
   .ui-card-media-layout > .ui-card-footer { grid-column: 1 / -1; }
   @container (width < 416px) {
     .ui-card-media-layout:not(:has(.ui-card-details[aria-expanded="true"]))
-      :is(.ui-card-title, .ui-card-body > p:not([id])) {
+      :is(.ui-card-title, .ui-card-subtitle, .ui-card-media-copy > p:not([id])) {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -416,7 +426,7 @@
     .ui-card-media-layout {
       grid-template-columns: calc(var(--ui-card-media-text-height) + var(--ui-gap-subsection-content) + var(--ui-control-height)) minmax(0, 1fr);
     }
-    .ui-card-media-layout > .ui-card-image { grid-row: 1 / -1; }
+    .ui-card-media-layout > .ui-card-photo { grid-row: 1 / -1; }
     .ui-card-media-layout > .ui-card-footer { grid-column: 2; }
   }
   .ui-card-image {
@@ -437,7 +447,14 @@
   }
   .ui-card--media .ui-card-heading { align-items: start; }
   .ui-card-heading > .ui-label { flex: none; }
-  .ui-card-details { margin-inline-start: auto; white-space: nowrap; }
+  .ui-card-details {
+    align-items: start;
+    gap: var(--ui-space-1);
+    padding-block: 0;
+    line-height: 28px;
+    white-space: nowrap;
+  }
+  .ui-card-details .ui-icon { margin-block-start: 6px; }
   .ui-card-details[aria-expanded="true"] .ui-icon { rotate: 90deg; }
   .ui-card-footer, .ui-card-actions {
     display: flex;

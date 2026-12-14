@@ -126,13 +126,14 @@ async function verifyLayout() {
             const footer = card.querySelector('.ui-card-footer');
             const border = Number.parseFloat(getComputedStyle(card).borderTopWidth);
             const detail = card.querySelector('.ui-card-details');
-            const label = card.querySelector('.ui-card-heading > .ui-label');
+            const label = rect(card.querySelector('.ui-card-type'));
+            const heading = rect(card.querySelector('.ui-card-title'));
             const description = card.querySelector('.ui-body-description');
             return [
               Math.abs(image.width - image.height) < 0.5,
               getComputedStyle(card).backgroundColor !== 'rgb(255, 255, 255)',
               rect(description).top < rect(footer).top,
-              Math.abs(rect(detail).right - rect(label).right) < 0.5,
+              rect(detail).top === heading.top && label.left - image.left === 8 && label.top - image.top === 8,
               getComputedStyle(card.querySelector('.ui-card-locate')).columnGap,
               getComputedStyle(detail).columnGap,
               image.left - cardBox.left - border,
