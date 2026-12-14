@@ -4,12 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>框架与容器 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=shared-menu-filter">
+  <link rel="stylesheet" href="ui.css?v=card-catalog">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="ui-panel.js" defer></script>
   <script src="catalog.js?v=health-components" defer></script>
   <script src="ui-dialog.js" defer></script>
-  <script src="ui-card-stack.js?v=layout-spacing" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell">
@@ -20,7 +19,7 @@
     </header>
     <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
       <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="structure.html" aria-current="page">框架与容器</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="structure.html" aria-current="page">框架与容器</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
       <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
     </nav>
   </div>
@@ -135,206 +134,6 @@
 <button class="ui-button" type="button" role="tab" id="view-history" aria-controls="panel-history" aria-selected="false" aria-pressed="false" tabindex="-1">历史</button>
 </div><div class="ui-panel" role="tabpanel" id="panel-summary" aria-labelledby="view-summary" tabindex="0">已归档 6 条示例记录。</div>
 <div class="ui-panel" role="tabpanel" id="panel-history" aria-labelledby="view-history" tabindex="0" hidden>最近归档于 12 月 9 日。</div></div></div></section>
-<section class="ui-section">
-  <h2 class="ui-section-title" id="cards">卡片</h2>
-  <div class="ui-section-content ui-flow">
-    <div class="ui-subsection">
-      <h3 class="ui-subsection-title">独立卡片与交互状态</h3>
-      <div class="ui-subsection-content ui-grid">
-        <div class="ui-stack">
-          <p class="ui-body-description">默认状态</p>
-          <a class="ui-card" href="record-list.html">
-            <div class="ui-card-body">
-              <div class="ui-card-header"><h4 class="ui-card-title">记录列表</h4><p class="ui-card-subtitle">健康管理</p></div>
-              <p class="ui-card-copy">按时间浏览已保存的记录。</p>
-            </div>
-          </a>
-        </div>
-        <div class="ui-stack">
-          <p class="ui-body-description">悬停状态预览</p>
-          <a class="ui-card" href="record-list.html" data-ui-preview="hover">
-            <div class="ui-card-body">
-              <div class="ui-card-header"><h4 class="ui-card-title">记录列表</h4><p class="ui-card-subtitle">健康管理</p></div>
-              <p class="ui-card-copy">按时间浏览已保存的记录。</p>
-            </div>
-          </a>
-        </div>
-        <div class="ui-stack">
-          <p class="ui-body-description">选中状态 · 点击切换</p>
-          <button class="ui-card" type="button" aria-pressed="true" data-card-selection aria-labelledby="selected-card-title" aria-describedby="selected-card-copy">
-            <span class="ui-card-body">
-              <span class="ui-card-header"><span class="ui-card-title" id="selected-card-title">记录列表</span><span class="ui-card-subtitle">健康管理</span></span>
-              <span class="ui-card-copy" id="selected-card-copy">按时间浏览已保存的记录。</span>
-            </span>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div class="ui-subsection">
-      <h3 class="ui-subsection-title">图片卡片列表</h3>
-      <div class="ui-subsection-content ui-card-list" data-media-card-demo>
-        <article class="ui-card ui-card--media">
-          <div class="ui-card-media-layout">
-            <span class="ui-card-image ui-card-image-placeholder" aria-hidden="true">图片区域</span>
-            <div class="ui-card-body">
-              <div class="ui-card-heading">
-                <div class="ui-card-header"><h4 class="ui-card-title">菅沼合掌造聚落</h4><p class="ui-card-subtitle" lang="ja">菅沼合掌造り集落</p></div>
-                <span class="ui-label ui-label--with-icon"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-              </div>
-              <p class="ui-card-copy">日本 · 富山县 · 历史聚落</p>
-              <p class="ui-body-description">山谷里的合掌造民居沿坡错落分布。</p>
-              <p class="ui-card-copy" id="list-suganuma-details" hidden>聚落以合掌造民居闻名。</p>
-            </div>
-            <div class="ui-card-footer">
-              <div class="ui-card-actions">
-                <button class="ui-button ui-button--text ui-button--with-icon ui-card-locate" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#location"/></svg><span>定位</span></button>
-                <button class="ui-button ui-button--text ui-button--with-icon" type="button" aria-pressed="false" data-demo-favorite><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#bookmark"/></svg><span>收藏</span></button>
-              </div>
-              <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="菅沼合掌造聚落详情" aria-expanded="false" aria-controls="list-suganuma-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
-            </div>
-          </div>
-        </article>
-        <article class="ui-card ui-card--media">
-          <div class="ui-card-media-layout">
-            <span class="ui-card-image ui-card-image-placeholder" aria-hidden="true">图片区域</span>
-            <div class="ui-card-body">
-              <div class="ui-card-heading">
-                <div class="ui-card-header"><h4 class="ui-card-title">永平寺</h4><p class="ui-card-subtitle" lang="ja">永平寺</p></div>
-                <span class="ui-label ui-label--with-icon"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-              </div>
-              <p class="ui-card-copy">日本 · 福井县 · 寺院</p>
-              <p class="ui-body-description">坐落在山林中的禅寺。</p>
-              <p class="ui-card-copy" id="list-eiheiji-details" hidden>永平寺坐落在福井县的山林中。</p>
-            </div>
-            <div class="ui-card-footer">
-              <div class="ui-card-actions">
-                <button class="ui-button ui-button--text ui-button--with-icon ui-card-locate" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#location"/></svg><span>定位</span></button>
-                <button class="ui-button ui-button--text ui-button--with-icon" type="button" aria-pressed="false" data-demo-favorite><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#bookmark"/></svg><span>收藏</span></button>
-              </div>
-              <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="永平寺详情" aria-expanded="false" aria-controls="list-eiheiji-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-    <div class="ui-subsection">
-      <h3 class="ui-subsection-title">图片卡片宫格</h3>
-      <div class="ui-subsection-content ui-grid ui-grid--wide" data-media-card-demo>
-        <article class="ui-card ui-card--media">
-          <div class="ui-card-media-layout">
-            <span class="ui-card-image ui-card-image-placeholder" aria-hidden="true">图片区域</span>
-            <div class="ui-card-body">
-              <div class="ui-card-heading">
-                <div class="ui-card-header"><h4 class="ui-card-title">菅沼合掌造聚落</h4><p class="ui-card-subtitle" lang="ja">菅沼合掌造り集落</p></div>
-                <span class="ui-label ui-label--with-icon"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-              </div>
-              <p class="ui-card-copy">日本 · 富山县 · 历史聚落</p>
-              <p class="ui-body-description">山谷里的合掌造民居沿坡错落分布。</p>
-              <p class="ui-card-copy" id="grid-suganuma-details" hidden>聚落以合掌造民居闻名。</p>
-            </div>
-            <div class="ui-card-footer">
-              <div class="ui-card-actions">
-                <button class="ui-button ui-button--text ui-button--with-icon ui-card-locate" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#location"/></svg><span>定位</span></button>
-                <button class="ui-button ui-button--text ui-button--with-icon" type="button" aria-pressed="false" data-demo-favorite><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#bookmark"/></svg><span>收藏</span></button>
-              </div>
-              <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="菅沼合掌造聚落详情" aria-expanded="false" aria-controls="grid-suganuma-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
-            </div>
-          </div>
-        </article>
-        <article class="ui-card ui-card--media">
-          <div class="ui-card-media-layout">
-            <span class="ui-card-image ui-card-image-placeholder" aria-hidden="true">图片区域</span>
-            <div class="ui-card-body">
-              <div class="ui-card-heading">
-                <div class="ui-card-header"><h4 class="ui-card-title">永平寺</h4><p class="ui-card-subtitle" lang="ja">永平寺</p></div>
-                <span class="ui-label ui-label--with-icon"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-              </div>
-              <p class="ui-card-copy">日本 · 福井县 · 寺院</p>
-              <p class="ui-body-description">坐落在山林中的禅寺。</p>
-              <p class="ui-card-copy" id="grid-eiheiji-details" hidden>永平寺坐落在福井县的山林中。</p>
-            </div>
-            <div class="ui-card-footer">
-              <div class="ui-card-actions">
-                <button class="ui-button ui-button--text ui-button--with-icon ui-card-locate" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#location"/></svg><span>定位</span></button>
-                <button class="ui-button ui-button--text ui-button--with-icon" type="button" aria-pressed="false" data-demo-favorite><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#bookmark"/></svg><span>收藏</span></button>
-              </div>
-              <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="永平寺详情" aria-expanded="false" aria-controls="grid-eiheiji-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
-            </div>
-          </div>
-        </article>
-        <article class="ui-card ui-card--media">
-          <div class="ui-card-media-layout">
-            <span class="ui-card-image ui-card-image-placeholder" aria-hidden="true">图片区域</span>
-            <div class="ui-card-body">
-              <div class="ui-card-heading">
-                <div class="ui-card-header"><h4 class="ui-card-title">兼六园</h4><p class="ui-card-subtitle" lang="ja">兼六園</p></div>
-                <span class="ui-label ui-label--with-icon"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-              </div>
-              <p class="ui-card-copy">日本 · 石川县 · 庭园</p>
-              <p class="ui-body-description">沿池塘和步道游览日式庭园。</p>
-              <p class="ui-card-copy" id="grid-kanazawa-details" hidden>兼六园是一座池泉回游式庭园。</p>
-            </div>
-            <div class="ui-card-footer">
-              <div class="ui-card-actions">
-                <button class="ui-button ui-button--text ui-button--with-icon ui-card-locate" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#location"/></svg><span>定位</span></button>
-                <button class="ui-button ui-button--text ui-button--with-icon" type="button" aria-pressed="false" data-demo-favorite><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#bookmark"/></svg><span>收藏</span></button>
-              </div>
-              <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="兼六园详情" aria-expanded="false" aria-controls="grid-kanazawa-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
-            </div>
-          </div>
-        </article>
-        <article class="ui-card ui-card--media">
-          <div class="ui-card-media-layout">
-            <span class="ui-card-image ui-card-image-placeholder" aria-hidden="true">图片区域</span>
-            <div class="ui-card-body">
-              <div class="ui-card-heading">
-                <div class="ui-card-header"><h4 class="ui-card-title">松本城</h4><p class="ui-card-subtitle" lang="ja">松本城</p></div>
-                <span class="ui-label ui-label--with-icon"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-              </div>
-              <p class="ui-card-copy">日本 · 长野县 · 城郭</p>
-              <p class="ui-body-description">可从护城河边看见黑色天守。</p>
-              <p class="ui-card-copy" id="grid-matsumoto-details" hidden>松本城保留了现存的天守建筑。</p>
-            </div>
-            <div class="ui-card-footer">
-              <div class="ui-card-actions">
-                <button class="ui-button ui-button--text ui-button--with-icon ui-card-locate" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#location"/></svg><span>定位</span></button>
-                <button class="ui-button ui-button--text ui-button--with-icon" type="button" aria-pressed="false" data-demo-favorite><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#bookmark"/></svg><span>收藏</span></button>
-              </div>
-              <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="松本城详情" aria-expanded="false" aria-controls="grid-matsumoto-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  <div class="ui-subsection" data-stack-demo>
-    <h3 class="ui-subsection-title">横向堆叠</h3>
-    <div class="ui-subsection-content ui-stack">
-      <p class="ui-body-description">卡片两侧露出层片，左右滑动切换。</p>
-      <div class="ui-card-deck">
-        <div class="ui-card-stack ui-card-stack--horizontal" data-ui-card-stack="horizontal"><div class="ui-card ui-card-stack-front stack-demo-panel"><p class="ui-page-title" lang="ja" data-stack-example>あ</p></div></div>
-        <nav class="ui-card-pager" aria-label="横向堆叠翻页">
-          <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-previous aria-label="上一张" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-left"/></svg></button>
-          <output class="ui-body-description" data-stack-count aria-live="polite">1 / 3</output>
-          <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-next aria-label="下一张"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-right"/></svg></button>
-        </nav>
-      </div>
-    </div>
-  </div>
-  <div class="ui-subsection" data-stack-demo>
-    <h3 class="ui-subsection-title">纵向堆叠</h3>
-    <div class="ui-subsection-content ui-stack">
-      <p class="ui-body-description">卡片上下露出层片，上下滑动切换。</p>
-      <div class="ui-card-deck ui-card-deck--vertical">
-        <div class="ui-card-stack ui-card-stack--vertical" data-ui-card-stack="vertical"><div class="ui-card ui-card-stack-front stack-demo-panel"><p class="ui-page-title" lang="ja" data-stack-example>あ</p></div></div>
-        <nav class="ui-card-pager" aria-label="纵向堆叠翻页">
-          <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-previous aria-label="上一张" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-up"/></svg></button>
-          <output class="ui-body-description" data-stack-count aria-live="polite">1 / 3</output>
-          <button class="ui-button ui-icon-button ui-icon-button--bare" type="button" data-stack-next aria-label="下一张"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#chevron-down"/></svg></button>
-        </nav>
-      </div>
-    </div>
-  </div>
-</div></section>
 <section class="ui-section"><h2 class="ui-section-title">响应式弹窗与抽屉</h2>
 <div class="ui-section-content"><button class="ui-button" type="button" aria-haspopup="dialog" aria-controls="demo-dialog" data-ui-dialog="demo-dialog">打开设置示例</button></div>
 <dialog class="ui-dialog ui-dialog--responsive" id="demo-dialog" aria-labelledby="demo-dialog-title">

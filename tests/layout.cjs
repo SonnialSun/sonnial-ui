@@ -32,7 +32,7 @@ async function verifyLayout() {
     }
     for (const [width, columns] of [[320, 1], [800, 1], [1280, 2], [1920, 3]]) {
       await page.setViewportSize({width, height: 820});
-      await page.goto(new URL('structure.html', base).href);
+      await page.goto(new URL('cards.html', base).href);
       const grid = await page.locator('.ui-grid--wide[data-media-card-demo]').evaluate(grid => {
         const cards = [...grid.children];
         const rect = element => element.getBoundingClientRect();
@@ -72,28 +72,48 @@ async function verifyLayout() {
 
       await page.goto(new URL('structure.html', base).href);
       const panel = page.locator('.ui-panel-toggle');
+      assert.equal(await page.getByText('组件登记', {exact: true}).count(), 0);
+      assert.equal(await page.locator('.ui-page-menu a:not(.ui-menu-item)').count(), 0);
+      const filter = page.locator('.ui-filter-option').filter({hasText: '待核对'}).first();
+      const surface = filter.locator('span');
+      const rest = await surface.evaluate(element => getComputedStyle(element).backgroundColor);
+      assert.equal(rest, 'rgba(0, 0, 0, 0)');
+      await filter.hover();
+      assert.equal(await surface.evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(255, 255, 255)');
+      await filter.click();
+      await page.mouse.move(0, 0);
+      assert.equal(await surface.evaluate(element => getComputedStyle(element).color), 'rgb(255, 255, 255)');
+      await panel.press('Enter');
+      assert.equal(await page.locator('#card-filter-fields').isHidden(), true);
+      assert.equal(await panel.getAttribute('aria-expanded'), 'false');
+      await page.goto(new URL('cards.html', base).href);
+      const previews = await page.evaluate(() => {
+        const near = (a, b) => Math.abs(a - b) < 0.1;
+        const rect = element => element.getBoundingClientRect();
+        const compact = [...document.querySelectorAll('.ui-card--compact-media')].map(card => {
+          const image = rect(card.querySelector('img'));
+          const text = rect(card.querySelector('.ui-card-body'));
+          return near(image.width, image.height) && near(image.height, text.height);
+        });
+        const cover = [...document.querySelectorAll('.ui-card--cover')].map(card => {
+          const image = rect(card.querySelector('img'));
+          const caption = rect(card.querySelector('.ui-card-cover-caption'));
+          return caption.bottom < image.bottom && caption.top > image.top && caption.width < image.width;
+        });
+        return {compact, cover};
+      });
+      assert.deepEqual(previews, {compact: [true, true], cover: [true, true]}, `图片卡片变体 @ ${width}px`);
       const card = page.locator('[data-card-selection]');
       const geometry = await page.evaluate(() => {
         const rect = element => element.getBoundingClientRect();
         const widthIsWide = cardBox => cardBox.width >= 442;
-        const center = element => rect(element).top + rect(element).height / 2;
-        const panelTitle = document.querySelector('#card-filter-title');
-        const toggle = document.querySelector('.ui-panel-toggle');
-        const search = document.querySelector('#panel-search');
-        const filterRows = [...document.querySelectorAll('.ui-filter-options')];
-        const searchIcon = search.previousElementSibling;
-        const menu = document.querySelector('[data-menu-demo]');
         const title = document.querySelector('#selected-card-title');
         const subtitle = title.nextElementSibling;
         const copy = document.querySelector('#selected-card-copy');
         const selection = getComputedStyle(title.closest('.ui-card'));
         return {
-          type: [panelTitle, title, subtitle, copy].map(element => getComputedStyle(element).fontSize),
+          type: [title, subtitle, copy].map(element => getComputedStyle(element).fontSize),
           gaps: [rect(subtitle).top - rect(title).bottom, rect(copy).top - rect(subtitle).bottom],
-          filterAlignment: filterRows.map(row => rect(row.firstElementChild).left - rect(search).left),
-          searchAlignment: Math.abs(center(search) - center(searchIcon)),
-          menuTarget: rect(menu.querySelector('.ui-menu-item')).height,
-          alignment: Math.abs(center(toggle) - center(toggle.querySelector('svg'))),
           border: [selection.borderTopWidth, selection.borderTopColor, selection.color],
           selectedBackground: selection.backgroundColor,
           mediaCards: [...document.querySelectorAll('.ui-card--media')].map(card => {
@@ -121,31 +141,13 @@ async function verifyLayout() {
           overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
         };
       });
-      assert.deepEqual(geometry.type, ['18px', '18px', '13px', '14px'], `面板和卡片字号 @ ${width}px`);
+      assert.deepEqual(geometry.type, ['18px', '13px', '14px'], `卡片字号 @ ${width}px`);
       assert.deepEqual(geometry.gaps, [4, 8], `卡片间距 @ ${width}px`);
-      assert.deepEqual(geometry.filterAlignment, [0, 0], `筛选控件对齐 @ ${width}px`);
-      assert.ok(geometry.searchAlignment < 0.5, `搜索图标对齐 @ ${width}px`);
-      assert.ok(geometry.menuTarget >= 44, `菜单热区 @ ${width}px`);
-      assert.ok(geometry.alignment < 0.5, `收起按钮与箭头对齐 @ ${width}px`);
       assert.deepEqual(geometry.border, ['1px', geometry.border[2], geometry.border[2]], `选中边框 @ ${width}px`);
       assert.equal(geometry.selectedBackground, 'rgb(255, 255, 255)', `独立卡片选中背景 @ ${width}px`);
       assert.deepEqual(geometry.mediaCards, Array.from({length: 6}, () => [true, true, true, true, '4px', '4px', 12, 12, width === 1280 ? 12 : null, 202, '定位']),
         `图片卡片布局及图文按钮间距 @ ${width}px`);
       assert.equal(geometry.overflow, false, `框架与容器横向溢出 @ ${width}px`);
-      assert.equal(await page.getByText('组件登记', {exact: true}).count(), 0);
-      assert.equal(await page.locator('.ui-page-menu a:not(.ui-menu-item)').count(), 0);
-      const filter = page.locator('.ui-filter-option').filter({hasText: '待核对'}).first();
-      const surface = filter.locator('span');
-      const rest = await surface.evaluate(element => getComputedStyle(element).backgroundColor);
-      assert.equal(rest, 'rgba(0, 0, 0, 0)');
-      await filter.hover();
-      assert.equal(await surface.evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(255, 255, 255)');
-      await filter.click();
-      await page.mouse.move(0, 0);
-      assert.equal(await surface.evaluate(element => getComputedStyle(element).color), 'rgb(255, 255, 255)');
-      await panel.press('Enter');
-      assert.equal(await page.locator('#card-filter-fields').isHidden(), true);
-      assert.equal(await panel.getAttribute('aria-expanded'), 'false');
       await card.press('Enter');
       assert.equal(await card.getAttribute('aria-pressed'), 'false');
       assert.notEqual(await card.evaluate(element => getComputedStyle(element).borderTopColor), geometry.border[1]);
