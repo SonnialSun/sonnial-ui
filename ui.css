@@ -339,6 +339,9 @@
   .ui-card-copy { margin: 0; font-size: var(--ui-type-body); line-height: 1.6; }
   .ui-card-body > p { margin: 0; }
   .ui-card-body > .ui-label { justify-self: start; }
+  .ui-compact-card-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--ui-grid-min), calc((100% - var(--ui-space-3)) / 2))), 1fr));
+  }
   .ui-card--compact-media {
     display: grid;
     grid-template-columns: var(--ui-compact-media-size) minmax(0, 1fr);
@@ -391,7 +394,7 @@
   .ui-card-cover-caption {
     padding: var(--ui-space-3);
     border-radius: var(--ui-radius-control);
-    background: color-mix(in srgb, var(--ui-white) 64%, transparent);
+    background: color-mix(in srgb, var(--ui-white) 56%, transparent);
     backdrop-filter: blur(8px);
   }
   .ui-card-cover-caption :is(.ui-card-title, .ui-card-subtitle) { color: inherit; }
