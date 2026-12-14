@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卡片 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=cover-mobile-flow-2">
+  <link rel="stylesheet" href="ui.css?v=cover-layout-examples">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js?v=health-components" defer></script>
   <script src="ui-card-stack.js?v=layout-spacing" defer></script>
@@ -60,61 +60,79 @@
     </article>
   </div>
 </section>
-<section class="ui-section ui-cover-gallery">
+<section class="ui-section">
   <h2 class="ui-section-title" id="cover-cards">大图卡片</h2>
-  <div class="ui-section-content ui-cover-gallery-controls" role="group" aria-label="大图卡片列数">
-    <label class="ui-choice ui-filter-option"><input type="radio" name="cover-columns" value="one" checked><span>单列</span></label>
-    <label class="ui-choice ui-filter-option"><input type="radio" name="cover-columns" value="two"><span>双列</span></label>
-  </div>
-  <div class="ui-section-content ui-grid ui-card-cover-grid">
-    <article class="ui-card ui-card--cover">
-      <div class="ui-card-photo ui-card-photo--cover">
-        <img class="ui-card-cover-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
+  <div class="ui-section-content ui-flow">
+    <div class="ui-subsection">
+      <h3 class="ui-subsection-title" id="cover-single">单列</h3>
+      <div class="ui-subsection-content ui-card-cover-grid ui-card-cover-grid--single" aria-labelledby="cover-single">
+        <article class="ui-card ui-card--cover">
+          <div class="ui-card-photo ui-card-photo--cover">
+            <img class="ui-card-cover-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="ui-card-body ui-card-cover-caption">
+            <div class="ui-card-header">
+              <h3 class="ui-card-title">奥林匹克山林</h3>
+              <p class="ui-card-subtitle">美国 · 华盛顿州</p>
+            </div>
+            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+          </div>
+        </article>
       </div>
-      <div class="ui-card-body ui-card-cover-caption">
-        <div class="ui-card-header">
-          <h3 class="ui-card-title">奥林匹克山林</h3>
-          <p class="ui-card-subtitle">美国 · 华盛顿州</p>
-        </div>
-        <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+    </div>
+    <div class="ui-subsection">
+      <h3 class="ui-subsection-title" id="cover-waterfall">双列瀑布流</h3>
+      <div class="ui-subsection-content ui-card-cover-grid ui-card-cover-grid--waterfall" aria-labelledby="cover-waterfall">
+        <article class="ui-card ui-card--cover">
+          <div class="ui-card-photo ui-card-photo--cover">
+            <img class="ui-card-cover-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="ui-card-body ui-card-cover-caption">
+            <div class="ui-card-header">
+              <h3 class="ui-card-title">奥林匹克山林</h3>
+              <p class="ui-card-subtitle">美国 · 华盛顿州</p>
+            </div>
+            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+          </div>
+        </article>
+        <article class="ui-card ui-card--cover">
+          <div class="ui-card-photo ui-card-photo--cover">
+            <img class="ui-card-cover-image" src="assets/unsplash-rockies.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="ui-card-body ui-card-cover-caption">
+            <div class="ui-card-header">
+              <h3 class="ui-card-title">加拿大落基山</h3>
+              <p class="ui-card-subtitle">加拿大 · 落基山脉</p>
+            </div>
+            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+          </div>
+        </article>
+        <article class="ui-card ui-card--cover">
+          <div class="ui-card-photo ui-card-photo--cover">
+            <img class="ui-card-cover-image" src="assets/unsplash-dolomites.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="ui-card-body ui-card-cover-caption">
+            <div class="ui-card-header">
+              <h3 class="ui-card-title">多洛米蒂山</h3>
+              <p class="ui-card-subtitle">意大利 · 贝卢诺</p>
+            </div>
+            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+          </div>
+        </article>
+        <article class="ui-card ui-card--cover">
+          <div class="ui-card-photo ui-card-photo--cover">
+            <img class="ui-card-cover-image" src="assets/unsplash-tovel.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="ui-card-body ui-card-cover-caption">
+            <div class="ui-card-header">
+              <h3 class="ui-card-title">托韦尔湖</h3>
+              <p class="ui-card-subtitle">意大利 · 特伦蒂诺</p>
+            </div>
+            <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+          </div>
+        </article>
       </div>
-    </article>
-    <article class="ui-card ui-card--cover">
-      <div class="ui-card-photo ui-card-photo--cover">
-        <img class="ui-card-cover-image" src="assets/unsplash-rockies.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
-      </div>
-      <div class="ui-card-body ui-card-cover-caption">
-        <div class="ui-card-header">
-          <h3 class="ui-card-title">加拿大落基山</h3>
-          <p class="ui-card-subtitle">加拿大 · 落基山脉</p>
-        </div>
-        <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-      </div>
-    </article>
-    <article class="ui-card ui-card--cover">
-      <div class="ui-card-photo ui-card-photo--cover">
-        <img class="ui-card-cover-image" src="assets/unsplash-dolomites.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
-      </div>
-      <div class="ui-card-body ui-card-cover-caption">
-        <div class="ui-card-header">
-          <h3 class="ui-card-title">多洛米蒂山</h3>
-          <p class="ui-card-subtitle">意大利 · 贝卢诺</p>
-        </div>
-        <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-      </div>
-    </article>
-    <article class="ui-card ui-card--cover">
-      <div class="ui-card-photo ui-card-photo--cover">
-        <img class="ui-card-cover-image" src="assets/unsplash-tovel.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
-      </div>
-      <div class="ui-card-body ui-card-cover-caption">
-        <div class="ui-card-header">
-          <h3 class="ui-card-title">托韦尔湖</h3>
-          <p class="ui-card-subtitle">意大利 · 特伦蒂诺</p>
-        </div>
-        <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-      </div>
-    </article>
+    </div>
   </div>
   <p class="ui-section-content ui-body-description" id="photo-credits"><a href="https://unsplash.com/t/nature">Unsplash 自然照片</a> · <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Mary Brennan</a>、<a href="https://unsplash.com/photos/a-view-of-a-mountain-with-trees-in-the-foreground-Wk53M_jU_0w">Ali Kazal</a>、<a href="https://unsplash.com/photos/majestic-mountains-loom-above-a-dense-forest-HBsmzKuGyuI">Andrei R. Popescu</a>、<a href="https://unsplash.com/photos/landscape-photography-of-trees-reflection-on-water-aYQ6ijVfE-k">Pietro De Grandi</a> · <a href="https://unsplash.com/license">授权说明</a></p>
 </section>

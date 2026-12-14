@@ -368,25 +368,18 @@
   .ui-card--compact-media .ui-card-body > .ui-label { block-size: 24px; }
 
   .ui-card-cover-grid { max-inline-size: calc(680px + var(--ui-space-3)); }
-  .ui-cover-gallery-controls { display: none; }
+  .ui-card-cover-grid--single { max-inline-size: 340px; }
+  .ui-card-cover-grid--waterfall {
+    column-count: 2;
+    column-gap: var(--ui-space-3);
+  }
+  .ui-card-cover-grid--waterfall .ui-card--cover {
+    inline-size: 100%;
+    break-inside: avoid;
+    margin-block-end: var(--ui-space-3);
+  }
   @media (width < 800px) {
-    .ui-cover-gallery-controls { display: flex; gap: var(--ui-space-2); }
-    .ui-cover-gallery > .ui-card-cover-grid {
-      grid-template-columns: minmax(0, 1fr);
-      max-inline-size: none;
-      margin-inline: calc(-1 * var(--ui-page-inline-padding, 0px));
-    }
-    .ui-cover-gallery .ui-card--cover { max-inline-size: none; }
-    .ui-cover-gallery:has(input[value="two"]:checked) > .ui-card-cover-grid {
-      display: block;
-      column-count: 2;
-      column-gap: var(--ui-space-3);
-    }
-    .ui-cover-gallery:has(input[value="two"]:checked) .ui-card--cover {
-      inline-size: 100%;
-      break-inside: avoid;
-      margin-block-end: var(--ui-space-3);
-    }
+    .ui-card-cover-grid, .ui-card-cover-grid .ui-card--cover { max-inline-size: none; }
   }
   .ui-card--cover {
     position: relative;
