@@ -498,6 +498,15 @@
   .ui-card-footer { align-items: end; }
   .ui-card-actions .ui-button { white-space: nowrap; }
   .ui-card-actions .ui-button[aria-pressed="true"] { color: var(--ui-text); }
+  .ui-card--summary .ui-card-heading { align-items: center; }
+  .ui-card--summary .ui-definition {
+    row-gap: var(--ui-card-copy-gap);
+    line-height: var(--ui-card-copy-line);
+  }
+  .ui-card--summary .ui-card-footer {
+    justify-content: end;
+    margin-block-start: calc(var(--ui-card-label-gap) - var(--ui-card-copy-gap));
+  }
   .ui-card--actionable { position: relative; }
   .ui-card--actionable .ui-card-action::after {
     position: absolute;
