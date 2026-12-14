@@ -133,7 +133,8 @@ async function verifyLayout() {
               Math.abs(image.width - image.height) < 0.5,
               getComputedStyle(card).backgroundColor !== 'rgb(255, 255, 255)',
               rect(description).top < rect(footer).top,
-              rect(detail).top === heading.top && label.left - image.left === 8 && label.top - image.top === 8,
+              Math.abs(rect(detail).top + rect(detail).height / 2 - heading.top - heading.height / 2) < 0.2 &&
+                label.left - image.left === 8 && image.bottom - label.bottom === 8,
               getComputedStyle(card.querySelector('.ui-card-locate')).columnGap,
               getComputedStyle(detail).columnGap,
               image.left - cardBox.left - border,
