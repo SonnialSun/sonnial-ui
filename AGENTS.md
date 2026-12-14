@@ -6,3 +6,5 @@
 - 面板搜索等表单使用 ui-field。卡片标题和副标题放在 ui-card-header，标题组与正文放在 ui-card-body，使用公共的字号和间距。
 - 独立条目用 ui-grid 及其 compact、wide 变体。换列按父容器宽度和最小列宽计算，目录应复用这些规则。
 - 改动布局后，在 Chromium 用 1280、390 和 320 px 核对实际距离，再运行 tests/layout.cjs。脚本需安装 Playwright，并指向当前静态预览地址。
+
+- 目录示例照片从 https://unsplash.com/t/nature 选取。只使用照片原页明确标示适用免费 Unsplash License 的图片，保存经压缩的本地副本，并在示例页记录摄影师、原图链接和许可。
