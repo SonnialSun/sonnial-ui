@@ -286,7 +286,6 @@
   @media (hover: hover) {
     .ui-menu-item:not([aria-current]):hover { background: var(--ui-glass); }
   }
-  .ui-card-title { line-height: var(--ui-card-title-line); }
   .ui-panel-body[hidden] { display: none; }
   .ui-panel-header > .ui-panel-title, .ui-card-title {
     margin: 0;
@@ -295,6 +294,7 @@
     font-weight: 600;
     line-height: 28px;
   }
+  .ui-card-title { line-height: var(--ui-card-title-line); }
   .ui-panel-toggle .ui-icon { display: block; inline-size: 16px; block-size: 16px; }
   .ui-panel-toggle[aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
   .ui-panel-toggle[aria-expanded="true"] .ui-panel-expand,
