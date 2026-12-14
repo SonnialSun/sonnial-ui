@@ -370,7 +370,7 @@
   .ui-card-cover-grid { max-inline-size: calc(680px + var(--ui-space-3)); }
   .ui-cover-gallery-controls { display: none; }
   @media (width < 800px) {
-    .ui-cover-gallery-controls { display: flex; }
+    .ui-cover-gallery-controls { display: flex; gap: var(--ui-space-2); }
     .ui-cover-gallery > .ui-card-cover-grid {
       grid-template-columns: minmax(0, 1fr);
       max-inline-size: none;
