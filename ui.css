@@ -423,7 +423,18 @@
     gap: var(--ui-space-2);
     overflow: auto;
   }
-  .ui-card-media-layout > .ui-card-photo { grid-row: 1 / -1; }
+  .ui-card-media-layout > .ui-card-photo {
+    grid-row: 1 / -1;
+    align-self: stretch;
+    min-block-size: 0;
+  }
+  .ui-card-media-layout > .ui-card-photo > .ui-card-image {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+    aspect-ratio: auto;
+    object-position: center;
+  }
   .ui-card-media-layout > .ui-card-footer { grid-column: 2; }
   @container (width < 416px) {
     .ui-card-media-layout:not(:has(.ui-card-details[aria-expanded="true"]))
