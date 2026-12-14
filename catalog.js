@@ -1,3 +1,42 @@
+for (const menu of document.querySelectorAll('.ui-page-menu')) {
+  const links = [...menu.querySelectorAll('a[href]')];
+  if (!links.length) continue;
+
+  const select = document.createElement('select');
+  select.className = 'ui-control ui-page-menu-select';
+  select.setAttribute('aria-label', menu.getAttribute('aria-label') || '页面导航');
+
+  const appendOptions = (container, items) => {
+    for (const link of items) {
+      container.append(new Option(link.textContent.trim(), link.href));
+    }
+  };
+
+  const groups = menu.querySelectorAll('.ui-menu-group');
+  if (groups.length) {
+    for (const group of groups) {
+      const options = document.createElement('optgroup');
+      options.label = group.querySelector('.ui-menu-group-label').textContent.trim();
+      appendOptions(options, group.querySelectorAll('a[href]'));
+      select.append(options);
+    }
+  } else {
+    appendOptions(select, links);
+  }
+
+  const syncSelection = () => {
+    const current = links.find(link => link.href === location.href) ||
+      links.find(link => link.hasAttribute('aria-current')) || links[0];
+    select.value = current.href;
+  };
+  syncSelection();
+  select.addEventListener('change', () => location.assign(select.value));
+  window.addEventListener('pageshow', syncSelection);
+  window.addEventListener('hashchange', syncSelection);
+  menu.prepend(select);
+  menu.classList.add('ui-page-menu--has-dropdown');
+}
+
 for (const button of document.querySelectorAll('[data-demo]')) {
   button.addEventListener('click', () => {
     if (button.hasAttribute('aria-pressed')) {

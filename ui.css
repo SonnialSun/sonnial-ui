@@ -87,7 +87,14 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 64px), 1fr));
     gap: var(--ui-space-2);
   }
+  .ui-page-menu > .ui-page-menu-select { display: none; }
   @media (width < 800px) {
+    .ui-page-menu--has-dropdown > :not(.ui-page-menu-select) { display: none; }
+    .ui-page-menu--has-dropdown > .ui-page-menu-select {
+      display: block;
+      grid-column: 1 / -1;
+      inline-size: 100%;
+    }
     .ui-page-menu .ui-menu-item {
       inline-size: auto;
       justify-content: center;
