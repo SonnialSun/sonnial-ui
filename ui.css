@@ -374,12 +374,19 @@
     inset-block-end: var(--ui-space-2);
     inset-inline-start: var(--ui-space-2);
   }
-  .ui-card-photo--cover { position: absolute; inset: 0; z-index: -1; }
+  .ui-card-photo--cover {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    z-index: -1;
+  }
   .ui-card-cover-image {
     display: block;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
+    object-position: center;
   }
   .ui-card-cover-caption {
     padding: var(--ui-space-3);

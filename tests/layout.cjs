@@ -98,9 +98,12 @@ async function verifyLayout() {
         const cover = [...document.querySelectorAll('.ui-card--cover')].map(card => {
           const image = rect(card.querySelector('img'));
           const caption = rect(card.querySelector('.ui-card-cover-caption'));
+          const bounds = rect(card);
           const layout = getComputedStyle(card);
           const standard = getComputedStyle(document.querySelector('.ui-card--compact-media'));
-          return caption.bottom < image.bottom && caption.top > image.top &&
+          return near(image.width, bounds.width) && near(image.height, bounds.height) &&
+            getComputedStyle(card.querySelector('img')).objectFit === 'cover' &&
+            caption.bottom < image.bottom && caption.top > image.top &&
             caption.width < image.width && Math.abs(image.height * 3 - image.width * 4) < 0.2 &&
             layout.borderTopWidth === '0px' && layout.boxShadow === standard.boxShadow;
         });
