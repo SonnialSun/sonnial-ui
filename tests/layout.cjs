@@ -109,7 +109,7 @@ async function verifyLayout() {
         });
         return {compact, cover};
       });
-      assert.deepEqual(previews, {compact: [true, true, true], cover: [true, true]}, `图片卡片变体 @ ${width}px`);
+      assert.deepEqual(previews, {compact: [true, true, true], cover: [true, true, true, true]}, `图片卡片变体 @ ${width}px`);
       const card = page.locator('[data-card-selection]');
       const geometry = await page.evaluate(() => {
         const rect = element => element.getBoundingClientRect();
