@@ -370,13 +370,10 @@
   .ui-card-cover-grid { max-inline-size: calc(680px + var(--ui-space-3)); }
   .ui-card-cover-grid--single { max-inline-size: 340px; }
   .ui-card-cover-grid--waterfall {
-    column-count: 2;
-    column-gap: var(--ui-space-3);
-  }
-  .ui-card-cover-grid--waterfall .ui-card--cover {
-    inline-size: 100%;
-    break-inside: avoid;
-    margin-block-end: var(--ui-space-3);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--ui-space-3);
   }
   @media (width < 800px) {
     .ui-card-cover-grid, .ui-card-cover-grid .ui-card--cover { max-inline-size: none; }
