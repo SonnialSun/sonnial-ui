@@ -101,7 +101,7 @@ async function verifyLayout() {
           const bounds = rect(card);
           const layout = getComputedStyle(card);
           const standard = getComputedStyle(document.querySelector('.ui-card--compact-media'));
-          return near(image.width, bounds.width) && near(image.height, bounds.height) &&
+          return card.querySelector('img').naturalWidth > 0 && near(image.width, bounds.width) && near(image.height, bounds.height) &&
             getComputedStyle(card.querySelector('img')).objectFit === 'cover' &&
             caption.bottom < image.bottom && caption.top > image.top &&
             caption.width < image.width && Math.abs(image.height * 3 - image.width * 4) < 0.2 &&
