@@ -423,7 +423,8 @@
     gap: var(--ui-space-2);
     overflow: auto;
   }
-  .ui-card-media-layout > .ui-card-footer { grid-column: 1 / -1; }
+  .ui-card-media-layout > .ui-card-photo { grid-row: 1 / -1; }
+  .ui-card-media-layout > .ui-card-footer { grid-column: 2; }
   @container (width < 416px) {
     .ui-card-media-layout:not(:has(.ui-card-details[aria-expanded="true"]))
       :is(.ui-card-title, .ui-card-subtitle, .ui-card-media-copy > p:not([id])) {
@@ -436,8 +437,6 @@
     .ui-card-media-layout {
       grid-template-columns: calc(var(--ui-card-media-text-height) + var(--ui-gap-subsection-content) + var(--ui-control-height)) minmax(0, 1fr);
     }
-    .ui-card-media-layout > .ui-card-photo { grid-row: 1 / -1; }
-    .ui-card-media-layout > .ui-card-footer { grid-column: 2; }
   }
   .ui-card-image {
     display: block;
