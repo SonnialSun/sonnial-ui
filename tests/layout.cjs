@@ -53,9 +53,10 @@ async function verifyLayout() {
       assert.equal(grids.filter(grid => grid.layout === 'waterfall').length, 1);
       assert.equal(grids.filter(grid => grid.layout === 'stack').length, 1);
       for (const grid of grids) {
-        const columns = width < 800 && grid.layout === 'waterfall' ? 2 : defaultColumns;
-        assert.equal(grid.columns, columns, '卡片网格列数 @ ' + width + 'px');
-        assert.equal(grid.firstRow, Math.min(columns, grid.items), '同一行卡片数量 @ ' + width + 'px');
+        const columns = {default: defaultColumns, waterfall: width < 800 ? 2 : defaultColumns, stack: 1};
+        const expectedColumns = columns[grid.layout];
+        assert.equal(grid.columns, expectedColumns, '卡片网格列数 @ ' + width + 'px');
+        assert.equal(grid.firstRow, Math.min(expectedColumns, grid.items), '同一行卡片数量 @ ' + width + 'px');
         assert.equal(grid.gap, '12px');
         assert.equal(grid.overflow, false, '卡片网格横向溢出 @ ' + width + 'px');
       }
@@ -107,7 +108,7 @@ async function verifyLayout() {
       ], `一级标题分隔线与「查看全部」热区 @ ${width}px`);
       await page.goto(new URL('structure.html', base).href);
       const panel = page.locator('.ui-panel-toggle[aria-controls=card-filter-fields]');
-      const panelGeometry = () => page.locator('.ui-panel > .ui-panel-header').evaluateAll(headers => {
+      const panelGeometry = () => page.locator('[aria-labelledby=panels] .ui-panel > .ui-panel-header').evaluateAll(headers => {
         const rect = element => element.getBoundingClientRect();
         return headers.map(header => {
           const title = rect(header.querySelector('.ui-panel-title'));
@@ -119,6 +120,17 @@ async function verifyLayout() {
       });
       assert.deepEqual(await panelGeometry(), [[25, 17, 28, 12], [25, 17, 28, 12]],
         `面板标题对齐和正文间距 @ ${width}px`);
+      const panelRegions = await page.locator('section[aria-labelledby=panel-regions]').evaluate(section => ({
+        headings: [...section.querySelectorAll('.ui-panel-body .ui-subsection-title')].map(heading => heading.textContent),
+        regions: [...section.querySelectorAll('.ui-panel-region')].map(region => {
+          const style = getComputedStyle(region);
+          return [style.backgroundColor, style.padding, style.borderRadius, style.boxShadow];
+        }),
+        canvas: getComputedStyle(document.body).backgroundColor,
+      }));
+      assert.deepEqual(panelRegions.headings, ['已归档', '待核对']);
+      assert.deepEqual(panelRegions.regions, Array.from({length: 2}, () => [panelRegions.canvas, '12px', '8px', 'none']),
+        '浅灰区域复用画布灰和标准留白');
       assert.equal(await page.getByText('组件登记', {exact: true}).count(), 0);
       assert.equal(await page.locator('.ui-page-menu a:not(.ui-menu-item)').count(), 0);
       const filter = page.locator('.ui-filter-option').filter({hasText: '待核对'}).first();

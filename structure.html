@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>面板 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=section-heading-spacing">
+  <link rel="stylesheet" href="ui.css?v=panel-regions">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="ui-panel.js" defer></script>
   <script src="catalog.js?v=card-grid-dialog" defer></script>
@@ -25,7 +25,7 @@
   <main class="ui-page-content">
     <header class="ui-page-heading"><h1 class="ui-page-title">面板</h1><p class="ui-page-subtitle">在页面内组织一直可见或可按需展开的内容。</p></header>
     <div class="ui-page-body"><div class="ui-flow catalog-content">
-    <section class="ui-section">
+    <section class="ui-section" aria-labelledby="panels">
       <h2 class="ui-section-title" id="panels">面板</h2>
       <div class="ui-section-content ui-flow">
         <div class="ui-subsection">
@@ -72,6 +72,47 @@
                 </div>
               </div>
             </section>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ui-section" aria-labelledby="panel-regions">
+      <h2 class="ui-section-title" id="panel-regions">面板内分区</h2>
+      <div class="ui-section-content ui-grid">
+        <div class="ui-subsection">
+          <h3 class="ui-subsection-title">标题分区</h3>
+          <div class="ui-subsection-content ui-stack">
+            <p class="ui-body-description">用二级标题标明每组内容的主题。</p>
+            <div class="ui-panel">
+              <header class="ui-panel-header"><h4 class="ui-panel-title">归档进度</h4></header>
+              <div class="ui-panel-body ui-flow">
+                <div class="ui-subsection">
+                  <h5 class="ui-subsection-title">已归档</h5>
+                  <p class="ui-subsection-content ui-body-description">本月已归档 6 条记录。</p>
+                </div>
+                <div class="ui-subsection">
+                  <h5 class="ui-subsection-title">待核对</h5>
+                  <p class="ui-subsection-content ui-body-description">还有 2 条记录需要核对日期。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ui-subsection">
+          <h3 class="ui-subsection-title">浅灰底分区</h3>
+          <div class="ui-subsection-content ui-stack">
+            <p class="ui-body-description">用一块浅灰底把相关的短信息收在一起。</p>
+            <div class="ui-panel">
+              <header class="ui-panel-header"><h4 class="ui-panel-title">归档进度</h4></header>
+              <div class="ui-panel-body ui-stack">
+                <div class="ui-panel-region">
+                  <p>本月已归档 6 条记录。</p>
+                </div>
+                <div class="ui-panel-region">
+                  <p>还有 2 条记录需要核对日期。</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

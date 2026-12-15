@@ -212,6 +212,11 @@
   .ui-panel > .ui-panel-body {
     margin-block: var(--ui-gap-section-content) 0;
   }
+  .ui-panel-region {
+    padding: var(--ui-space-3);
+    border-radius: var(--ui-radius-control);
+    background: var(--ui-canvas);
+  }
   .ui-panel-header, .ui-card-heading {
     display: flex;
     align-items: center;
@@ -424,7 +429,8 @@
   .ui-card-grid, .ui-card-grid > *, .ui-stack > .ui-flow { min-inline-size: 0; }
   .ui-card-grid { grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 800px) {
-    .ui-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ui-card-grid:not(.ui-card-grid--stacked) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ui-card-grid--stacked { max-inline-size: 442px; }
   }
   .ui-reading { max-inline-size: 70ch; max-inline-size: 42ic; }
   .ui-card-body { display: grid; gap: var(--ui-card-copy-gap); min-inline-size: 0; }
