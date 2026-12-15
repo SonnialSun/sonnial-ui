@@ -157,16 +157,27 @@ document.querySelector('#archive-query')?.addEventListener('input', event => {
   document.querySelector('#archive-count').textContent = `共 ${count} 条记录`;
 });
 
+for (const demo of document.querySelectorAll('[data-audio-state-demo]')) {
+  const status = document.getElementById(demo.getAttribute('aria-controls'));
+  demo.addEventListener('click', () => {
+    const playing = demo.toggleAttribute('data-playing');
+    demo.setAttribute('aria-label', playing ? '结束播放演示' : '模拟播放');
+    status.textContent = playing ? '播放中' : '待播放';
+  });
+}
+
 for (const stackExample of document.querySelectorAll('[data-stack-demo]')) {
   const examples = ['あ', 'い', 'う'];
   const previous = stackExample.querySelector('[data-stack-previous]');
   const next = stackExample.querySelector('[data-stack-next]');
+  const stack = stackExample.querySelector('[data-ui-card-stack]');
+  const turn = stackExample.dataset.stackDemo === 'dismiss' ? dismissCardStack : animateCardStack;
   let index = 0;
 
   function flipExample(step) {
     const destination = index + step;
     if (destination < 0 || destination >= examples.length) return;
-    animateCardStack(stackExample.querySelector('[data-ui-card-stack]'), step, () => {
+    turn(stack, step, () => {
       index = destination;
       stackExample.querySelector('[data-stack-example]').textContent = examples[index];
       stackExample.querySelector('[data-stack-count]').textContent = `${index + 1} / ${examples.length}`;

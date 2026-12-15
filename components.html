@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>按钮与表单 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=kana-components">
+  <link rel="stylesheet" href="ui.css?v=kana-demos">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
-  <script src="catalog.js?v=mobile-page-dropdown" defer></script>
+  <script src="catalog.js?v=kana-demos" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell">
@@ -54,6 +54,18 @@
       <div><button class="ui-button ui-icon-button ui-icon-button--bare" type="button" aria-label="无底色图标按钮" data-demo><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#refresh"/></svg></button> 无边框、无底色</div>
     </div>
     </div>
+    </section>
+    <section class="ui-section" aria-labelledby="audio-state">
+      <h2 class="ui-section-title" id="audio-state">发音状态</h2>
+      <div class="ui-section-content ui-stack">
+        <p class="ui-body-description">点击喇叭切换示例的播放状态。</p>
+        <div class="row">
+          <button class="ui-button ui-icon-button ui-icon-button--round" type="button" aria-label="模拟播放" data-audio-state-demo aria-controls="audio-state-status">
+            <svg class="ui-icon ui-audio-icon" aria-hidden="true"><use href="icons.svg#speaker"/></svg>
+          </button>
+          <span class="ui-body-description" id="audio-state-status" role="status">待播放</span>
+        </div>
+      </div>
     </section>
     <section class="ui-section">
     <h2 class="ui-section-title">输入框与下拉框</h2>
