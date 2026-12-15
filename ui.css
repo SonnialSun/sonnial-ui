@@ -182,7 +182,7 @@
     font-weight: 600;
     line-height: 1.25;
   }
-  .ui-page-subtitle {
+  .ui-page-subtitle, .ui-secondary-text {
     color: var(--ui-muted);
     font-size: var(--ui-type-secondary);
     line-height: 1.6;
@@ -440,6 +440,19 @@
     :is(.ui-card-grid, .ui-card-cover-grid):not(.ui-card-grid--stacked) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ui-card-grid--stacked { max-inline-size: 442px; }
   }
+  .ui-settings-trigger {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-2);
+    color: var(--ui-text);
+    font: inherit;
+    font-size: var(--ui-type-body);
+    cursor: pointer;
+  }
+  .ui-settings-trigger > .ui-settings-summary { flex: 1; }
+  .ui-settings-trigger > .ui-icon { flex: none; }
   .ui-settings-summary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 7ch), 1fr));
@@ -945,6 +958,11 @@
     border-end-start-radius: 0;
     background: var(--ui-control-rest);
   }
+  .ui-message-text {
+    display: grid;
+    gap: var(--ui-compact-text-gap);
+    min-inline-size: 0;
+  }
   .ui-message[data-align="end"] .ui-message-body {
     border-end-start-radius: var(--ui-radius-control);
     border-end-end-radius: 0;
@@ -1002,6 +1020,7 @@
     font-weight: 600;
     line-height: var(--ui-dialog-title-line);
   }
+  .ui-dialog .ui-dialog-title[tabindex="-1"]:focus { outline: none; }
   .ui-dialog-actions {
     display: flex;
     flex-wrap: wrap;
