@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>框架与容器 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=mobile-page-dropdown">
+  <link rel="stylesheet" href="ui.css?v=section-view-all">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="ui-panel.js" defer></script>
   <script src="catalog.js?v=mobile-page-dropdown" defer></script>
@@ -47,19 +47,25 @@
             </div>
           </div>
         </section>
-        <details class="ui-section ui-disclosure">
-          <summary class="ui-section-title"><span>历史记录</span><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
-          <div class="ui-disclosure-body">往期归档的记录按日期排列。</div>
-        </details>
+        <section class="ui-section">
+          <header class="ui-section-title ui-section-heading">
+            <h3 class="ui-section-title">历史记录</h3>
+            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="record-list.html#archive" aria-label="查看全部历史记录">
+              <span>查看全部</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg>
+            </a>
+          </header>
+          <div class="ui-section-content ui-panel" aria-labelledby="history-panel-title">
+            <header class="ui-panel-header">
+              <h4 class="ui-panel-title" id="history-panel-title">往期归档</h4>
+              <button class="ui-button ui-icon-button ui-icon-button--bare ui-panel-toggle" type="button" aria-label="往期归档" aria-expanded="false" aria-controls="history-panel-body"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></button>
+            </header>
+            <div class="ui-panel-body ui-section-content" id="history-panel-body" hidden>往期归档的记录按日期排列。</div>
+          </div>
+        </section>
       </div>
     </div>
-    <div class="ui-section-content">
-    <details class="ui-disclosure">
-      <summary class="ui-section-title"><strong>可展开内容分组</strong><span class="ui-disclosure-action" aria-hidden="true"><span class="ui-disclosure-expand">展开</span><span class="ui-disclosure-collapse">收起</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></span></summary>
-      <div class="ui-disclosure-body">适合阅读区的说明、历史或补充信息。</div>
-    </details>
-    </div>
-    </section>    <section class="ui-section">
+    </section>
+    <section class="ui-section">
       <h2 class="ui-section-title" id="panels">面板</h2>
       <div class="ui-section-content ui-flow">
         <div class="ui-subsection">

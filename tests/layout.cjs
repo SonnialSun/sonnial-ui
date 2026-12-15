@@ -71,7 +71,7 @@ async function verifyLayout() {
       assert.equal(layout.overflow, false, `页面横向溢出 @ ${width}px`);
 
       await page.goto(new URL('structure.html', base).href);
-      const panel = page.locator('.ui-panel-toggle');
+      const panel = page.locator('.ui-panel-toggle[aria-controls=card-filter-fields]');
       assert.equal(await page.getByText('组件登记', {exact: true}).count(), 0);
       assert.equal(await page.locator('.ui-page-menu a:not(.ui-menu-item)').count(), 0);
       const filter = page.locator('.ui-filter-option').filter({hasText: '待核对'}).first();
