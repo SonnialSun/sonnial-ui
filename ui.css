@@ -40,7 +40,8 @@
     --ui-card-title-line: 24px;
     --ui-card-subtitle-line: 18px;
     --ui-card-copy-line: 20px;
-    --ui-card-title-gap: 2px;
+    --ui-compact-text-gap: var(--ui-space-1);
+    --ui-card-title-gap: var(--ui-compact-text-gap);
     --ui-card-copy-gap: var(--ui-space-1);
     --ui-card-label-gap: var(--ui-space-2);
     --ui-type-display: 96px;
@@ -447,7 +448,7 @@
     text-align: start;
   }
   .ui-panel:has(> .ui-settings-summary) { padding: var(--ui-space-3); }
-  .ui-settings-summary > span { display: grid; align-content: start; gap: 2px; }
+  .ui-settings-summary > span { display: grid; align-content: start; gap: var(--ui-compact-text-gap); }
   .ui-settings-summary :is(.ui-body-description, .ui-settings-value) { line-height: 1.25; }
   .ui-settings-value { font-weight: 600; overflow-wrap: anywhere; }
   .ui-reading { max-inline-size: 70ch; max-inline-size: 42ic; }
@@ -806,7 +807,12 @@
     background: var(--ui-warning);
     border-color: var(--ui-warning);
   }
-  .ui-choice { position: relative; display: inline-grid; }
+  .ui-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+    gap: var(--ui-space-2);
+  }
+  .ui-choice { position: relative; display: inline-grid; min-inline-size: 0; }
   .ui-choice > span { display: grid; place-items: center; }
   .ui-button.ui-filter-option:not([aria-pressed="true"]),
   .ui-choice.ui-filter-option > input:not(:checked) + span {
@@ -947,7 +953,6 @@
   }
   .ui-message[data-align="end"] .ui-message-body :is(.ui-body-description, .ui-button) { color: inherit; }
   .ui-message[data-align="end"] .ui-message-body :focus-visible { outline-color: currentColor; }
-  .ui-message[aria-current="true"] .ui-message-body { box-shadow: 0 0 0 1px var(--ui-text); }
   .ui-message-label { color: var(--ui-muted); font-size: var(--ui-type-secondary); }
   .ui-message[data-align="end"] .ui-message-label { justify-self: end; }
   .ui-note { margin: 0; padding: var(--ui-space-3); background: var(--ui-glass); border-radius: var(--ui-radius-control); }
