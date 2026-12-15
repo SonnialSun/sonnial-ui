@@ -415,7 +415,7 @@
     background: var(--ui-surface);
   }
   .ui-card-list { display: grid; gap: var(--ui-space-3); }
-  .ui-grid, .ui-card-grid, .ui-panel-grid {
+  .ui-grid, .ui-card-grid, .ui-card-cover-grid, .ui-panel-grid {
     display: grid;
     gap: var(--ui-space-3);
   }
@@ -427,9 +427,9 @@
   .ui-grid--compact { --ui-grid-min: 144px; }
   .ui-grid--wide { --ui-grid-min: 442px; }
   .ui-card-grid, .ui-card-grid > *, .ui-stack > .ui-flow { min-inline-size: 0; }
-  .ui-card-grid { grid-template-columns: minmax(0, 1fr); }
+  :is(.ui-card-grid, .ui-card-cover-grid) { grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 800px) {
-    .ui-card-grid:not(.ui-card-grid--stacked) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    :is(.ui-card-grid, .ui-card-cover-grid):not(.ui-card-grid--stacked) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ui-card-grid--stacked { max-inline-size: 442px; }
   }
   .ui-reading { max-inline-size: 70ch; max-inline-size: 42ic; }
