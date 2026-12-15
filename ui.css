@@ -432,6 +432,15 @@
     :is(.ui-card-grid, .ui-card-cover-grid):not(.ui-card-grid--stacked) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ui-card-grid--stacked { max-inline-size: 442px; }
   }
+  .ui-settings-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7ch), 1fr));
+    gap: var(--ui-space-2) var(--ui-space-3);
+    min-inline-size: 0;
+    text-align: start;
+  }
+  .ui-settings-summary > span { display: grid; align-content: start; gap: var(--ui-space-1); }
+  .ui-settings-value { font-weight: 600; overflow-wrap: anywhere; }
   .ui-reading { max-inline-size: 70ch; max-inline-size: 42ic; }
   .ui-card-body { display: grid; gap: var(--ui-card-copy-gap); min-inline-size: 0; }
   .ui-card-body:has(> .ui-label) { gap: var(--ui-card-label-gap); }
@@ -803,6 +812,33 @@
       box-shadow: var(--ui-shadow-hover);
     }
   }
+  .ui-choice--tile > span {
+    align-content: center;
+    gap: var(--ui-space-1);
+    padding: var(--ui-space-2);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .ui-choice-mark { font-size: var(--ui-type-section); font-weight: 600; line-height: 1.25; }
+  .ui-choice-caption { min-inline-size: 0; font-size: var(--ui-type-secondary); line-height: 1.4; }
+  .ui-sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-playing] .ui-audio-icon { animation: ui-audio-playing .8s ease-in-out infinite alternate; }
+    @keyframes ui-audio-playing { to { opacity: .45; } }
+  }
+  .ui-range {
+    inline-size: 100%;
+    min-block-size: var(--ui-control-height);
+    margin: 0;
+    accent-color: var(--ui-selected);
+  }
   .ui-choice > input:disabled + span { opacity: .5; cursor: default; }
   .ui-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .shared-ui .ui-choice input:focus-visible { outline: none; }
@@ -824,6 +860,41 @@
   .ui-definition { display: grid; grid-template-columns: auto 1fr; gap: var(--ui-space-2) var(--ui-space-3); margin: 0; }
   .ui-definition dt { color: var(--ui-muted); }
   .ui-definition dd { margin: 0; }
+  .ui-message-list {
+    display: grid;
+    gap: var(--ui-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ui-message {
+    display: grid;
+    justify-self: start;
+    inline-size: fit-content;
+    max-inline-size: 90%;
+    gap: var(--ui-space-1);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .ui-message[data-align="end"] { justify-self: end; }
+  .ui-message-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-2) var(--ui-space-3);
+    border-radius: var(--ui-radius-control);
+    background: var(--ui-control-rest);
+  }
+  .ui-message[data-align="end"] .ui-message-body {
+    color: var(--ui-selected-text);
+    background: var(--ui-selected);
+  }
+  .ui-message[data-align="end"] .ui-message-body :is(.ui-body-description, .ui-button) { color: inherit; }
+  .ui-message[data-align="end"] .ui-message-body :focus-visible { outline-color: currentColor; }
+  .ui-message[aria-current="true"] .ui-message-body { box-shadow: 0 0 0 1px var(--ui-text); }
+  .ui-message-label { color: var(--ui-muted); font-size: var(--ui-type-secondary); }
+  .ui-message[data-align="end"] .ui-message-label { justify-self: end; }
   .ui-note { margin: 0; padding: var(--ui-space-3); background: var(--ui-glass); border-radius: var(--ui-radius-control); }
   .ui-count { display: inline-grid; place-items: center; min-width: 20px; background: var(--ui-warning); color: var(--ui-selected-text); border-radius: 50%; }
   .ui-popover { color: var(--ui-text); background: var(--ui-surface); max-width: calc(100% - 32px); }
@@ -937,6 +1008,7 @@
     transform: translateX(var(--ui-stack-shift, 0px));
   }
   .ui-card-stack--vertical .ui-card-stack-front { transform: translateY(var(--ui-stack-shift, 0px)); }
+  .ui-card-stack-outgoing { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
   .ui-card-pager {
     display: flex;
     align-items: center;

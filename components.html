@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>按钮与表单 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=panel-spacing">
+  <link rel="stylesheet" href="ui.css?v=kana-components">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js?v=mobile-page-dropdown" defer></script>
 </head>
@@ -79,6 +79,21 @@
         <label class="ui-choice ui-filter-option"><input type="radio" name="gallery-filter"><span>待核对</span></label>
         <label class="ui-choice ui-filter-option"><input type="radio" name="gallery-filter"><span>已核验</span></label>
       </div>
+    </section>
+    <section class="ui-section" aria-labelledby="choice-tile">
+      <h2 class="ui-section-title" id="choice-tile">图文单选</h2>
+      <div class="ui-section-content ui-stack">
+        <p class="ui-body-description">用图标或短文字辅助识别选项，选中材质沿用标准单选卡。</p>
+        <fieldset class="row">
+          <legend class="ui-sr-only">练习文字</legend>
+          <label class="ui-choice ui-choice--tile"><input type="radio" name="tile-example" checked><span><span class="ui-choice-mark" aria-hidden="true">あ</span><span class="ui-choice-caption">平假名</span></span></label>
+          <label class="ui-choice ui-choice--tile"><input type="radio" name="tile-example"><span><span class="ui-choice-mark" aria-hidden="true">ア</span><span class="ui-choice-caption">片假名</span></span></label>
+        </fieldset>
+      </div>
+    </section>
+    <section class="ui-section" aria-labelledby="range-control">
+      <h2 class="ui-section-title" id="range-control">范围滑块</h2>
+      <div class="ui-section-content ui-reading"><label class="ui-field">发音音量<input class="ui-range" type="range" min="0" max="100" step="5" value="70"></label></div>
     </section>
     <section class="ui-section"><h2 class="ui-section-title">搜索与清除</h2><div class="ui-section-content ui-stack"><label class="ui-field">搜索记录<input class="ui-control" type="search" id="gallery-search"></label><div><button class="ui-button ui-button--text ui-button--with-icon" type="button" id="clear-gallery-search" hidden><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#close"/></svg><span>清除搜索</span></button></div></div></section>
     </div></div>

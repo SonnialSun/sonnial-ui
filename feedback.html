@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>状态与反馈 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=card-grid-dialog">
+  <link rel="stylesheet" href="ui.css?v=kana-components">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js?v=mobile-page-dropdown" defer></script>
 </head>
@@ -36,7 +36,23 @@
     </div>
     </section><section class="ui-section"><h2 class="ui-section-title">说明、计数及浮层</h2><div class="ui-section-content ui-stack"><p class="ui-note">日期用于浏览分组。同日记录仍可以来自不同来源。</p><p>待处理 <span class="ui-count">3</span></p>
 <div><button class="ui-button ui-button--text ui-button--with-icon" type="button" popovertarget="reference-note"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#info"/></svg><span>查看说明</span></button>
-<div class="ui-panel ui-popover" id="reference-note" popover><h3 class="ui-panel-title">记录来源</h3><p class="ui-body-description">本目录使用合成记录。</p></div></div></div></section><section class="ui-section"><h2 class="ui-section-title">加载、空状态与错误</h2><div class="ui-section-content ui-stack"><div class="ui-panel"><strong>正在加载</strong><p class="ui-body-description">正在读取记录。</p></div>
+<div class="ui-panel ui-popover" id="reference-note" popover><h3 class="ui-panel-title">记录来源</h3><p class="ui-body-description">本目录使用合成记录。</p></div></div></div></section><section class="ui-section" aria-labelledby="messages">
+  <h2 class="ui-section-title" id="messages">对话消息</h2>
+  <ol class="ui-section-content ui-message-list ui-reading" role="list">
+    <li class="ui-message">
+      <span class="ui-message-label">店员</span>
+      <div class="ui-message-body">
+        <div><div lang="ja">いらっしゃいませ。</div><div class="ui-body-description">欢迎光临。</div></div>
+      </div>
+    </li>
+    <li class="ui-message" data-align="end" aria-current="true">
+      <span class="ui-message-label">顾客</span>
+      <div class="ui-message-body">
+        <div><div lang="ja">これをください。</div><div class="ui-body-description">请给我这个。</div></div>
+      </div>
+    </li>
+  </ol>
+</section><section class="ui-section"><h2 class="ui-section-title">加载、空状态与错误</h2><div class="ui-section-content ui-stack"><div class="ui-panel"><strong>正在加载</strong><p class="ui-body-description">正在读取记录。</p></div>
 <div class="ui-panel"><strong>没有匹配记录</strong><p class="ui-body-description">可以修改筛选条件。</p></div>
 <div class="ui-panel ui-stack"><div><strong>读取失败</strong><p class="ui-body-description" role="status" id="retry-status">可以再试一次。</p></div><div><button class="ui-button" id="retry-example" type="button">重试</button></div></div></div></section>
     </div></div>

@@ -14,11 +14,14 @@
 | 可伸展面板 | `ui.css`、`ui-panel.js` | 触发器有 `aria-controls` 和初始 `aria-expanded`，面板正文标记 `ui-panel-body`。验证按钮与正文显隐同步。 |
 | 居中及响应式对话框 | `ui.css`、`ui-dialog.js` | 触发器用 `data-ui-dialog` 指向原生 `dialog`。验证打开、关闭、Escape、初始焦点与返回入口。产品也可保留自己的原生打开机制。 |
 
+| 图文单选和范围滑块 | `ui.css` | 图文单选使用 `ui-choice ui-choice--tile` 和原生 radio。范围滑块使用有标签的原生 range 加 `ui-range`。 |
+| 设置摘要和左右对话消息 | `ui.css` | 摘要用 `ui-settings-summary`；消息用 `ui-message-list`、`ui-message`、`ui-message-body`，右侧加 `data-align="end"`，当前消息用 `aria-current="true"`。 |
+
 ## 需产品接管的交互
 
 `catalog.js`、`catalog.css` 和各目录页面仅提供示例。移动端导航生成、页内选项卡、搜索清除、定位、收藏和数据翻页由产品实现。后续可在多个产品的契约一致后提取为独立模块。
 
-`ui-card-stack.js` 提供手势和动画，卡片顺序、翻页状态及读音由产品接管。包含地图、地理数据、真实记录和发音的完整页面是接入样板。
+`ui-card-stack.js` 提供手势和动画。需要保留点击手势中的发音权限时，用 `dismissCardStack(stack, direction, update)` 同步切换内容。卡片顺序、翻页状态及读音由产品接管。包含地图、地理数据、真实记录和发音的完整页面是接入样板。
 
 ## 三个并行试点
 

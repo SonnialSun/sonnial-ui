@@ -15,4 +15,7 @@
   <symbol id="speaker" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z" fill="currentColor" stroke="none"/><path d="M15.5 9a5 5 0 0 1 0 6M18.5 6a9 9 0 0 1 0 12"/></symbol>
   <symbol id="chevron-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
   <symbol id="chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 5 12 10 12h5m-4-4 4 4-4 4M3 18h3c5 0 5-12 10-12h5m-4-4 4 4-4 4"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
 </svg>

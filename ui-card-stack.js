@@ -8,6 +8,7 @@ for (const stack of document.querySelectorAll('[data-ui-card-stack]')) {
   stack.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || event.target.closest('[data-stack-control]')) return;
     suppressClick = false;
+    if (stack.dataset.uiCardStackPointer === 'touch' && event.pointerType !== 'touch') return;
     gesture = {id: event.pointerId, start: event[`client${axis}`], crossStart: event[`client${crossAxis}`], dragging: false};
   });
 
@@ -71,4 +72,56 @@ async function animateCardStack(stack, direction, update) {
   } finally {
     movingStacks.delete(stack);
   }
+}
+
+
+const dismissedCards = new WeakMap();
+
+function cancelCardStackDismissal(stack) {
+  const current = dismissedCards.get(stack);
+  if (!current) return;
+  dismissedCards.delete(stack);
+  current.outgoing.remove();
+  current.exit.cancel();
+  current.enter.cancel();
+}
+
+// Commit the new card in the initiating event so a listen-first card can request audio immediately.
+function dismissCardStack(stack, direction, update) {
+  cancelCardStackDismissal(stack);
+  const front = stack.querySelector('.ui-card-stack-front');
+  if (!front?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    update();
+    return;
+  }
+
+  const outgoing = front.cloneNode(true);
+  outgoing.removeAttribute('id');
+  outgoing.removeAttribute('data-playing');
+  for (const part of outgoing.querySelectorAll('[id]')) part.removeAttribute('id');
+  outgoing.inert = true;
+  outgoing.setAttribute('aria-hidden', 'true');
+  outgoing.classList.add('ui-card-stack-outgoing');
+  stack.append(outgoing);
+
+  const vertical = stack.dataset.uiCardStack === 'vertical';
+  const axis = vertical ? 'Y' : 'X';
+  const distance = (vertical ? front.offsetHeight : front.offsetWidth) + 96;
+  update();
+
+  const exit = outgoing.animate([
+    {transform: 'none', opacity: 1},
+    {transform: 'translate' + axis + '(' + (-direction * distance) + 'px)', opacity: 0},
+  ], {duration: 245, easing: 'ease-out'});
+  const enter = front.animate([
+    {transform: 'scale(.96)', opacity: .84},
+    {transform: 'scale(1)', opacity: 1},
+  ], {duration: 220, easing: 'ease-out'});
+
+  const current = {outgoing, exit, enter};
+  dismissedCards.set(stack, current);
+  Promise.allSettled([exit.finished, enter.finished]).then(() => {
+    outgoing.remove();
+    if (dismissedCards.get(stack) === current) dismissedCards.delete(stack);
+  });
 }
