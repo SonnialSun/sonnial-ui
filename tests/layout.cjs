@@ -71,6 +71,26 @@ async function verifyLayout() {
       assert.equal(layout.overflow, false, `页面横向溢出 @ ${width}px`);
 
       await page.goto(new URL('structure.html', base).href);
+      const headings = await page.locator('.hierarchy-body > .ui-section > .ui-section-title').evaluateAll(rows =>
+        rows.map(row => {
+          const title = row.querySelector('.ui-section-title') || row;
+          const action = row.querySelector('.ui-button');
+          const bounds = row.getBoundingClientRect();
+          const titleBounds = title.getBoundingClientRect();
+          const actionBounds = action?.getBoundingClientRect();
+          return {
+            titleToRule: bounds.bottom - parseFloat(getComputedStyle(row).borderBottomWidth) -
+              (action ? titleBounds.bottom : titleBounds.top + parseFloat(getComputedStyle(title).lineHeight)),
+            titleToTop: titleBounds.top - bounds.top,
+            ruleToContent: row.nextElementSibling.getBoundingClientRect().top - bounds.bottom,
+            actionHeight: actionBounds?.height ?? null,
+          };
+        })
+      );
+      assert.deepEqual(headings, [
+        {titleToRule: 8, titleToTop: 0, ruleToContent: 12, actionHeight: null},
+        {titleToRule: 8, titleToTop: 0, ruleToContent: 12, actionHeight: 44},
+      ], `一级标题分隔线与「查看全部」热区 @ ${width}px`);
       const panel = page.locator('.ui-panel-toggle[aria-controls=card-filter-fields]');
       const panelGeometry = () => page.locator('.ui-panel > .ui-panel-header').evaluateAll(headers => {
         const rect = element => element.getBoundingClientRect();

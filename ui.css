@@ -45,6 +45,7 @@
     --ui-card-label-gap: var(--ui-space-2);
     --ui-type-page: 30px;
     --ui-type-section: 18px;
+    --ui-section-title-line: 28px;
     --ui-type-subsection: 14px;
     --ui-type-body: 14px;
     --ui-scroll-inline-inset: var(--ui-space-6);
@@ -189,7 +190,7 @@
     border-bottom: 1px solid var(--ui-line);
     font-size: var(--ui-type-section);
     font-weight: 600;
-    line-height: 28px;
+    line-height: var(--ui-section-title-line);
   }
   .ui-subsection-title, .ui-panel-title {
     font-size: var(--ui-type-subsection);
@@ -708,6 +709,7 @@
   .ui-section-heading > .ui-section-title { padding: 0; border: 0; }
   .ui-section-heading > .ui-button {
     flex: none;
+    margin-block: calc((var(--ui-section-title-line) - var(--ui-control-height)) / 2);
     font-size: var(--ui-type-body);
     font-weight: 400;
     white-space: nowrap;
