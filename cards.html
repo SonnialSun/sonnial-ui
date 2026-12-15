@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卡片 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=panel-spacing">
+  <link rel="stylesheet" href="ui.css?v=card-grid-dialog">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js?v=mobile-page-dropdown" defer></script>
   <script src="ui-card-stack.js?v=layout-spacing" defer></script>
@@ -18,7 +18,7 @@
     </header>
     <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
       <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html">面板与对话框</a><a class="ui-menu-item" href="cards.html" aria-current="page">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html">面板</a><a class="ui-menu-item" href="dialogs.html">对话框</a><a class="ui-menu-item" href="cards.html" aria-current="page">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
       <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
     </nav>
   </div>
@@ -29,7 +29,7 @@
   <h2 class="ui-section-title" id="text-cards">基础卡片与交互</h2>
   <div class="ui-section-content ui-stack">
     <p class="ui-body-description ui-reading">简短条目可使用标题、副标题和正文。点击示例切换选中状态，鼠标移入可查看悬停效果。</p>
-    <div class="ui-grid">
+    <div class="ui-card-grid">
       <button class="ui-card" type="button" aria-pressed="true" data-card-selection aria-labelledby="selected-card-title" aria-describedby="selected-card-copy">
         <span class="ui-card-body">
           <span class="ui-card-header"><span class="ui-card-title" id="selected-card-title">记录列表</span><span class="ui-card-subtitle">健康管理</span></span>
@@ -46,7 +46,7 @@
       <h3 class="ui-subsection-title" id="summary-cards">摘要卡片</h3>
       <div class="ui-subsection-content ui-stack">
         <p class="ui-body-description ui-reading">用少量字段和状态概览一条记录，详情入口与标题同行。</p>
-        <div class="ui-grid">
+        <div class="ui-card-grid">
           <article class="ui-card ui-card--actionable ui-card--summary">
             <div class="ui-card-body">
               <div class="ui-card-heading">
@@ -74,7 +74,7 @@
       <h3 class="ui-subsection-title" id="flight-cards">航班卡片</h3>
       <div class="ui-subsection-content ui-stack">
         <p class="ui-body-description ui-reading">按出发、抵达和承运信息组织航班摘要，航段入口提供补充信息。</p>
-        <div class="ui-grid ui-grid--wide">
+        <div class="ui-card-grid">
           <article class="ui-card ui-flight-card">
             <div class="ui-flight-card-heading">
               <h4 class="ui-card-title">去程航班</h4>
@@ -90,7 +90,23 @@
             </div>
             <div class="ui-flight-card-operator"><span class="ui-flight-card-brand">示例航空</span><strong>QA 208</strong></div>
           </article>
-          <div class="ui-card ui-popover" popover id="demo-flight-route">上海浦东 → 东京羽田</div>
+          <article class="ui-card ui-flight-card">
+            <div class="ui-flight-card-heading">
+              <h4 class="ui-card-title">返程航班</h4>
+              <button type="button" class="ui-button ui-button--text ui-button--with-icon ui-flight-card-action" popovertarget="demo-return-route">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
+                <span>查看航段</span>
+              </button>
+            </div>
+            <div class="ui-flight-card-route">
+              <div class="ui-flight-card-endpoint"><span>出发</span><strong>HND</strong><div>东京羽田 T3</div><time>13:10 · 日本时间</time></div>
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
+              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>PVG</strong><div>上海浦东 T2</div><time>15:30 · 北京时间</time></div>
+            </div>
+            <div class="ui-flight-card-operator"><span class="ui-flight-card-brand">示例航空</span><strong>QA 209</strong></div>
+          </article>
+          <div class="ui-panel ui-popover" popover id="demo-flight-route">上海浦东 → 东京羽田</div>
+          <div class="ui-panel ui-popover" popover id="demo-return-route">东京羽田 → 上海浦东</div>
         </div>
       </div>
     </div>
@@ -103,7 +119,7 @@
   <h3 class="ui-subsection-title" id="compact-cards">紧缩型</h3>
   <div class="ui-subsection-content ui-stack">
     <p class="ui-body-description ui-reading">用于只需标题、副标题和一个标签的短条目。宽屏两列，窄屏单列。</p>
-    <div class="ui-grid ui-compact-card-list" role="list">
+    <div class="ui-card-grid ui-compact-card-list" role="list">
       <article class="ui-card ui-card--compact-media" role="listitem">
         <img class="ui-card-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
         <div class="ui-card-body">
@@ -140,66 +156,11 @@
   <div class="ui-subsection">
     <h3 class="ui-subsection-title" id="side-cards">侧图型</h3>
     <div class="ui-subsection-content ui-stack">
-      <p class="ui-body-description ui-reading">适合带说明和操作的条目。按顺序阅读时用列表，需要并列比较时用自适应宫格。</p>
+      <p class="ui-body-description ui-reading">适合带说明和操作的条目。桌面以宫格并列，手机空间不足时排成单列。</p>
     <div class="ui-flow">
       <div class="ui-subsection">
-        <h4 class="ui-subsection-title">列表</h4>
-        <div class="ui-subsection-content ui-card-list" data-media-card-demo>
-          <article class="ui-card ui-card--media">
-            <div class="ui-card-media-layout">
-              <div class="ui-card-photo">
-                <img class="ui-card-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <span class="ui-label ui-label--with-icon ui-card-type" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-              </div>
-              <div class="ui-card-body">
-                <div class="ui-card-heading">
-                  <div class="ui-card-header"><h5 class="ui-card-title">奥林匹克山林</h5><p class="ui-card-subtitle" lang="en">Olympic National Forest</p></div>
-                  <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="奥林匹克山林详情" aria-expanded="false" aria-controls="list-olympic-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
-                </div>
-                <div class="ui-card-media-copy">
-                  <p class="ui-card-copy">美国 · 华盛顿州 · 森林</p>
-                  <p class="ui-body-description">云雾掠过山坡上的针叶林。</p>
-                  <p class="ui-card-copy" id="list-olympic-details" hidden>照片拍摄于奥林匹克国家森林。</p>
-                </div>
-              </div>
-              <div class="ui-card-footer">
-                <div class="ui-card-actions">
-                  <button class="ui-button ui-button--text ui-button--with-icon ui-card-locate" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#location"/></svg><span>定位</span></button>
-                  <button class="ui-button ui-button--text ui-button--with-icon" type="button" aria-pressed="false" data-demo-favorite><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#bookmark"/></svg><span>收藏</span></button>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article class="ui-card ui-card--media">
-            <div class="ui-card-media-layout">
-              <div class="ui-card-photo">
-                <img class="ui-card-image" src="assets/unsplash-rockies.jpg" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <span class="ui-label ui-label--with-icon ui-card-type" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
-              </div>
-              <div class="ui-card-body">
-                <div class="ui-card-heading">
-                  <div class="ui-card-header"><h5 class="ui-card-title">加拿大落基山</h5><p class="ui-card-subtitle" lang="en">Canadian Rockies</p></div>
-                  <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details" type="button" aria-label="加拿大落基山详情" aria-expanded="false" aria-controls="list-rockies-details"><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#chevron-right"/></svg></button>
-                </div>
-                <div class="ui-card-media-copy">
-                  <p class="ui-card-copy">加拿大 · 落基山脉</p>
-                  <p class="ui-body-description">深绿色林地衬着远处的山峰。</p>
-                  <p class="ui-card-copy" id="list-rockies-details" hidden>照片展示了加拿大落基山脉的山林。</p>
-                </div>
-              </div>
-              <div class="ui-card-footer">
-                <div class="ui-card-actions">
-                  <button class="ui-button ui-button--text ui-button--with-icon ui-card-locate" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#location"/></svg><span>定位</span></button>
-                  <button class="ui-button ui-button--text ui-button--with-icon" type="button" aria-pressed="false" data-demo-favorite><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#bookmark"/></svg><span>收藏</span></button>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="ui-subsection">
         <h4 class="ui-subsection-title">宫格</h4>
-        <div class="ui-subsection-content ui-grid ui-grid--wide" data-media-card-demo>
+        <div class="ui-subsection-content ui-card-grid ui-card-grid--media" data-media-card-demo>
           <article class="ui-card ui-card--media">
             <div class="ui-card-media-layout">
               <div class="ui-card-photo">
@@ -311,8 +272,8 @@
     <p class="ui-body-description ui-reading">适合以图片为主的目的地。单列突出每张照片，双列便于浏览多张照片。</p>
     <div class="ui-flow">
       <div class="ui-subsection">
-        <h4 class="ui-subsection-title" id="cover-single">单列</h4>
-        <div class="ui-subsection-content ui-card-cover-grid ui-card-cover-grid--single" aria-labelledby="cover-single">
+        <h4 class="ui-subsection-title" id="cover-single">手机单列</h4>
+        <div class="ui-subsection-content ui-card-grid ui-card-cover-grid ui-card-cover-grid--single" aria-labelledby="cover-single">
           <article class="ui-card ui-card--cover">
             <div class="ui-card-photo ui-card-photo--cover">
               <img class="ui-card-cover-image" src="assets/unsplash-olympic.jpg" width="1000" height="750" alt="" decoding="async">
@@ -321,6 +282,18 @@
               <div class="ui-card-header">
                 <h5 class="ui-card-title">奥林匹克山林</h5>
                 <p class="ui-card-subtitle">美国 · 华盛顿州</p>
+              </div>
+              <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
+            </div>
+          </article>
+          <article class="ui-card ui-card--cover">
+            <div class="ui-card-photo ui-card-photo--cover">
+              <img class="ui-card-cover-image" src="assets/unsplash-dolomites-720.jpg" width="720" height="540" alt="" fetchpriority="high">
+            </div>
+            <div class="ui-card-body ui-card-cover-caption">
+              <div class="ui-card-header">
+                <h5 class="ui-card-title">多洛米蒂山</h5>
+                <p class="ui-card-subtitle">意大利 · 贝卢诺</p>
               </div>
               <span class="ui-label ui-label--with-icon" data-tone="strong"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=media-card#sight"/></svg><span>景点</span></span>
             </div>
@@ -388,7 +361,7 @@
 </section>
 <section class="ui-section">
   <h2 class="ui-section-title" id="stacked-cards">堆叠与翻页</h2>
-  <div class="ui-section-content ui-flow">
+  <div class="ui-section-content ui-card-grid">
   <div class="ui-subsection" data-stack-demo>
     <h3 class="ui-subsection-title">横向堆叠</h3>
     <div class="ui-subsection-content ui-stack">

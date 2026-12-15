@@ -3,12 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>面板与对话框 · Sonnial UI</title>
+  <title>面板 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css?v=section-heading-spacing">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="ui-panel.js" defer></script>
-  <script src="catalog.js?v=component-categories" defer></script>
-  <script src="ui-dialog.js" defer></script>
+  <script src="catalog.js?v=card-grid-dialog" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell">
@@ -19,12 +18,12 @@
     </header>
     <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
       <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html" aria-current="page">面板与对话框</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html" aria-current="page">面板</a><a class="ui-menu-item" href="dialogs.html">对话框</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
       <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">面板与对话框</h1><p class="ui-page-subtitle">在页面内组织内容，或打开独立的操作区域。</p></header>
+    <header class="ui-page-heading"><h1 class="ui-page-title">面板</h1><p class="ui-page-subtitle">在页面内组织一直可见或可按需展开的内容。</p></header>
     <div class="ui-page-body"><div class="ui-flow catalog-content">
     <section class="ui-section">
       <h2 class="ui-section-title" id="panels">面板</h2>
@@ -76,25 +75,6 @@
           </div>
         </div>
       </div>
-    </section>
-    <section class="ui-section">
-      <h2 class="ui-section-title" id="dialogs">响应式对话框</h2>
-      <div class="ui-section-content ui-stack">
-        <p class="ui-body-description ui-reading">用于需要独立操作的设置。桌面从右侧打开抽屉，移动端显示居中弹窗。</p>
-        <div><button class="ui-button" type="button" aria-haspopup="dialog" aria-controls="demo-dialog" data-ui-dialog="demo-dialog">打开设置示例</button></div>
-      </div>
-      <dialog class="ui-dialog ui-dialog--responsive" id="demo-dialog" aria-labelledby="demo-dialog-title">
-        <header class="ui-dialog-header">
-          <h3 class="ui-panel-title" id="demo-dialog-title">设置示例</h3>
-          <form method="dialog"><button class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭设置示例" autofocus><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#close"/></svg></button></form>
-        </header>
-        <div class="ui-dialog-body ui-flow">
-          <section class="ui-section">
-            <h4 class="ui-section-title">文字显示</h4>
-            <div class="ui-section-content"><label class="ui-field">辅助读音<select class="ui-control"><option>显示</option><option>隐藏</option></select></label></div>
-          </section>
-        </div>
-      </dialog>
     </section>
     </div></div>
   </main>

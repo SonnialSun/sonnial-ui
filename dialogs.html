@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>对话框 · Sonnial UI</title>
+  <link rel="stylesheet" href="ui.css?v=card-grid-dialog">
+  <link rel="stylesheet" href="catalog.css?v=content-grid">
+  <script src="catalog.js?v=card-grid-dialog" defer></script>
+  <script src="ui-dialog.js?v=confirmation" defer></script>
+</head>
+<body class="shared-ui">
+<div class="ui-page-shell">
+  <div class="ui-page-sidebar">
+    <header class="ui-page-heading">
+      <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
+      <p class="ui-page-subtitle">预览版 0.1</p>
+    </header>
+    <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
+      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html">面板</a><a class="ui-menu-item" href="dialogs.html" aria-current="page">对话框</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
+    </nav>
+  </div>
+  <main class="ui-page-content">
+    <header class="ui-page-heading"><h1 class="ui-page-title">对话框</h1><p class="ui-page-subtitle">打开独立操作，完成确认或设置后返回原页面。</p></header>
+    <div class="ui-page-body"><div class="ui-flow catalog-content">
+    <section class="ui-section">
+      <h2 class="ui-section-title" id="confirmation">确认对话框</h2>
+      <div class="ui-section-content ui-stack">
+        <p class="ui-body-description ui-reading">用于需要明确确认或取消的短操作。桌面和手机都居中显示。</p>
+        <div><button class="ui-button" type="button" aria-haspopup="dialog" aria-controls="archive-dialog" data-ui-dialog="archive-dialog">归档示例记录</button></div>
+        <p class="ui-body-description" id="archive-dialog-status" role="status">示例记录尚未归档。</p>
+      </div>
+      <dialog class="ui-dialog" id="archive-dialog" aria-labelledby="archive-dialog-title" aria-describedby="archive-dialog-note">
+        <header class="ui-dialog-header">
+          <h3 class="ui-dialog-title" id="archive-dialog-title">归档这条记录？</h3>
+        </header>
+        <div class="ui-dialog-body">
+          <p id="archive-dialog-note">归档后，可以在历史记录中找到这条示例记录。</p>
+        </div>
+        <form class="ui-dialog-actions" method="dialog">
+          <button class="ui-button" value="cancel" autofocus>取消</button>
+          <button class="ui-button ui-button--primary" value="archive">确认归档</button>
+        </form>
+      </dialog>
+    </section>
+    <section class="ui-section">
+      <h2 class="ui-section-title" id="dialogs">响应式对话框</h2>
+      <div class="ui-section-content ui-stack">
+        <p class="ui-body-description ui-reading">用于有多个分组且需要留在当前任务中的设置。桌面用右侧抽屉，手机用居中弹窗。</p>
+        <div><button class="ui-button" type="button" aria-haspopup="dialog" aria-controls="demo-dialog" data-ui-dialog="demo-dialog">打开设置示例</button></div>
+      </div>
+      <dialog class="ui-dialog ui-dialog--responsive" id="demo-dialog" aria-labelledby="demo-dialog-title">
+        <header class="ui-dialog-header">
+          <h3 class="ui-dialog-title" id="demo-dialog-title">练习设置</h3>
+          <form method="dialog"><button class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭设置示例" autofocus><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button></form>
+        </header>
+        <div class="ui-dialog-body ui-flow">
+          <section class="ui-section">
+            <h4 class="ui-section-title">文字显示</h4>
+            <div class="ui-section-content"><label class="ui-field">辅助读音<select class="ui-control"><option>显示</option><option>隐藏</option></select></label></div>
+          </section>
+          <section class="ui-section">
+            <h4 class="ui-section-title">语音播放</h4>
+            <div class="ui-section-content"><label class="ui-field">播放速度<select class="ui-control"><option>正常</option><option>慢速</option></select></label></div>
+          </section>
+        </div>
+      </dialog>
+    </section>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>

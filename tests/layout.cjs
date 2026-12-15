@@ -30,10 +30,10 @@ async function verifyLayout() {
       assert.equal(desktop.content, shellWidth - 2 * 24 - 224 - 32, `右侧内容宽度 @ ${width}px`);
       assert.equal(desktop.overflow, false, `页面横向溢出 @ ${width}px`);
     }
-    for (const [width, columns] of [[320, 1], [800, 1], [1280, 2], [1920, 3]]) {
+    for (const [width, columns] of [[320, 1], [800, 2], [1280, 2], [1920, 3]]) {
       await page.setViewportSize({width, height: 820});
       await page.goto(new URL('cards.html', base).href);
-      const grid = await page.locator('.ui-grid--wide[data-media-card-demo]').evaluate(grid => {
+      const grid = await page.locator('.ui-card-grid--media[data-media-card-demo]').evaluate(grid => {
         const cards = [...grid.children];
         const rect = element => element.getBoundingClientRect();
         const firstRow = cards.filter(card => rect(card).top === rect(cards[0]).top);
@@ -45,6 +45,13 @@ async function verifyLayout() {
         };
       });
       assert.deepEqual(grid, {columns, gap: '12px', cards: 4, overflow: false}, `图片卡片换列 @ ${width}px`);
+      if (width >= 800) {
+        const fullWidthCards = await page.locator('main .ui-card').evaluateAll(cards => {
+          const content = document.querySelector('.catalog-content').getBoundingClientRect();
+          return cards.filter(card => card.getBoundingClientRect().width > content.width / 2 + 1).length;
+        });
+        assert.equal(fullWidthCards, 0, '桌面示例卡片最多占内容区的一半');
+      }
     }
     for (const width of [1280, 390, 320]) {
       await page.setViewportSize({width, height: 820});
@@ -121,10 +128,27 @@ async function verifyLayout() {
       assert.equal(await panel.getAttribute('aria-expanded'), 'false');
       assert.deepEqual(await panelGeometry(), [[25, 17, 28, 12], [25, 17, 28, 62]],
         `面板收起高度和标题位置 @ ${width}px`);
+      await page.goto(new URL('structure.html#dialogs', base).href);
+      await page.waitForURL(new URL('dialogs.html#dialogs', base).href);
+      const archiveTrigger = page.getByRole('button', {name: '归档示例记录'});
+      const archiveDialog = page.locator('#archive-dialog');
+      await archiveTrigger.click();
+      assert.equal(await archiveDialog.evaluate(dialog => dialog.matches(':modal')), true);
+      await archiveDialog.getByRole('button', {name: '取消'}).click();
+      assert.equal(await archiveDialog.isHidden(), true);
+      assert.equal(await archiveTrigger.evaluate(button => document.activeElement === button), true);
+      assert.equal(await page.locator('#archive-dialog-status').textContent(), '示例记录尚未归档。');
+      await archiveTrigger.click();
+      await archiveDialog.getByRole('button', {name: '确认归档'}).click();
+      await page.getByText('示例记录已归档。', {exact: true}).waitFor();
+
       const dialogTrigger = page.getByRole('button', {name: '打开设置示例'});
-      const dialog = page.getByRole('dialog');
+      const dialog = page.locator('#demo-dialog');
       await dialogTrigger.click();
-      assert.equal(await dialog.isVisible(), true, '对话框可以打开');
+      const box = await dialog.boundingBox();
+      assert.ok(box, '对话框可以打开');
+      assert.ok(width >= 800 ? Math.abs(width - box.x - box.width - 16) < 1 :
+        Math.abs(box.x + box.width / 2 - width / 2) < 1, '响应式对话框定位');
       await page.keyboard.press('Escape');
       assert.equal(await dialog.isHidden(), true, '对话框可以关闭');
 
@@ -148,6 +172,15 @@ async function verifyLayout() {
       }
       assert.deepEqual(await page.locator('main .ui-section > h2').allTextContents(),
         ['基础卡片与交互', '结构化卡片', '图片卡片', '堆叠与翻页']);
+      const route = page.locator('#demo-flight-route');
+      const returnRoute = page.locator('#demo-return-route');
+      assert.equal(await route.isHidden(), true);
+      assert.equal(await returnRoute.isHidden(), true);
+      await page.getByRole('button', {name: '查看航段'}).first().click();
+      assert.equal(await route.evaluate(popover => popover.matches(':popover-open')), true);
+      assert.equal(await returnRoute.isHidden(), true);
+      await page.keyboard.press('Escape');
+      assert.equal(await route.isHidden(), true);
       const previews = await page.evaluate(() => {
         const near = (a, b) => Math.abs(a - b) < 0.1;
         const rect = element => element.getBoundingClientRect();
@@ -170,7 +203,7 @@ async function verifyLayout() {
         });
         return {compact, cover};
       });
-      assert.deepEqual(previews, {compact: [true, true, true], cover: [true, true, true, true, true]}, `图片卡片变体 @ ${width}px`);
+      assert.deepEqual(previews, {compact: [true, true, true], cover: [true, true, true, true, true, true]}, `图片卡片变体 @ ${width}px`);
       const card = page.locator('[data-card-selection]');
       const geometry = await page.evaluate(() => {
         const rect = element => element.getBoundingClientRect();
@@ -219,7 +252,7 @@ async function verifyLayout() {
       assert.deepEqual(geometry.gaps, [2, 4], `卡片间距 @ ${width}px`);
       assert.deepEqual(geometry.border, ['1px', geometry.border[2], geometry.border[2]], `选中边框 @ ${width}px`);
       assert.equal(geometry.selectedBackground, 'rgb(255, 255, 255)', `独立卡片选中背景 @ ${width}px`);
-      assert.deepEqual(geometry.mediaCards, Array.from({length: 6}, () => [true, true, true, true, true, '4px', '4px', 12, 12, 12, 170, '定位']),
+      assert.deepEqual(geometry.mediaCards, Array.from({length: 4}, () => [true, true, true, true, true, '4px', '4px', 12, 12, 12, 170, '定位']),
         `图片卡片布局及图文按钮间距 @ ${width}px`);
       assert.equal(geometry.overflow, false, `卡片页横向溢出 @ ${width}px`);
       await card.press('Enter');

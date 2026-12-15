@@ -17,7 +17,7 @@
     </header>
     <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
       <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html" aria-current="page">布局规范</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html">面板与对话框</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html">面板</a><a class="ui-menu-item" href="dialogs.html">对话框</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
       <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
     </nav>
   </div>
@@ -120,12 +120,27 @@
               <p>共用 12 px 列间距。容器能容纳下一列及间距时就增加一列，可用宽度低于单列最小宽度时收成一列。留在同一行的列等宽，共享同一套列线。</p>
               <ul class="layout-rules">
                 <li><code>ui-grid ui-grid--compact</code> 最小列宽 144 px，适用于色板和图标。</li>
-                <li><code>ui-grid</code> 最小列宽 250 px，适用于摘要、模板入口和材质对照。</li>
-                <li><code>ui-grid ui-grid--wide</code> 最小列宽 442 px，适用于带图、文字和操作的卡片。容器宽度达到 896 px 排两列，达到 1350 px 排三列。</li>
+                <li><code>ui-grid</code> 最小列宽 250 px，适用于模板入口和材质对照。</li>
+                <li><code>ui-grid ui-grid--wide</code> 最小列宽 442 px，适用于需要较宽列的普通条目。</li>
               </ul>
             </div>
           </div>
         </div>
+      </section>
+      <section class="ui-section">
+        <h2 class="ui-section-title" id="card-layout">卡片布局</h2>
+        <ul class="layout-rules ui-section-content ui-reading">
+          <li>卡片是可独立浏览的条目，集合用 <code>ui-card-grid</code>。桌面从 800 px 起至少预留两列。条目少时仍各占一格，空列保留。需要通栏呈现的筛选或成组内容用面板。</li>
+          <li>普通卡片的参考列宽为 250 px，侧图等内容较丰富的卡片用 <code>ui-card-grid--media</code>，参考列宽为 442 px。间距统一为 12 px。桌面空间较紧时先收窄两列，内容区增宽后按参考列宽增加列数。</li>
+          <li>手机按内容区宽度换列。侧图等大卡在空间不足时排成单列，铺满页面左右留白之间的宽度。大图卡可用手机单列布局，也可用双列瀑布流。</li>
+        </ul>
+      </section>
+      <section class="ui-section">
+        <h2 class="ui-section-title" id="dialog-layout">对话框</h2>
+        <ul class="layout-rules ui-section-content ui-reading">
+          <li>简短的确认用居中对话框。长设置用响应式对话框，桌面从右侧打开，手机居中。</li>
+          <li>对话框用独立的标题、正文和可选操作区。打开后焦点进入对话框，底层页面暂停交互，关闭后焦点回到入口。确认和取消放在底部操作区。</li>
+        </ul>
       </section>
       <section class="ui-section">
         <h2 class="ui-section-title" id="menu-item-spec">菜单分组与菜单项</h2>

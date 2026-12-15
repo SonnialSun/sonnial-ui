@@ -1,9 +1,10 @@
 if (location.pathname.endsWith('/structure.html')) {
-  const resolveMenuBookmark = () => {
+  const resolveComponentBookmark = () => {
     if (location.hash === '#menu-items') location.replace('navigation.html#menu-items');
+    if (location.hash === '#dialogs') location.replace('dialogs.html#dialogs');
   };
-  resolveMenuBookmark();
-  window.addEventListener('hashchange', resolveMenuBookmark);
+  resolveComponentBookmark();
+  window.addEventListener('hashchange', resolveComponentBookmark);
 }
 
 for (const menu of document.querySelectorAll('.ui-page-menu')) {
@@ -221,3 +222,9 @@ for (const menu of document.querySelectorAll('[data-menu-demo]')) {
     item.setAttribute('aria-current', 'true');
   });
 }
+
+const archiveDialog = document.getElementById('archive-dialog');
+archiveDialog?.addEventListener('close', () => {
+  if (archiveDialog.returnValue !== 'archive') return;
+  document.getElementById('archive-dialog-status').textContent = '示例记录已归档。';
+});
