@@ -14,7 +14,7 @@
 | 可伸展面板 | `ui.css`、`ui-panel.js` | 触发器有 `aria-controls` 和初始 `aria-expanded`，面板正文标记 `ui-panel-body`。验证按钮与正文显隐同步。 |
 | 居中及响应式对话框 | `ui.css`、`ui-dialog.js` | 触发器用 `data-ui-dialog` 指向原生 `dialog`。验证打开、关闭、Escape、初始焦点与返回入口。产品也可保留自己的原生打开机制。 |
 
-| 图文单选和范围滑块 | `ui.css` | 图文单选使用 `ui-choice ui-choice--tile` 和原生 radio。范围滑块使用有标签的原生 range 加 `ui-range`。 |
+| 图文单选和范围滑块 | `ui.css`，范围滑块加 `ui-range.js` | 图文单选使用 `ui-choice ui-choice--tile` 和原生 radio。范围滑块使用有标签的原生 range 加 `ui-range`。如果代码直接赋值，更新后调用 `syncUiRange(input)`。 |
 | 设置摘要和左右对话消息 | `ui.css` | 摘要用 `ui-settings-summary`；消息用 `ui-message-list`、`ui-message`、`ui-message-body`，右侧加 `data-align="end"`，当前消息用 `aria-current="true"`。 |
 
 ## 需产品接管的交互
