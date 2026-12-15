@@ -1,3 +1,11 @@
+if (location.pathname.endsWith('/structure.html')) {
+  const resolveMenuBookmark = () => {
+    if (location.hash === '#menu-items') location.replace('navigation.html#menu-items');
+  };
+  resolveMenuBookmark();
+  window.addEventListener('hashchange', resolveMenuBookmark);
+}
+
 for (const menu of document.querySelectorAll('.ui-page-menu')) {
   const links = [...menu.querySelectorAll('a[href]')];
   if (!links.length) continue;

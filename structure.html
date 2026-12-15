@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>框架与容器 · Sonnial UI</title>
+  <title>面板与对话框 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css?v=section-heading-spacing">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="ui-panel.js" defer></script>
-  <script src="catalog.js?v=mobile-page-dropdown" defer></script>
+  <script src="catalog.js?v=component-categories" defer></script>
   <script src="ui-dialog.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -19,133 +19,83 @@
     </header>
     <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
       <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="structure.html" aria-current="page">框架与容器</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html" aria-current="page">面板与对话框</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
       <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">框架与容器</h1><p class="ui-page-subtitle">页面标题、内容分组、面板与导航。</p></header>
+    <header class="ui-page-heading"><h1 class="ui-page-title">面板与对话框</h1><p class="ui-page-subtitle">在页面内组织内容，或打开独立的操作区域。</p></header>
     <div class="ui-page-body"><div class="ui-flow catalog-content">
-    <section class="ui-section">
-    <h2 class="ui-section-title">标题层级与内容容器</h2>
-    <div class="hierarchy-example ui-section-content" role="group" aria-label="标题层级示例">
-      <header class="ui-page-heading">
-        <div class="ui-page-title">记录总览</div>
-        <p class="ui-page-subtitle">按时间浏览已保存的记录。</p>
-      </header>
-      <div class="ui-flow hierarchy-body">
-        <section class="ui-section">
-          <h3 class="ui-section-title">最近记录</h3>
-          <div class="ui-flow ui-section-content">
-            <div class="ui-subsection">
-              <h4 class="ui-subsection-title">本月新增</h4>
-              <div class="ui-panel ui-subsection-content">体检报告、随访记录</div>
-            </div>
-            <div class="ui-subsection">
-              <h4 class="ui-subsection-title">待核对</h4>
-              <p class="ui-subsection-content">补充体检报告的记录日期。</p>
-            </div>
-          </div>
-        </section>
-        <section class="ui-section">
-          <header class="ui-section-title ui-section-heading">
-            <h3 class="ui-section-title">历史记录</h3>
-            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="record-list.html#archive" aria-label="查看全部历史记录">
-              <span>查看全部</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg>
-            </a>
-          </header>
-          <div class="ui-section-content ui-panel" aria-labelledby="history-panel-title">
-            <header class="ui-panel-header">
-              <h4 class="ui-panel-title" id="history-panel-title">往期归档</h4>
-              <button class="ui-button ui-icon-button ui-icon-button--bare ui-panel-toggle" type="button" aria-label="往期归档" aria-expanded="false" aria-controls="history-panel-body"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></button>
-            </header>
-            <div class="ui-panel-body ui-section-content" id="history-panel-body" hidden>往期归档的记录按日期排列。</div>
-          </div>
-        </section>
-      </div>
-    </div>
-    </section>
     <section class="ui-section">
       <h2 class="ui-section-title" id="panels">面板</h2>
       <div class="ui-section-content ui-flow">
         <div class="ui-subsection">
           <h3 class="ui-subsection-title">固定面板</h3>
-          <div class="ui-subsection-content ui-panel">
-            <header class="ui-panel-header"><h4 class="ui-panel-title">归档概览</h4></header>
-            <p class="ui-panel-body ui-section-content ui-body-description">近期整理的记录按归档日期排列。</p>
+          <div class="ui-subsection-content ui-stack">
+            <p class="ui-body-description ui-reading">用于始终可见的一组内容，标题和正文共用面板的左边界。</p>
+            <div class="ui-panel">
+              <header class="ui-panel-header"><h4 class="ui-panel-title">归档概览</h4></header>
+              <p class="ui-panel-body ui-section-content ui-body-description">近期整理的记录按归档日期排列。</p>
+            </div>
           </div>
         </div>
         <div class="ui-subsection">
-          <section class="ui-panel" aria-labelledby="card-filter-title">
-            <header class="ui-panel-header">
-              <h3 class="ui-panel-title" id="card-filter-title">可伸展面板</h3>
-              <button class="ui-button ui-icon-button ui-icon-button--bare ui-panel-toggle" type="button" aria-label="筛选条件" aria-expanded="true" aria-controls="card-filter-fields"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></button>
-            </header>
-            <div class="ui-panel-body ui-section-content ui-filter-fields" id="card-filter-fields">
-              <fieldset>
-                <legend>状态</legend>
-                <div class="ui-filter-options">
-                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-status" checked><span>全部</span></label>
-                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-status"><span>待核对</span></label>
-                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-status"><span>已核验</span></label>
-                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-status"><span>有冲突</span></label>
+          <h3 class="ui-subsection-title">可伸展面板</h3>
+          <div class="ui-subsection-content ui-stack">
+            <p class="ui-body-description ui-reading">筛选条件留在当前页，收起后仍可通过面板标题栏重新打开。</p>
+            <section class="ui-panel" aria-labelledby="card-filter-title">
+              <header class="ui-panel-header">
+                <h4 class="ui-panel-title" id="card-filter-title">筛选条件</h4>
+                <button class="ui-button ui-icon-button ui-icon-button--bare ui-panel-toggle" type="button" aria-label="筛选条件" aria-expanded="true" aria-controls="card-filter-fields"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></button>
+              </header>
+              <div class="ui-panel-body ui-section-content ui-filter-fields" id="card-filter-fields">
+                <fieldset>
+                  <legend>状态</legend>
+                  <div class="ui-filter-options">
+                    <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-status" checked><span>全部</span></label>
+                    <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-status"><span>待核对</span></label>
+                    <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-status"><span>已核验</span></label>
+                    <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-status"><span>有冲突</span></label>
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend>时间</legend>
+                  <div class="ui-filter-options">
+                    <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-time" checked><span>全部</span></label>
+                    <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-time"><span>近一月</span></label>
+                    <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-time"><span>近一年</span></label>
+                    <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-time"><span>自定义</span></label>
+                  </div>
+                </fieldset>
+                <div class="ui-filter-search">
+                  <label for="panel-search">搜索</label>
+                  <div class="ui-search-control"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#search"/></svg><input class="ui-control" id="panel-search" type="search" autocomplete="off"></div>
                 </div>
-              </fieldset>
-              <fieldset>
-                <legend>时间</legend>
-                <div class="ui-filter-options">
-                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-time" checked><span>全部</span></label>
-                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-time"><span>近一月</span></label>
-                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-time"><span>近一年</span></label>
-                  <label class="ui-choice ui-filter-option"><input type="radio" name="demo-filter-time"><span>自定义</span></label>
-                </div>
-              </fieldset>
-              <div class="ui-filter-search">
-                <label for="panel-search">搜索</label>
-                <div class="ui-search-control"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#search"/></svg><input class="ui-control" id="panel-search" type="search" autocomplete="off"></div>
               </div>
-            </div>
-          </section>
+            </section>
+          </div>
         </div>
       </div>
     </section>
     <section class="ui-section">
-      <h2 class="ui-section-title" id="menu-items">菜单项</h2>
+      <h2 class="ui-section-title" id="dialogs">响应式对话框</h2>
       <div class="ui-section-content ui-stack">
-        <p class="ui-body-description ui-reading">分组标题放在菜单行上方。计数标记位于主标题行末尾，可带提示文字，也可只显示圆点数字。</p>
-        <div class="ui-grid">
-          <div class="ui-subsection">
-            <h3 class="ui-subsection-title">单行变体</h3>
-            <div class="ui-subsection-content ui-menu-items" data-menu-demo aria-label="单行菜单示例" role="group">
-              <p class="ui-menu-group-label">示例分组</p>
-              <button class="ui-menu-item" type="button"><span class="ui-menu-item-label"><span class="ui-menu-item-head"><span>说明浮层</span></span></span></button>
-              <button class="ui-menu-item" type="button" aria-current="true"><span class="ui-menu-item-label"><span class="ui-menu-item-head"><span>状态标签</span></span></span></button>
-              <button class="ui-menu-item" type="button"><span class="ui-menu-item-label"><span class="ui-menu-item-head"><span>待办分组</span><span class="ui-menu-count"><span>待处理</span><span class="ui-menu-count-number">3</span></span></span></span></button>
-            </div>
-          </div>
-          <div class="ui-subsection">
-            <h3 class="ui-subsection-title">双行变体</h3>
-            <div class="ui-subsection-content ui-menu-items" data-menu-demo aria-label="双行菜单示例" role="group">
-              <button class="ui-menu-item" type="button"><span class="ui-menu-item-index">01</span><span class="ui-menu-item-label"><span class="ui-menu-item-head"><span>医疗概览</span></span><small class="ui-menu-secondary" lang="en">Health Overview</small></span></button>
-              <button class="ui-menu-item" type="button" aria-current="true"><span class="ui-menu-item-index">05</span><span class="ui-menu-item-label"><span class="ui-menu-item-head"><span>医疗记录</span><span class="ui-menu-count"><span>待处理</span><span class="ui-menu-count-number">2</span></span></span><small class="ui-menu-secondary" lang="en">Timeline &amp; Records</small></span></button>
-              <button class="ui-menu-item" type="button"><span class="ui-menu-item-index">06</span><span class="ui-menu-item-label"><span class="ui-menu-item-head"><span>检查结果</span><span class="ui-menu-count" aria-label="待处理 4 项"><span class="ui-menu-count-number">4</span></span></span><small class="ui-menu-secondary" lang="en">Test Results</small></span></button>
-            </div>
-          </div>
-        </div>
+        <p class="ui-body-description ui-reading">用于需要独立操作的设置。桌面从右侧打开抽屉，移动端显示居中弹窗。</p>
+        <div><button class="ui-button" type="button" aria-haspopup="dialog" aria-controls="demo-dialog" data-ui-dialog="demo-dialog">打开设置示例</button></div>
       </div>
+      <dialog class="ui-dialog ui-dialog--responsive" id="demo-dialog" aria-labelledby="demo-dialog-title">
+        <header class="ui-dialog-header">
+          <h3 class="ui-panel-title" id="demo-dialog-title">设置示例</h3>
+          <form method="dialog"><button class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭设置示例" autofocus><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#close"/></svg></button></form>
+        </header>
+        <div class="ui-dialog-body ui-flow">
+          <section class="ui-section">
+            <h4 class="ui-section-title">文字显示</h4>
+            <div class="ui-section-content"><label class="ui-field">辅助读音<select class="ui-control"><option>显示</option><option>隐藏</option></select></label></div>
+          </section>
+        </div>
+      </dialog>
     </section>
-    <section class="ui-section"><h2 class="ui-section-title">页内选项卡</h2><div class="ui-section-content ui-stack"><div class="ui-stack" data-ui-tabs>
-<div class="row" role="tablist" aria-label="记录查看方式">
-<button class="ui-button" type="button" role="tab" id="view-summary" aria-controls="panel-summary" aria-selected="true" aria-pressed="true">概览</button>
-<button class="ui-button" type="button" role="tab" id="view-history" aria-controls="panel-history" aria-selected="false" aria-pressed="false" tabindex="-1">历史</button>
-</div><div class="ui-panel" role="tabpanel" id="panel-summary" aria-labelledby="view-summary" tabindex="0">已归档 6 条示例记录。</div>
-<div class="ui-panel" role="tabpanel" id="panel-history" aria-labelledby="view-history" tabindex="0" hidden>最近归档于 12 月 9 日。</div></div></div></section>
-<section class="ui-section"><h2 class="ui-section-title">响应式弹窗与抽屉</h2>
-<div class="ui-section-content"><button class="ui-button" type="button" aria-haspopup="dialog" aria-controls="demo-dialog" data-ui-dialog="demo-dialog">打开设置示例</button></div>
-<dialog class="ui-dialog ui-dialog--responsive" id="demo-dialog" aria-labelledby="demo-dialog-title">
-<header class="ui-dialog-header"><h3 class="ui-panel-title" id="demo-dialog-title">设置示例</h3><form method="dialog"><button class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭设置示例" autofocus><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=layout-spacing#close"/></svg></button></form></header>
-<div class="ui-dialog-body ui-flow"><section class="ui-section"><h4 class="ui-section-title">显示方式</h4><p class="ui-section-content ui-body-description">窄屏显示居中弹窗。桌面沿右侧展开，内容可独立滚动。</p></section></div>
-</dialog></section>
     </div></div>
   </main>
 </div>

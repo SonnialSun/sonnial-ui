@@ -70,7 +70,7 @@ async function verifyLayout() {
       assert.deepEqual(layout.descriptionGap, [null, 8, null], `说明到内容 @ ${width}px`);
       assert.equal(layout.overflow, false, `页面横向溢出 @ ${width}px`);
 
-      await page.goto(new URL('structure.html', base).href);
+      await page.goto(new URL('layout.html', base).href);
       const headings = await page.locator('.hierarchy-body > .ui-section > .ui-section-title').evaluateAll(rows =>
         rows.map(row => {
           const title = row.querySelector('.ui-section-title') || row;
@@ -91,6 +91,7 @@ async function verifyLayout() {
         {titleToRule: 8, titleToTop: 0, ruleToContent: 12, actionHeight: null},
         {titleToRule: 8, titleToTop: 0, ruleToContent: 12, actionHeight: 44},
       ], `一级标题分隔线与「查看全部」热区 @ ${width}px`);
+      await page.goto(new URL('structure.html', base).href);
       const panel = page.locator('.ui-panel-toggle[aria-controls=card-filter-fields]');
       const panelGeometry = () => page.locator('.ui-panel > .ui-panel-header').evaluateAll(headers => {
         const rect = element => element.getBoundingClientRect();
@@ -102,7 +103,7 @@ async function verifyLayout() {
             body.hidden ? box.height : rect(body).top - rect(header).bottom];
         });
       });
-      assert.deepEqual(await panelGeometry(), [[25, 17, 28, 62], [25, 17, 28, 12], [25, 17, 28, 12]],
+      assert.deepEqual(await panelGeometry(), [[25, 17, 28, 12], [25, 17, 28, 12]],
         `面板标题对齐和正文间距 @ ${width}px`);
       assert.equal(await page.getByText('组件登记', {exact: true}).count(), 0);
       assert.equal(await page.locator('.ui-page-menu a:not(.ui-menu-item)').count(), 0);
@@ -118,9 +119,35 @@ async function verifyLayout() {
       await panel.press('Enter');
       assert.equal(await page.locator('#card-filter-fields').isHidden(), true);
       assert.equal(await panel.getAttribute('aria-expanded'), 'false');
-      assert.deepEqual(await panelGeometry(), [[25, 17, 28, 62], [25, 17, 28, 12], [25, 17, 28, 62]],
+      assert.deepEqual(await panelGeometry(), [[25, 17, 28, 12], [25, 17, 28, 62]],
         `面板收起高度和标题位置 @ ${width}px`);
-      await page.goto(new URL('cards.html', base).href);
+      const dialogTrigger = page.getByRole('button', {name: '打开设置示例'});
+      const dialog = page.getByRole('dialog');
+      await dialogTrigger.click();
+      assert.equal(await dialog.isVisible(), true, '对话框可以打开');
+      await page.keyboard.press('Escape');
+      assert.equal(await dialog.isHidden(), true, '对话框可以关闭');
+
+      await page.goto(new URL('structure.html#menu-items', base).href);
+      await page.waitForURL(new URL('navigation.html#menu-items', base).href);
+      assert.equal(await page.locator('.ui-menu-count-number').count(), 3);
+      const tab = page.getByRole('tab', {name: '历史'});
+      await tab.click();
+      assert.equal(await tab.getAttribute('aria-selected'), 'true');
+      assert.equal(await page.getByRole('tabpanel', {name: '历史'}).isVisible(), true);
+      const currentPage = page.locator('.ui-page-menu [aria-current="page"]');
+      assert.equal(await currentPage.textContent(), '导航');
+      if (width < 800) {
+        const dropdown = page.getByRole('combobox', {name: '组件库导航'});
+        assert.equal(await dropdown.inputValue(), new URL('navigation.html', base).href);
+        await dropdown.selectOption({label: '卡片'});
+        await page.waitForURL(new URL('cards.html', base).href);
+      } else {
+        await page.getByRole('navigation', {name: '组件库导航'}).getByRole('link', {name: '卡片'}).click();
+        await page.waitForURL(new URL('cards.html', base).href);
+      }
+      assert.deepEqual(await page.locator('main .ui-section > h2').allTextContents(),
+        ['基础卡片与交互', '结构化卡片', '图片卡片', '堆叠与翻页']);
       const previews = await page.evaluate(() => {
         const near = (a, b) => Math.abs(a - b) < 0.1;
         const rect = element => element.getBoundingClientRect();
@@ -194,7 +221,7 @@ async function verifyLayout() {
       assert.equal(geometry.selectedBackground, 'rgb(255, 255, 255)', `独立卡片选中背景 @ ${width}px`);
       assert.deepEqual(geometry.mediaCards, Array.from({length: 6}, () => [true, true, true, true, true, '4px', '4px', 12, 12, 12, 170, '定位']),
         `图片卡片布局及图文按钮间距 @ ${width}px`);
-      assert.equal(geometry.overflow, false, `框架与容器横向溢出 @ ${width}px`);
+      assert.equal(geometry.overflow, false, `卡片页横向溢出 @ ${width}px`);
       await card.press('Enter');
       assert.equal(await card.getAttribute('aria-pressed'), 'false');
       assert.notEqual(await card.evaluate(element => getComputedStyle(element).borderTopColor), geometry.border[1]);

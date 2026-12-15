@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=panel-spacing">
+  <link rel="stylesheet" href="ui.css?v=section-heading-spacing">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js?v=mobile-page-dropdown" defer></script>
 </head>
@@ -17,7 +17,7 @@
     </header>
     <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
       <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html" aria-current="page">布局规范</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="structure.html">框架与容器</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html">面板与对话框</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
       <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
     </nav>
   </div>
@@ -46,7 +46,7 @@
         </ul>
       </section>
       <section class="ui-section">
-        <h2 class="ui-section-title">标题与间距</h2>
+        <h2 class="ui-section-title" id="heading-rhythm">标题与间距</h2>
         <div class="ui-flow ui-section-content">
           <div class="ui-subsection">
             <h3 class="ui-subsection-title">页面标题</h3>
@@ -59,6 +59,39 @@
           <div class="ui-subsection">
             <h3 class="ui-subsection-title">内容二级标题</h3>
             <p class="ui-subsection-content">用 14 px 半粗文字划分一级组内的子主题。标题到第一项内容留 8 px，子组之间留 24 px。标题有辅助说明时，标题到说明留 8 px，说明到正文或组件也留 8 px。说明用 14 px 辅助文字色。</p>
+          </div>
+          <div class="ui-subsection">
+            <h3 class="ui-subsection-title">标题层级示例</h3>
+            <div class="ui-subsection-content" role="group" aria-label="标题层级示例">
+              <header class="ui-page-heading">
+                <div class="ui-page-title">记录总览</div>
+                <p class="ui-page-subtitle">按时间浏览已保存的记录。</p>
+              </header>
+              <div class="ui-flow hierarchy-body">
+                <section class="ui-section">
+                  <h4 class="ui-section-title">最近记录</h4>
+                  <div class="ui-flow ui-section-content">
+                    <div class="ui-subsection">
+                      <h5 class="ui-subsection-title">本月新增</h5>
+                      <p class="ui-subsection-content">体检报告、随访记录</p>
+                    </div>
+                    <div class="ui-subsection">
+                      <h5 class="ui-subsection-title">待核对</h5>
+                      <p class="ui-subsection-content">补充体检报告的记录日期。</p>
+                    </div>
+                  </div>
+                </section>
+                <section class="ui-section">
+                  <header class="ui-section-title ui-section-heading">
+                    <h4 class="ui-section-title">历史记录</h4>
+                    <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="record-list.html#archive" aria-label="查看全部历史记录">
+                      <span>查看全部</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg>
+                    </a>
+                  </header>
+                  <p class="ui-section-content">往期记录按归档日期排列。</p>
+                </section>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -96,7 +129,7 @@
       </section>
       <section class="ui-section">
         <h2 class="ui-section-title" id="menu-item-spec">菜单分组与菜单项</h2>
-        <p class="ui-section-content ui-reading">目录导航与菜单示例复用同一菜单行。菜单项示例使用标准一级标题、辅助说明和并列的二级标题。分组标题使用辅助文字。菜单行共用至少 44 px 的操作区、12 px 水平内边距和深色选中材质。双行在主标题下增加辅助文字，可在前面加序号。计数放在主标题行末尾，提示文字沿用行文字色，数字沿用警示橙红色，也可只显示数字圆点。</p>
+        <p class="ui-section-content ui-reading">目录导航与菜单示例复用同一菜单行。分组标题使用辅助文字。菜单行共用至少 44 px 的操作区、12 px 水平内边距和深色选中材质。双行在主标题下增加辅助文字，可在前面加序号。计数放在主标题行末尾，提示文字沿用行文字色，数字沿用警示橙红色，也可只显示数字圆点。</p>
       </section>
       <section class="ui-section">
         <h2 class="ui-section-title">对齐与窄屏</h2>

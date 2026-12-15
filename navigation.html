@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>导航 · Sonnial UI</title>
+  <link rel="stylesheet" href="ui.css?v=section-heading-spacing">
+  <link rel="stylesheet" href="catalog.css?v=content-grid">
+  <script src="catalog.js?v=component-categories" defer></script>
+</head>
+<body class="shared-ui">
+<div class="ui-page-shell">
+  <div class="ui-page-sidebar">
+    <header class="ui-page-heading">
+      <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
+      <p class="ui-page-subtitle">预览版 0.1</p>
+    </header>
+    <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
+      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html" aria-current="page">导航</a><a class="ui-menu-item" href="structure.html">面板与对话框</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
+    </nav>
+  </div>
+  <main class="ui-page-content">
+    <header class="ui-page-heading"><h1 class="ui-page-title">导航</h1><p class="ui-page-subtitle">用菜单切换页面，用选项卡切换页内视图。</p></header>
+    <div class="ui-page-body"><div class="ui-flow catalog-content">
+    <section class="ui-section">
+      <h2 class="ui-section-title" id="menu-items">菜单项</h2>
+      <div class="ui-section-content ui-stack">
+        <p class="ui-body-description ui-reading">菜单项用于切换页面或独立视图，可按主题分组。计数标记放在主标题行末尾，可加提示文字，也可只显示数字。</p>
+        <div class="ui-grid">
+          <div class="ui-subsection">
+            <h3 class="ui-subsection-title">单行变体</h3>
+            <div class="ui-subsection-content ui-menu-items" data-menu-demo aria-label="单行菜单示例" role="group">
+              <p class="ui-menu-group-label">示例分组</p>
+              <button class="ui-menu-item" type="button"><span class="ui-menu-item-label"><span class="ui-menu-item-head"><span>说明浮层</span></span></span></button>
+              <button class="ui-menu-item" type="button" aria-current="true"><span class="ui-menu-item-label"><span class="ui-menu-item-head"><span>状态标签</span></span></span></button>
+              <button class="ui-menu-item" type="button"><span class="ui-menu-item-label"><span class="ui-menu-item-head"><span>待办分组</span><span class="ui-menu-count"><span>待处理</span><span class="ui-menu-count-number">3</span></span></span></span></button>
+            </div>
+          </div>
+          <div class="ui-subsection">
+            <h3 class="ui-subsection-title">双行变体</h3>
+            <div class="ui-subsection-content ui-menu-items" data-menu-demo aria-label="双行菜单示例" role="group">
+              <button class="ui-menu-item" type="button"><span class="ui-menu-item-index">01</span><span class="ui-menu-item-label"><span class="ui-menu-item-head"><span>医疗概览</span></span><small class="ui-menu-secondary" lang="en">Health Overview</small></span></button>
+              <button class="ui-menu-item" type="button" aria-current="true"><span class="ui-menu-item-index">05</span><span class="ui-menu-item-label"><span class="ui-menu-item-head"><span>医疗记录</span><span class="ui-menu-count"><span>待处理</span><span class="ui-menu-count-number">2</span></span></span><small class="ui-menu-secondary" lang="en">Timeline &amp; Records</small></span></button>
+              <button class="ui-menu-item" type="button"><span class="ui-menu-item-index">06</span><span class="ui-menu-item-label"><span class="ui-menu-item-head"><span>检查结果</span><span class="ui-menu-count" aria-label="待处理 4 项"><span class="ui-menu-count-number">4</span></span></span><small class="ui-menu-secondary" lang="en">Test Results</small></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ui-section">
+      <h2 class="ui-section-title" id="tabs">页内选项卡</h2>
+      <div class="ui-section-content ui-stack" data-ui-tabs>
+        <p class="ui-body-description ui-reading">在同一页切换并列视图，例如概览和历史。</p>
+        <div class="row" role="tablist" aria-label="记录查看方式">
+          <button class="ui-button" type="button" role="tab" id="view-summary" aria-controls="panel-summary" aria-selected="true" aria-pressed="true">概览</button>
+          <button class="ui-button" type="button" role="tab" id="view-history" aria-controls="panel-history" aria-selected="false" aria-pressed="false" tabindex="-1">历史</button>
+        </div>
+        <div class="ui-panel" role="tabpanel" id="panel-summary" aria-labelledby="view-summary" tabindex="0">已归档 6 条示例记录。</div>
+        <div class="ui-panel" role="tabpanel" id="panel-history" aria-labelledby="view-history" tabindex="0" hidden>最近归档于 12 月 9 日。</div>
+      </div>
+    </section>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>
