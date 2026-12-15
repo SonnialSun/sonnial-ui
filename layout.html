@@ -130,9 +130,9 @@
       <section class="ui-section">
         <h2 class="ui-section-title" id="card-layout">卡片布局</h2>
         <ul class="layout-rules ui-section-content ui-reading">
-          <li>卡片是可独立浏览的条目，集合用 <code>ui-card-grid</code>。桌面从 800 px 起至少预留两列。条目少时仍各占一格，空列保留。需要通栏呈现的筛选或成组内容用面板。</li>
-          <li>普通卡片的参考列宽为 250 px，侧图等内容较丰富的卡片用 <code>ui-card-grid--media</code>，参考列宽为 442 px。间距统一为 12 px。桌面空间较紧时先收窄两列，内容区增宽后按参考列宽增加列数。</li>
-          <li>手机按内容区宽度换列。侧图等大卡在空间不足时排成单列，铺满页面左右留白之间的宽度。大图卡可用手机单列布局，也可用双列瀑布流。</li>
+          <li>卡片集合用 <code>ui-card-grid</code>，手机默认单列，桌面从 800 px 起默认三列。条目少时仍各占一格，空列保留。</li>
+          <li>各列等宽，行列间距统一为 12 px。手机单列占满页面左右留白之间的宽度。需要通栏呈现的筛选或成组内容用面板。</li>
+          <li>大图卡可加 <code>ui-card-cover-grid--waterfall</code>，在手机端采用双列瀑布流。堆叠卡片组在手机端始终单列，横向或纵向翻动都遵循此规则。</li>
         </ul>
       </section>
       <section class="ui-section">

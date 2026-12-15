@@ -30,27 +30,34 @@ async function verifyLayout() {
       assert.equal(desktop.content, shellWidth - 2 * 24 - 224 - 32, `右侧内容宽度 @ ${width}px`);
       assert.equal(desktop.overflow, false, `页面横向溢出 @ ${width}px`);
     }
-    for (const [width, columns] of [[320, 1], [800, 2], [1280, 2], [1920, 3]]) {
+    for (const [width, defaultColumns] of [[320, 1], [390, 1], [600, 1], [799, 1],
+      [800, 3], [1024, 3], [1100, 3], [1280, 3], [1920, 3]]) {
       await page.setViewportSize({width, height: 820});
       await page.goto(new URL('cards.html', base).href);
-      const grid = await page.locator('.ui-card-grid--media[data-media-card-demo]').evaluate(grid => {
-        const cards = [...grid.children];
+      const grids = await page.locator('main .ui-card-grid').evaluateAll(grids => grids.map(grid => {
+        const style = getComputedStyle(grid);
+        const items = [...grid.children].filter(item => item.getBoundingClientRect().width > 0);
         const rect = element => element.getBoundingClientRect();
-        const firstRow = cards.filter(card => rect(card).top === rect(cards[0]).top);
+        const firstRow = items.filter(item => rect(item).top === rect(items[0]).top);
         return {
-          columns: firstRow.length,
-          gap: getComputedStyle(grid).columnGap,
-          cards: cards.length,
+          columns: style.gridTemplateColumns.split(' ').length,
+          firstRow: firstRow.length,
+          items: items.length,
+          gap: style.columnGap,
           overflow: grid.scrollWidth > grid.clientWidth,
+          layout: grid.classList.contains('ui-card-cover-grid--waterfall') ? 'waterfall' :
+            grid.querySelector('[data-stack-demo]') ? 'stack' : 'default',
         };
-      });
-      assert.deepEqual(grid, {columns, gap: '12px', cards: 4, overflow: false}, `图片卡片换列 @ ${width}px`);
-      if (width >= 800) {
-        const fullWidthCards = await page.locator('main .ui-card').evaluateAll(cards => {
-          const content = document.querySelector('.catalog-content').getBoundingClientRect();
-          return cards.filter(card => card.getBoundingClientRect().width > content.width / 2 + 1).length;
-        });
-        assert.equal(fullWidthCards, 0, '桌面示例卡片最多占内容区的一半');
+      }));
+      assert.equal(grids.length, 8, '所有卡片集合使用公共网格');
+      assert.equal(grids.filter(grid => grid.layout === 'waterfall').length, 1);
+      assert.equal(grids.filter(grid => grid.layout === 'stack').length, 1);
+      for (const grid of grids) {
+        const columns = width < 800 && grid.layout === 'waterfall' ? 2 : defaultColumns;
+        assert.equal(grid.columns, columns, '卡片网格列数 @ ' + width + 'px');
+        assert.equal(grid.firstRow, Math.min(columns, grid.items), '同一行卡片数量 @ ' + width + 'px');
+        assert.equal(grid.gap, '12px');
+        assert.equal(grid.overflow, false, '卡片网格横向溢出 @ ' + width + 'px');
       }
     }
     for (const width of [1280, 390, 320]) {

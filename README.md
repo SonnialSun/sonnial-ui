@@ -62,7 +62,7 @@
 
 菜单组用 `ui-menu-items`，单行和双行共用 `ui-menu-item`。双行加 `ui-menu-secondary`，计数放在主标题同行末端，当前项使用 `aria-current`。组件库导航直接复用 `ui-menu-item`，窄屏使用按同一菜单分组的下拉框。
 
-卡片使用 `ui-card`。跳转使用链接，就地操作使用按钮。带字段与单一查看入口的摘要用 `ui-card--actionable` 和 `ui-card-action`，卡片其余区域共享同一个链接。卡片集合使用 ui-card-grid，侧图卡片加 ui-card-grid--media。桌面至少两列，条目不足时保留空列。移动端空间不足时一列，占满页面留白之间的宽度。图片区与内容放在 ui-card-media-layout 中，侧图卡的文字和操作区始终在图片右侧。标题栏放类型标签，描述之后使用 `ui-card-footer`，左侧为图文操作，右侧为详情。定位按钮 `ui-card-locate` 的 `aria-pressed` 为 true 时，图片卡片以白底和原位置的 1 px 深色边框表示选中。
+卡片使用 `ui-card`。跳转使用链接，就地操作使用按钮。带字段与单一查看入口的摘要用 `ui-card--actionable` 和 `ui-card-action`，卡片其余区域共享同一个链接。卡片集合使用 ui-card-grid。桌面默认三列，条目不足时保留空列。移动端默认一列，大图卡可采用双列瀑布流，堆叠卡片组始终单列。图片区与内容放在 ui-card-media-layout 中，侧图卡的文字和操作区始终在图片右侧。标题栏放类型标签，描述之后使用 `ui-card-footer`，左侧为图文操作，右侧为详情。定位按钮 `ui-card-locate` 的 `aria-pressed` 为 true 时，图片卡片以白底和原位置的 1 px 深色边框表示选中。
 
 卡片堆叠使用 `ui-card-stack`、`ui-card-stack-front` 与 `ui-card-stack.js`。用 `ui-card-deck` 将卡片堆叠和翻页控件成组。横向翻页控件在卡片下方居中，距卡片 4 px。纵向使用 `ui-card-deck--vertical`，翻页控件在右侧纵向排列；日语模板另外使用圆形发音按钮。
 
