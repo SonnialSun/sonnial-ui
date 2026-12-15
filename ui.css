@@ -838,6 +838,7 @@
 @layer ui-components {
   .ui-dialog {
     --ui-dialog-gutter: var(--ui-space-4);
+    --ui-dialog-title-line: 28px;
     padding: 0;
     color: var(--ui-text);
     background: var(--ui-canvas);
@@ -855,29 +856,31 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--ui-space-3);
-    padding: var(--ui-space-2) var(--ui-space-6);
-    border-bottom: 1px solid var(--ui-line);
+    padding: var(--ui-space-4) var(--ui-space-6) var(--ui-space-3);
+  }
+  .ui-dialog-header > form {
+    margin-block: calc((var(--ui-dialog-title-line) - var(--ui-control-height)) / 2);
   }
   .ui-dialog-title, .ui-dialog-header .ui-panel-title {
     margin: 0;
     font-size: var(--ui-type-section);
     font-weight: 600;
-    line-height: 28px;
+    line-height: var(--ui-dialog-title-line);
   }
   .ui-dialog-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--ui-space-2);
-    padding: var(--ui-space-3) var(--ui-space-6);
-    border-top: 1px solid var(--ui-line);
+    padding: var(--ui-space-3) var(--ui-space-6) var(--ui-space-4);
   }
   .ui-dialog-body {
     min-height: 0;
     overflow: auto;
     scrollbar-gutter: stable;
-    padding: var(--ui-space-6);
+    padding-inline: var(--ui-space-6);
   }
+  .ui-dialog-body:last-child { padding-block-end: var(--ui-space-4); }
   @media (min-width: 800px) {
     .ui-dialog--responsive {
       width: min(780px, calc(100% - 2 * var(--ui-dialog-gutter)));

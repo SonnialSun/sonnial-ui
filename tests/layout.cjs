@@ -130,10 +130,31 @@ async function verifyLayout() {
         `面板收起高度和标题位置 @ ${width}px`);
       await page.goto(new URL('structure.html#dialogs', base).href);
       await page.waitForURL(new URL('dialogs.html#dialogs', base).href);
+      const dialogSpacing = locator => locator.evaluate(dialog => {
+        const header = dialog.querySelector('.ui-dialog-header');
+        const title = header.querySelector('.ui-dialog-title, .ui-panel-title');
+        const body = dialog.querySelector('.ui-dialog-body');
+        const actions = dialog.querySelector('.ui-dialog-actions');
+        const rect = element => element.getBoundingClientRect();
+        const topEdge = rect(dialog).top + dialog.clientTop;
+        const bottomEdge = rect(dialog).bottom - parseFloat(getComputedStyle(dialog).borderBottomWidth);
+        return {
+          titleInset: rect(title).top - topEdge,
+          titleToBody: rect(body).top - rect(title).bottom,
+          actionGap: actions ? rect(actions.firstElementChild).top - rect(body).bottom : null,
+          bottomInset: actions ? bottomEdge - rect(actions.firstElementChild).bottom :
+            parseFloat(getComputedStyle(body).paddingBottom),
+          rules: [getComputedStyle(header).borderBottomWidth,
+            actions ? getComputedStyle(actions).borderTopWidth : null],
+        };
+      });
       const archiveTrigger = page.getByRole('button', {name: '归档示例记录'});
       const archiveDialog = page.locator('#archive-dialog');
       await archiveTrigger.click();
       assert.equal(await archiveDialog.evaluate(dialog => dialog.matches(':modal')), true);
+      assert.deepEqual(await dialogSpacing(archiveDialog),
+        {titleInset: 16, titleToBody: 12, actionGap: 12, bottomInset: 16, rules: ['0px', '0px']},
+        '确认对话框以标准留白分隔标题、正文和按钮');
       await archiveDialog.getByRole('button', {name: '取消'}).click();
       assert.equal(await archiveDialog.isHidden(), true);
       assert.equal(await archiveTrigger.evaluate(button => document.activeElement === button), true);
@@ -147,6 +168,9 @@ async function verifyLayout() {
       await dialogTrigger.click();
       const box = await dialog.boundingBox();
       assert.ok(box, '对话框可以打开');
+      assert.deepEqual(await dialogSpacing(dialog),
+        {titleInset: 16, titleToBody: 12, actionGap: null, bottomInset: 16, rules: ['0px', null]},
+        '带关闭按钮的对话框使用相同的标题留白');
       assert.ok(width >= 800 ? Math.abs(width - box.x - box.width - 16) < 1 :
         Math.abs(box.x + box.width / 2 - width / 2) < 1, '响应式对话框定位');
       await page.keyboard.press('Escape');
