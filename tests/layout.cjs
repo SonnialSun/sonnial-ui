@@ -72,6 +72,18 @@ async function verifyLayout() {
 
       await page.goto(new URL('structure.html', base).href);
       const panel = page.locator('.ui-panel-toggle[aria-controls=card-filter-fields]');
+      const panelGeometry = () => page.locator('.ui-panel > .ui-panel-header').evaluateAll(headers => {
+        const rect = element => element.getBoundingClientRect();
+        return headers.map(header => {
+          const title = rect(header.querySelector('.ui-panel-title'));
+          const box = rect(header.parentElement);
+          const body = header.nextElementSibling;
+          return [title.left - box.left, title.top - box.top, title.height,
+            body.hidden ? box.height : rect(body).top - rect(header).bottom];
+        });
+      });
+      assert.deepEqual(await panelGeometry(), [[25, 17, 28, 62], [25, 17, 28, 12], [25, 17, 28, 12]],
+        `面板标题对齐和正文间距 @ ${width}px`);
       assert.equal(await page.getByText('组件登记', {exact: true}).count(), 0);
       assert.equal(await page.locator('.ui-page-menu a:not(.ui-menu-item)').count(), 0);
       const filter = page.locator('.ui-filter-option').filter({hasText: '待核对'}).first();
@@ -86,6 +98,8 @@ async function verifyLayout() {
       await panel.press('Enter');
       assert.equal(await page.locator('#card-filter-fields').isHidden(), true);
       assert.equal(await panel.getAttribute('aria-expanded'), 'false');
+      assert.deepEqual(await panelGeometry(), [[25, 17, 28, 62], [25, 17, 28, 12], [25, 17, 28, 62]],
+        `面板收起高度和标题位置 @ ${width}px`);
       await page.goto(new URL('cards.html', base).href);
       const previews = await page.evaluate(() => {
         const near = (a, b) => Math.abs(a - b) < 0.1;
