@@ -85,3 +85,8 @@ summary { cursor: pointer; }
 .material-solid { background: var(--ui-surface); }
 .material-actions { margin-block-start: var(--ui-space-2); }
 .material-panel [role="status"]:empty { display: none; }
+
+.catalog-settings-summary { inline-size: 100%; }
+.catalog-settings-summary > .ui-settings-summary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
