@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地图 · Sonnial UI</title>
+  <link rel="stylesheet" href="ui.css?v=inline-text-button-5">
+  <link rel="stylesheet" href="catalog.css?v=content-grid">
+  <script src="catalog.js?v=mobile-page-dropdown" defer></script>
+  <link rel="stylesheet" href="assets/map-timeline/trips-map-source.css">
+  <link rel="stylesheet" href="assets/map-timeline/trips-map.css">
+  <script src="assets/map-timeline/trips-map-source.js" defer></script>
+  <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css">
+  <script src="assets/map-timeline/ui-map-review.js" defer></script>
+  <script src="assets/map-timeline/map-example.js" defer></script>
+</head>
+<body class="shared-ui">
+<div class="ui-page-shell">
+  <div class="ui-page-sidebar">
+    <header class="ui-page-heading">
+      <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
+      <p class="ui-page-subtitle">预览版 0.1</p>
+    </header>
+    <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
+      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html">面板</a><a class="ui-menu-item" href="dialogs.html">对话框</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html" aria-current="page">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
+    </nav>
+  </div>
+  <main class="ui-page-content">
+    <header class="ui-page-heading">
+      <h1 class="ui-page-title">地图</h1>
+      <p class="ui-page-subtitle">在浅色与复杂底图上体验路线、标记和小窗。示例使用合成地点。</p>
+    </header>
+    <div class="ui-page-body"><div class="catalog-content ui-flow">
+      <section class="ui-section">
+        <h2 class="ui-section-title">整张地图</h2>
+        <div class="ui-section-content ui-stack">
+          <div class="ui-grid">
+            <label class="ui-field">查看场景<select class="ui-control" id="scene">
+              <option value="finished">已完成行程</option><option value="planning">计划行程</option>
+              <option value="active">进行中行程</option><option value="coverage">历史总览覆盖地图</option>
+              <option value="place">地点详情地图</option><option value="atlas">地区与线路地图条件分支</option>
+            </select></label>
+            <label class="ui-field">演示条件<select class="ui-control" id="condition">
+              <option value="normal">浅色底图</option><option value="complex">复杂底图</option><option value="edge">邻近视口边缘</option>
+              <option value="overlap">两个地点坐标相同</option><option value="empty">无可定位地点</option>
+              <option value="failure">底图加载失败</option>
+            </select></label>
+          </div>
+          <p class="ui-body-description" id="scene-note"></p>
+          <div id="map-sample" class="trip-overview trip-map-stage"></div>
+        </div>
+      </section>
+      <section class="ui-section">
+        <h2 class="ui-section-title">地图上的按钮</h2>
+        <div class="ui-section-content ui-stack">
+          <p>行程详情把范围、底图切换、缩放和手机最大化放在地图内。进行中另有「实际到访／计划路线」。窄屏在地图工具栏内横滑查看后面的按钮。</p>
+          <div class="ui-stack" id="toolbar-comparison"></div>
+          <p class="ui-body-description">复位属于历史覆盖地图或地区图的相应分支。路线图例是说明。未在上述行程工具栏发现独立的图例开关。</p>
+        </div>
+      </section>
+      <section class="ui-section">
+        <h2 class="ui-section-title">标记与小弹窗</h2>
+        <div class="ui-section-content ui-stack">
+          <p>行程点位用图标区分类型。点击地图上的标记观察选中与小窗，点关闭后焦点回原标记。地点详情里的单点标记为禁用。</p>
+          <div id="pin-comparison" class="pin-comparison"></div><p class="ui-body-description">小窗示意照片来自 <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Unsplash · Mary Brennan</a>。</p>
+          <p class="ui-body-description">同坐标保持叠放。此次源码未见通用点位聚合。示例提供边缘和重叠输入，SDK 的实际避让仍需另验。</p>
+        </div>
+      </section>
+      <section class="ui-section">
+        <h2 class="ui-section-title">地图连线</h2>
+        <div class="ui-section-content ui-stack">
+          <div id="line-comparison"></div>
+          <p>有依据的路径用细实线，仅知道起终点时用更细的虚线抛物线。方向箭头贴合线条，端点未核实的路线不绘制。</p>
+          <p class="ui-body-description">细线保留独立的可点击区域。点击路线可核对它表示路径还是端点示意。</p>
+        </div>
+      </section>
+      <section class="ui-section">
+        <h2 class="ui-section-title">图例、来源与异常状态</h2>
+        <div class="ui-section-content ui-stack">
+          <p>行程路线图例随可见线型变化。历史覆盖地图另有地区着色图例、区域详情、失败重试。地点缺少坐标或底图失败时按场景提示。</p>
+          <p class="ui-body-description">抽象底图无真实距离。在已核正式往返地图中未观察到比例尺。场景选择和演示条件仅供本页验收。</p>
+        </div>
+      </section>
+  <section class="ui-section">
+  <h2 class="ui-section-title">继续查看</h2>
+  <div class="ui-section-content ui-stack">
+
+    <div class="ui-menu-links"><a class="ui-button" href="timeline.html">时间轴</a> <a class="ui-button" href="map-detail.html">地图详情模板</a> </div>
+  </div>
+</section>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>

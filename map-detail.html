@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地图与详情页 · Sonnial UI</title>
+  <link rel="stylesheet" href="ui.css?v=inline-text-button-5">
+  <link rel="stylesheet" href="assets/map-timeline/trips-map-source.css">
+  <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css">
+  <link rel="stylesheet" href="assets/map-timeline/map-page.css">
+  <script src="assets/map-timeline/trips-map-source.js" defer></script>
+  <script src="assets/map-timeline/ui-map-review.js" defer></script>
+  <script src="assets/map-timeline/map-page.js" defer></script>
+  <script src="assets/map-timeline/map-detail-examples.js" defer></script>
+</head>
+<body class="shared-ui map-page-body">
+  <main id="map-page" class="map-page" data-view="map">
+    <header class="map-page-nav ui-panel">
+      <div class="ui-page-heading">
+        <h1 class="ui-page-title">地图与详情页</h1>
+        <p class="ui-page-subtitle">Sonnial UI · 页面模板</p>
+      </div>
+      <nav class="ui-stack" aria-label="主导航" data-main-nav>
+        <button type="button" class="ui-menu-item" aria-current="page" data-scene="trip">完成行程</button>
+        <button type="button" class="ui-menu-item" data-scene="city">城市探索</button>
+      </nav>
+      <a class="ui-button ui-button--text" href="templates.html">返回页面模板</a>
+    </header>
+
+    <div class="map-page-switch" role="group" aria-label="地图与列表视图">
+      <button type="button" class="ui-button" data-show-view="map" aria-controls="map-section" aria-pressed="true">地图</button>
+      <button type="button" class="ui-button" data-show-view="list" aria-controls="content-section" aria-pressed="false">列表</button>
+    </div>
+
+    <section class="map-page-content" id="content-section" aria-labelledby="content-title">
+      <div class="ui-stack" data-list>
+        <header class="ui-page-heading">
+          <h2 class="ui-page-title" tabindex="-1" id="content-title" data-list-heading></h2>
+          <p class="ui-page-subtitle" data-scene-description></p>
+        </header>
+        <ul class="map-page-results" data-results></ul>
+      </div>
+      <section class="ui-stack" data-detail hidden aria-labelledby="detail-title">
+        <div><button type="button" class="ui-button" data-back>返回列表</button></div>
+        <header class="ui-page-heading">
+          <h2 class="ui-page-title" tabindex="-1" id="detail-title" data-detail-heading></h2>
+          <p class="ui-page-subtitle" data-detail-subtitle></p>
+        </header>
+        <div class="ui-stack" data-detail-body></div>
+        <div><button type="button" class="ui-button" data-locate>在地图定位</button></div>
+      </section>
+    </section>
+
+    <section class="map-page-map" id="map-section" aria-labelledby="map-title">
+      <div class="map-page-map-toolbar" role="group" aria-label="地图工具栏" data-map-toolbar>
+        <h2 class="ui-subsection-title" id="map-title" tabindex="-1">地图</h2>
+        <button type="button" class="ui-button ui-icon-button" data-zoom="in" aria-label="放大地图">＋</button>
+        <button type="button" class="ui-button ui-icon-button" data-zoom="out" aria-label="缩小地图">−</button>
+        <button type="button" class="ui-button" data-zoom="reset" aria-label="恢复地图范围">复位</button>
+      </div>
+      <div class="map-page-drawing" role="region" aria-label="合成地图画布" data-map-viewport></div>
+      <div class="map-page-map-footer">
+        <p class="ui-body-description" role="status" data-map-status>合成底图</p>
+        <button type="button" class="ui-button" data-view-selected hidden>查看详情</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

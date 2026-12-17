@@ -1,0 +1,101 @@
+/* Trips before3/style.css map subset. */
+@layer travel-integration {
+  .shared-ui {
+    --ui-map-route-out: #002fa7;
+    --ui-map-route-back: var(--ui-warning);
+    --ui-map-route-flight-out: var(--ui-map-route-out);
+    --ui-map-route-flight-back: var(--ui-map-route-back);
+    --ui-map-route-inferred: var(--ui-map-route-out);
+    --ui-timeline-axis-inset: var(--ui-space-2);
+    --ui-map-route-width: 5;
+    --ui-map-route-inferred-width: 4;
+  }
+}
+
+@layer travel-integration {
+  .ui-map-pin {
+    display: grid;
+    place-items: center;
+    inline-size: 28px;
+    block-size: 28px;
+    min-height: 0;
+    padding: 0;
+    border: 2px solid var(--ui-surface);
+    border-radius: 50%;
+    color: var(--ui-white);
+    background: var(--ui-text);
+    box-shadow: var(--ui-shadow-control);
+    cursor: pointer;
+  }
+  .ui-map-pin:is(:hover, :active) { background: var(--ui-selected-hover); }
+  .ui-map-pin[aria-pressed="true"] {
+    background: var(--ui-text);
+    scale: 1.15;
+    box-shadow: var(--ui-shadow-selected-hover);
+  }
+  .ui-map-pin:focus-visible { outline: 2px solid var(--ui-text); outline-offset: 2px; }
+  .ui-map-pin:disabled { opacity: 1; cursor: default; }
+  .ui-map-popup {
+    display: grid;
+    gap: var(--ui-space-2);
+    inline-size: min(224px, 66vw);
+    background-color: var(--ui-surface);
+    overflow-wrap: anywhere;
+  }
+  .ui-map-popup[popover]:not(:popover-open) { display: none; }
+  .ui-map-popup > .ui-card-image { aspect-ratio: 16 / 9; }
+  .ui-map-popup .ui-card-heading { align-items: start; }
+  .ui-map-route-key { display: flex; flex-wrap: wrap; gap: var(--ui-space-1) var(--ui-space-3); }
+  .ui-map-route-key span { display: inline-flex; align-items: center; gap: var(--ui-space-1); font-size: var(--ui-type-secondary); }
+  .ui-map-route-key svg { width: 24px; height: 10px; flex: none; }
+  .ui-map-route-key line { stroke-width: var(--ui-map-route-width); stroke: var(--ui-map-route-out); }
+  .ui-map-route-key [data-route="back"] line { stroke: var(--ui-map-route-back); }
+  .ui-map-route-key [data-route="flight-out"] line { stroke: var(--ui-map-route-flight-out); stroke-dasharray: 8 6; }
+  .ui-map-route-key [data-route="flight-back"] line { stroke: var(--ui-map-route-flight-back); stroke-dasharray: 8 6; }
+  .ui-map-direction {
+    display: grid;
+    place-items: center;
+    inline-size: 21px;
+    block-size: 21px;
+    border-radius: 50%;
+    color: var(--ui-map-route-flight-out);
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-control);
+    pointer-events: none;
+  }
+  .ui-map-direction[data-route="flight-back"] { color: var(--ui-map-route-flight-back); }
+  .ui-map-route-key [data-route="inferred"] line {
+    stroke: var(--ui-map-route-inferred);
+    stroke-width: var(--ui-map-route-inferred-width);
+    stroke-dasharray: 2 4;
+  }
+}
+.trip-map-stage{position:relative;display:flex;flex-direction:column}
+.trip-map-stage>.route-layers,.map-toolbar{position:absolute;z-index:131;inset:12px auto auto 12px;margin:0}
+.map-toolbar{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:var(--ui-space-2);
+  inset-inline:var(--ui-space-3);pointer-events:none
+}
+.map-toolbar-controls{
+  display:flex;flex-wrap:nowrap;align-items:center;gap:var(--ui-space-2);
+  max-inline-size:100%;min-inline-size:0;overflow-x:auto;pointer-events:auto;
+  padding:var(--ui-space-1);scroll-padding-inline:var(--ui-space-1);
+  scrollbar-width:thin;touch-action:pan-x
+}
+.map-toolbar-controls > *{flex:none}
+.map-toolbar .route-layers{flex-wrap:nowrap;gap:var(--ui-space-2)}
+.map-toolbar button{white-space:nowrap}
+.map-toolbar-notes{max-width:100%;border-radius:var(--control);background:var(--ui-highlight)}
+.map-toolbar-notes:not(:has(>:not(:empty))){display:none}
+.map-toolbar-notes>:not(:empty){padding:4px var(--s2);margin:0;font-size:var(--ui-type-secondary)}
+.map-toolbar .map-provider{margin:0}
+.map-toolbar-controls .map-zoom{position:static;grid-auto-flow:column}
+.shared-ui { --ui-map-route-planned: var(--ui-map-route-inferred); }
+.ui-map-route-key [data-route="planned"] line { stroke: var(--ui-map-route-planned); stroke-dasharray: 5 4; }
+.shared-ui {
+  --atlas-water: #d2e8f8;
+  --atlas-world: #f3f1e8;
+  --atlas-country: #bcd6bb;
+  --atlas-visited: #599782;
+  --atlas-selected: #236052;
+}

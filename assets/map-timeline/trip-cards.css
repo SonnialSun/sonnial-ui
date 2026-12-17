@@ -1,0 +1,4 @@
+[data-card-family] { min-inline-size: 0; overflow-wrap: anywhere; }
+[data-card-family][aria-current=true] { border-color: var(--ui-text); }
+[data-card-family] .ui-card-image-placeholder { padding: var(--ui-space-1); text-align: center; }
+.trip-card-state-picker { max-inline-size: 15rem; }

@@ -1,0 +1,46 @@
+/* Isolated projection and sample layout. Map pins, line tokens and toolbar rules are in the source extract. */
+.trip-map-stage { --control: var(--ui-radius-control); --s2: var(--ui-space-2); }
+.trip-map-stage [hidden] { display: none !important; }
+.map-frame { isolation: isolate; position: relative; overflow: hidden; border-radius: var(--ui-radius-panel); }
+.synthetic-canvas { position: relative; overflow: hidden; height: clamp(320px, 55vh, 510px); background: #dce7e6; touch-action: none; }
+.map-layer { position: absolute; inset: 0; }
+.map-layer > svg { display: block; width: 100%; height: 100%; }
+.map-layer > :is(.ui-map-pin, .ui-map-direction) { position: absolute; translate: -50% -50%; }
+.map-layer > .ui-map-pin { z-index: 1; }
+.map-layer > .ui-map-pin[aria-pressed=true] { z-index: 2; }
+.map-toolbar .route-layers, .coverage-tools { display: flex; gap: var(--ui-space-2); }
+.map-toolbar .map-provider { width: auto; }
+.map-toolbar .map-zoom { display: grid; gap: var(--ui-space-2); }
+.map-toolbar .map-zoom button { min-width: 44px; padding: 4px; font-size: 20px; }
+.map-size-toggle, .map-exit-icon { display: none; }
+.synthetic-popup { position: absolute; z-index: 120; }
+.synthetic-popup .ui-card-body { padding: var(--ui-space-3); }
+.synthetic-popup .ui-card-heading { display: flex; justify-content: space-between; gap: var(--ui-space-1); }
+.synthetic-popup .ui-card-title { margin: 0; }
+.synthetic-popup .ui-map-popup-close { flex: none; }
+.map-sample-note { position: absolute; z-index: 130; inset: auto 12px 12px auto; padding: 4px 8px; border-radius: var(--ui-radius-control); background: var(--ui-highlight); }
+.map-stage-message { position: absolute; inset: 45% var(--ui-space-4) auto; text-align: center; }
+.map-empty .synthetic-canvas { background: var(--ui-glass); }
+.map-empty .map-layer { display: none; }
+.pin-comparison { display: flex; flex-wrap: wrap; gap: var(--ui-space-3); }
+.pin-comparison > span { display: inline-flex; align-items: center; gap: var(--ui-space-2); }
+.coverage-tools { position: absolute; z-index: 131; flex-wrap: wrap; inset: 8px auto auto 8px; }
+.coverage-area { fill: var(--atlas-visited); stroke: white; stroke-width: 2; cursor: pointer; }
+.coverage-area.active { fill: var(--atlas-selected); }
+#coverage-key { display: flex; flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; }
+#coverage-key i { display: inline-block; width: .65em; height: .65em; margin-inline-end: .35em; border-radius: 50%; background: var(--key-color); }
+.atlas-controls { display: flex; gap: 8px; margin-top: 8px; }
+.map-source-inset { inset: auto 12px 26px auto; }
+@media (max-width: 760px) {
+  .trip-overview .map-size-toggle { display: grid; }
+  [data-map-size=full] .map-frame { position: fixed; inset: 0; z-index: 1000; border-radius: 0; }
+  [data-map-size=full] .synthetic-canvas { height: 100dvh; }
+  [data-map-size=full] .map-enter-icon { display: none; }
+  [data-map-size=full] .map-exit-icon { display: block; }
+}
+.region-popup { inset: 62px 8px auto auto; }
+.synthetic-tooltip { position: absolute; inset: 46% auto auto 27%; padding: 8px 12px; pointer-events: none; z-index: 3; background: var(--ui-selected); color: var(--ui-selected-text); }
+.map-toolbar [aria-pressed=true], .coverage-tools [aria-pressed=true], #toolbar-comparison [aria-pressed=true] {
+  background: var(--ui-selected);
+  color: var(--ui-selected-text);
+}

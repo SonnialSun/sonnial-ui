@@ -1,0 +1,96 @@
+.map-page-body { margin: 0; }
+.map-page {
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  min-width: 0;
+  overflow: hidden;
+  --map-panel-inset: var(--ui-space-3);
+  --map-panel-fill: var(--ui-highlight);
+}
+.map-page [hidden] { display: none !important; }
+.map-page-nav, .map-page-content, .map-page-switch, .map-page-map-toolbar, .map-page-map-footer {
+  position: absolute;
+  z-index: 3;
+  color: var(--ui-text);
+  background: var(--map-panel-fill);
+  border: 1px solid var(--ui-edge);
+  border-radius: var(--ui-radius-panel);
+  box-shadow: var(--ui-shadow-panel);
+  backdrop-filter: blur(14px);
+}
+.map-page-nav {
+  display: grid;
+  gap: var(--ui-space-2);
+  align-content: start;
+  inset: var(--map-panel-inset) auto auto var(--map-panel-inset);
+  padding: var(--ui-space-3);
+}
+.map-page-nav .ui-page-title { font-size: var(--ui-type-section); }
+.map-page-nav nav { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--ui-space-1); }
+.map-page-nav nav button { justify-content: center; }
+.map-page-nav > a { justify-self: start; }
+.map-page-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-1);
+}
+.map-page-switch [aria-pressed=true] { background: var(--ui-selected); color: var(--ui-selected-text); }
+.map-page-content {
+  padding: var(--ui-space-4);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.map-page-results { display: grid; gap: var(--ui-space-2); margin: 0; padding: 0; list-style: none; }
+.map-page-results button { width: 100%; text-align: start; }
+.map-page-results .ui-card { display: grid; gap: var(--ui-space-1); padding: var(--ui-space-3); color: var(--ui-text); }
+.map-page-results .ui-card:hover { background: var(--ui-hover-white); }
+.map-page-results .ui-card[aria-current=true] { border-color: var(--ui-text); }
+.map-page-map, .map-page-drawing { position: absolute; inset: 0; }
+.map-page-drawing { overflow: hidden; isolation: isolate; background: #dce7e6; }
+.map-page-drawing > svg { display: block; block-size: 100%; inline-size: 100%; position: absolute; inset: 0; }
+.map-page-drawing .ui-map-pin { position: absolute; translate: -50% -50%; z-index: 1; }
+.map-page-drawing .ui-map-pin[aria-pressed=true] { z-index: 2; }
+.map-page-map-toolbar, .map-page-map-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-2);
+}
+.map-page-map-toolbar { inset: var(--map-panel-inset) var(--map-panel-inset) auto auto; }
+.map-page-map-footer { inset: auto var(--map-panel-inset) var(--map-panel-inset) auto; }
+.map-page-map-toolbar h2, .map-page-map-footer p { margin: 0 auto 0 0; }
+.map-page-map-footer { min-block-size: var(--ui-control-height); }
+
+@media (max-width: 1099px) {
+  .map-page-nav, .map-page-switch, .map-page-content, .map-page-map-toolbar {
+    inset-inline: var(--map-panel-inset);
+  }
+  .map-page-nav {
+    grid-template-columns: auto minmax(0,1fr);
+    align-items: center;
+    height: 66px;
+  }
+  .map-page-nav .ui-page-title { font-size: var(--ui-type-body); }
+  .map-page-nav .ui-page-subtitle, .map-page-nav > a { display: none; }
+  .map-page-nav nav .ui-menu-item { padding-inline: var(--ui-space-1); }
+  .map-page-switch { inset-block-start: calc(66px + var(--map-panel-inset) + var(--ui-space-1)); }
+  .map-page-map-toolbar { inset-block-start: calc(120px + var(--map-panel-inset) + var(--ui-space-2)); }
+  .map-page-content { inset-block-end: var(--map-panel-inset); max-block-size: 40dvh; min-block-size: 24dvh; }
+  .map-page[data-view=map] .map-page-content,
+  .map-page:not([data-view=map]) .map-page-map-footer { display: none; }
+}
+
+@media (min-width: 1100px) {
+  .map-page-nav { inline-size: 12rem; }
+  .map-page-nav nav { grid-template-columns: minmax(0,1fr); }
+  .map-page-nav nav button { justify-content: start; }
+  .map-page-content {
+    inset: var(--map-panel-inset) auto var(--map-panel-inset) calc(12rem + 2 * var(--map-panel-inset));
+    inline-size: clamp(17rem, 25vw, 23rem);
+  }
+  .map-page-switch, .map-page [data-view-selected] { display: none; }
+}
