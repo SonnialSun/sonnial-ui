@@ -95,12 +95,27 @@ async function verify(engine,width) {
     assert.equal(routes.length,2);
     assert(routes.every(route=>route.color==='rgb(23, 24, 26)' && route.textColor==='#17181a'));
     assert.deepEqual(routes.map(route=>[route.kind,route.width]),[['estimated','2px'],['recorded','2.5px']]);
+    const glyphs = page.locator('#pin-comparison .ui-map-pin .ui-icon');
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll('#pin-comparison .ui-map-pin use')).every(use=>use.getBBox().width>0));
+    const icons = await glyphs.evaluateAll(list=>list.map(icon=>{
+      const rect = icon.getBoundingClientRect();
+      const pin = icon.closest('.ui-map-pin').getBoundingClientRect();
+      const style = getComputedStyle(icon);
+      const use = icon.querySelector('use');
+      return {symbol:use.getAttribute('href').split('#')[1],size:[rect.width,rect.height],
+        center:[rect.left+rect.width/2-pin.left-pin.width/2,rect.top+rect.height/2-pin.top-pin.height/2],
+        stroke:style.strokeWidth,cap:style.strokeLinecap,join:style.strokeLinejoin,bounds:use.getBBox().width};
+    }));
+    assert.deepEqual(icons.map(icon=>icon.symbol),['flag','plane','car','home','bed','utensils','sight','shopping-bag','location']);
+    assert(icons.every(icon=>icon.size[0]===20 && icon.size[1]===20 && icon.center.every(value=>Math.abs(value)<0.6) &&
+      icon.stroke==='1.75px' && icon.cap==='round' && icon.join==='round' && icon.bounds>0),JSON.stringify(icons));
     const park = stage.getByRole('button',{name:/合成海湾公园/});
     const sizes = await park.evaluate(pin=>({width:pin.getBoundingClientRect().width,height:pin.getBoundingClientRect().height,background:getComputedStyle(pin).backgroundColor}));
     assert.deepEqual(sizes,{width:32,height:32,background:'rgb(255, 255, 255)'});
     await park.click();
     assert.equal(await park.getAttribute('aria-pressed'),'true');
     assert.equal(await park.evaluate(pin=>getComputedStyle(pin).backgroundColor),'rgb(23, 24, 26)');
+    assert.equal(await park.locator('.ui-icon').evaluate(icon=>getComputedStyle(icon).stroke),'rgb(255, 255, 255)');
     const first = await checkPopup(page,stage,park,true);
     await park.click();
     await dismissOnBlank(page,stage.locator('.synthetic-canvas'),width);
@@ -136,8 +151,11 @@ async function verify(engine,width) {
     await marker.click();
     await marker.click();
     assert.equal(await map.locator('.review-popup').count(),0);
+    await page.goto(new URL('index.html#icons',base).href);
+    const catalogSymbols = await page.locator('.icon-list use').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href').split('#')[1]));
+    assert(icons.every(icon=>catalogSymbols.includes(icon.symbol)));
     assert.deepEqual(errors,[]);
-    console.log(`${engine.name()} ${width}: pin 32px, deep routes 2.5/2px, card 16:9, edge-to-tip, no overlap, no popup actions, blank/toggle/switch/Escape, zoom and map template passed`);
+    console.log(`${engine.name()} ${width}: pin 32px, nine centered standard 20px icons, deep routes 2.5/2px, card 16:9, edge-to-tip, no overlap, no popup actions, blank/toggle/switch/Escape, zoom and map template passed`);
   } finally { await browser.close(); }
 }
 (async()=>{

@@ -1,14 +1,14 @@
 // Trips before3/app.js: map toolbar, marker, legend and popup fragments.
 const timelineCategories={
-  destination:['主要地点','<path d="M5 22V3h14l-3 5 3 5H5"/>'],
-  airport:['机场','<path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/>'],
-  transport:['交通','<path d="M3 16v-4l2-5h14l2 5v4H3Zm2 0v2m14-2v2M3 12h18"/><path d="M7 14h1m8 0h1"/>'],
-  residence:['固定住所','<path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/>'],
-  lodging:['住宿','<path d="M3 19V6m18 13v-6a2 2 0 0 0-2-2h-8v6M3 17h18M3 13h8"/><circle cx="7" cy="10" r="2"/>'],
-  food:['餐饮','<path d="M5 3v6a2 2 0 0 0 4 0V3M7 3v18m10 0V3c-3 2-4 6-4 9h4"/>'],
-  sight:['景点','<path d="m3 19 6-10 4 5 3-4 5 9H3Z"/><circle cx="17" cy="5" r="2"/>'],
-  shopping:['购物','<path d="M5 8h14l1 12H4L5 8Zm4 0V6a3 3 0 1 1 6 0v2"/>'],
-  place:['地点','<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/>']
+  destination:['主要地点','flag'],
+  airport:['机场','plane'],
+  transport:['交通','car'],
+  residence:['固定住所','home'],
+  lodging:['住宿','bed'],
+  food:['餐饮','utensils'],
+  sight:['景点','sight'],
+  shopping:['购物','shopping-bag'],
+  place:['地点','location']
 };
 
 function tripMapSizeButton() {
@@ -26,8 +26,8 @@ function mapMarker(item,single,select) {
   const marker=document.createElement('button');
   marker.type='button';
   marker.className='ui-map-pin';
-  const [type,icon]=timelineCategories[item.pinCategory||'place'];
-  marker.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icon+'</svg>';
+  const [type,icon]=timelineCategories[item.pinCategory] || timelineCategories.place;
+  marker.innerHTML='<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=map-icons-1#'+icon+'"/></svg>';
   const label=type+'，'+item.name;
   marker.setAttribute('aria-label',label);
   marker.title=label;
