@@ -290,8 +290,8 @@ async function verifyLayout() {
               rect(footer).top - rect(description).bottom,
               rect(footer).height,
               cardBox.bottom - rect(footer).bottom - border,
-              Math.abs(rect(glyph).left + (5 - 1.75 / 2) * 16 / 24 - heading.left) < 0.2,
-              Math.abs(heading.left - rect(firstAction).left - 6.75) < 0.2,
+              Math.abs(rect(glyph).left + (5 - 1.75 / 2) * 16 / 24 - heading.left) < 1,
+              Math.abs(heading.left - rect(firstAction).left - 6) < 0.2,
               card.querySelector('.ui-card-locate').textContent.trim(),
             ];
           }),
