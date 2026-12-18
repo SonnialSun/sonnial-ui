@@ -12,7 +12,7 @@ mkdir -p "$2"
 output=$(cd "$2" && pwd)
 name="sonnial-ui-$revision.zip"
 git -C "$repo" archive --format=zip --prefix=sonnial-ui/ --output="$output/$name" "$revision" \
-  ui.css icons.svg ui-panel.js ui-dialog.js ui-card-stack.js ui-range.js ui-section-jump.js README.md ADOPTION.md
+  ui.css icons.svg ui-panel.js ui-dialog.js ui-card-stack.js ui-range.js ui-section-jump.js ui-date-jump.js README.md ADOPTION.md
 (
   cd "$output"
   shasum -a 256 "$name" > "$name.sha256"

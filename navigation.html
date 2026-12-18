@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>导航 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=section-jump">
+  <link rel="stylesheet" href="ui.css?v=date-jump">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js?v=section-jump" defer></script>
   <script src="ui-section-jump.js?v=2" defer></script>
@@ -84,8 +84,8 @@
           <p class="ui-subsection-content ui-reading">点按或用方向键选择分组，再点当前项可回到组首。主动跳转写入地址，支持分享、前进和后退。手动滚动只更新选中项。</p>
         </div>
         <div class="ui-subsection">
-          <h3 class="ui-subsection-title">局部跳转</h3>
-          <p class="ui-subsection-content ui-reading">时间轴的日期条只定位行程列表，并联动地图。方向键移动焦点，按回车或空格确认日期，页面地址保持不变。</p>
+          <h3 class="ui-subsection-title" id="date-jump">双行日期跳转</h3>
+          <p class="ui-subsection-content ui-reading">首行显示日期，次行显示第几天及起止标记。点按日期或用方向键直接切换，Home 和 End 跳到首末日。手动滚动行程时，日期条自动选中当前日期并横向跟随，当天地图同步更新。页面地址保持不变。</p>
         </div>
         <div class="ui-inline-actions"><a class="ui-button ui-button--text" href="cards.html#trip-cards">查看卡片分组</a><a class="ui-button ui-button--text" href="timeline.html">查看时间轴</a></div>
       </div>

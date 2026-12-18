@@ -71,3 +71,16 @@
 ```
 
 验收时核对键盘方向键、重复点选、滚动高亮、深链接和浏览器前进后退。跳转时更新地址，单纯滚动不新增历史记录。手机按钮等宽，触控高度至少 44 px。到达首组与末组时，标题都应完整可见。可运行 `tests/section-jump.cjs` 和 `tests/card-sections.cjs` 复验。
+
+### 双行日期变体
+
+在可独立滚动的时间轴中使用 `ui-date-jump.js` 和 `ui.css`。日期条与列表是相邻元素。为日期条提供 `aria-label`，列表使用 `ui-date-list`、受限高度和纵向滚动，日期组按阅读顺序排列。每组有唯一 ID，末尾保留空间让短日期组也能滚到顶部。日期未定的记录只出现在列表中。没有有效日期时不挂载日期条。
+
+```js
+const jump = mountUiDateJump(strip, list, days.map(day => ({
+  id: day.id, date: day.date, shortLabel: day.shortLabel,
+  dayLabel: day.dayLabel, edgeLabel: day.edgeLabel, section: day.section
+})), updateDayMap);
+```
+
+`section` 指向列表内对应日期的 DOM 节点。首日默认选中，首次地图渲染由宿主完成。点按、方向键、Home、End 和跨日滚动都通过同一个回调传递日期 ID。滚动只更新选中项和关联内容，不抢焦点、不改变页面地址。日期条自动横向跟随。地图反向定位调用 `jump.select(index, {notify:false})`，避免重复通知。销毁时先调用 `jump.destroy()` 再移除日期条和列表。参见 [时间轴](timeline.html) 和 [地图详情左侧双列模板](map-timeline-detail.html)。

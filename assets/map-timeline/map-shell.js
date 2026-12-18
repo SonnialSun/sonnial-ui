@@ -180,6 +180,7 @@ drawer.addEventListener('click',event=>{
 function renderTimeline() {
   const items = visibleItems();
   const dates = ['2027-04-09','2027-04-10','2027-04-11'];
+  timelineController?.destroy();
   timelineRoot.replaceChildren();
   const days = dates.map((date,index) => ({id:String(index), date, shortLabel:date.slice(5).replace('-','/'), dayLabel:`第 ${index+1} 天`,
     events:items.filter(item => item.day === index).map(item => ({...item,placeId:item.id})), placeholder:'当天暂无记录'}));

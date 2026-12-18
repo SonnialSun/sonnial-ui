@@ -196,6 +196,24 @@
       min-block-size: calc(100dvh - var(--jump-heading-height) - var(--ui-space-4));
     }
   }
+  /* Date variant scrolls horizontally without moving the surrounding page. */
+  .ui-date-jump {
+    min-inline-size: 0;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-1) var(--ui-space-1) var(--ui-space-2);
+  }
+  .ui-date-jump > .ui-choice { flex: none; min-inline-size: 4.25rem; }
+  .ui-date-jump .ui-choice > span {
+    gap: var(--ui-space-1);
+    padding: var(--ui-space-2);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .ui-date-jump .ui-choice-caption { font-weight: 400; line-height: 1.25; }
+  .ui-date-list > :last-child { margin-block-end: var(--ui-date-tail, 0px); }
   .ui-page-heading--with-back {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;

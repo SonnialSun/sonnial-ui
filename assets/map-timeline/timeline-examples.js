@@ -93,6 +93,7 @@ function showCandidate(){
     undated = {id:'undated',title:'未记录日期的事件',dateStatus:{},
       events:[{...hostTripCard(placeExample,'已完成',{image:undefined}),id:'unknown-sample',title:'未定日资料',detail:'来源未提供日期。'}]};
   }
+  controller?.destroy();
   timelineRoot.replaceChildren();
   controller = mountTimeline(timelineRoot,{
     days, undated, emptyText:'没有记录', renderEvent:eventContent, onDateChange:chooseDay,

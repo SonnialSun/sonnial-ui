@@ -138,7 +138,7 @@ async function checkSplit(page,width) {
 async function checkAdjacent(page,width) {
   const frame = page.locator('[data-viewport]');
   const timeline = page.locator('#map-timeline');
-  const dateButtons = timeline.locator('.timeline-date-strip button');
+  const dateButtons = timeline.locator('.timeline-date-strip input');
   const cards = timeline.locator('.ui-card--media');
   const scroller = timeline.locator('.timeline-panel-body');
   await dateButtons.last().waitFor();
@@ -157,7 +157,7 @@ async function checkAdjacent(page,width) {
   assert(cardInset>=12,`card trailing space ${cardInset}`);
   await checkMap(page,width,true); await checkCollapse(page,width); await checkMarkers(page,3);
   await dateButtons.nth(1).click();
-  assert.equal(await dateButtons.nth(1).getAttribute('aria-pressed'),'true');
+  assert.ok(await dateButtons.nth(1).isChecked());
   assert.equal(await frame.getByRole('button',{name:/山谷入口/}).count(),1);
   const detail = page.getByRole('button',{name:'查看地点详情：山谷入口'});
   await detail.scrollIntoViewIfNeeded();
@@ -166,7 +166,7 @@ async function checkAdjacent(page,width) {
   await drawer.getByRole('button',{name:'关闭地点详情'}).click();
   assert(await detail.evaluate(el=>document.activeElement===el));
   assert.equal(await scroller.evaluate(el=>el.scrollTop),oldScroll);
-  assert.equal(await dateButtons.nth(1).getAttribute('aria-pressed'),'true');
+  assert.ok(await dateButtons.nth(1).isChecked());
   const emptyPhoto = page.getByRole('button',{name:'查看地点详情：东岸旅馆'});
   await checkDrawer(page,width,emptyPhoto,'东岸旅馆',true);
   await page.keyboard.press('Escape');
@@ -180,7 +180,7 @@ async function checkAdjacent(page,width) {
   await scope.getByRole('button',{name:'全行程'}).click();
   await checkMarkers(page,9);
   await frame.getByRole('button',{name:/东港站/}).click();
-  assert.equal(await dateButtons.nth(2).getAttribute('aria-pressed'),'true');
+  assert.ok(await dateButtons.nth(2).isChecked());
   await close.press('Escape');
   await scope.getByRole('button',{name:'当天'}).click();
   assert.equal(await frame.locator('.ui-map-pin').count(),3);
@@ -188,7 +188,7 @@ async function checkAdjacent(page,width) {
   await categories.getByRole('button',{name:'交通'}).click();
   assert.equal(await cards.count(),2);
   assert.equal(await frame.locator('.ui-map-pin').count(),1);
-  assert.equal(await dateButtons.nth(2).getAttribute('aria-pressed'),'true');
+  assert.ok(await dateButtons.nth(2).isChecked());
   await categories.getByRole('button',{name:'全部'}).click();
   assert.equal(await cards.count(),9);
   assert.equal(await frame.locator('.ui-map-pin').count(),3);
