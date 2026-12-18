@@ -115,6 +115,7 @@ async function verify(engine,width) {
         assert.equal(await page.locator('.review-popup').locator('button,a,input,[role=button]').count(),0);
         await marker.press('Escape');
         await page.locator('.review-popup').waitFor({state:'hidden'});
+        if(width<1100) await page.locator('[data-view=list]').click();
         await action.click();
         const locate=page.locator('[data-drawer-locate]:visible');
         await locate.waitFor();

@@ -17,7 +17,8 @@ async function checkMap(page,width) {
   } else {
     assert.equal(layout.map[0],16);
     assert.equal(layout.map[2],width-32);
-    assert(layout.content[1]>=layout.map[1]+layout.map[3]);
+    assert.equal(layout.content[1],layout.map[1]);
+    assert.equal(layout.content[3],layout.map[3]);
   }
   return layout;
 }
@@ -46,13 +47,13 @@ async function checkHeader(page, groups, current) {
 }
 async function checkCollapse(page,width) {
   if(width >= 1100) return;
-  const toggle = page.getByRole('button',{name:'筛选条件',exact:true});
-  assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-  await toggle.tap();
+  const toggle = page.locator('[data-mobile-filter]');
   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   await toggle.tap();
   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-  assert(await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight));
+  await toggle.tap();
+  assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  assert(await page.evaluate(()=>document.documentElement.scrollHeight===innerHeight));
 }
 async function openTemplate(page,name,url) {
   if (page.viewportSize().width<800) {
@@ -69,14 +70,7 @@ async function checkDrawer(page,width,trigger,title,placeholder=false) {
   const drawer = page.getByRole('dialog',{name:title});
   await drawer.waitFor();
   const bounds = await drawer.boundingBox();
-  assert(Math.abs(bounds.x+bounds.width-(width-16))<2 || width<800);
-  if(width>=800) {
-    assert(Math.abs(bounds.y-16)<2);
-    assert(Math.abs(bounds.height-768)<2);
-  } else {
-    assert(Math.abs(bounds.x-(width-bounds.width)/2)<2);
-    assert(bounds.width<=width-30);
-  }
+  assert.deepEqual([bounds.x,bounds.y,bounds.width,bounds.height],[0,0,width,800]);
   assert.equal(await drawer.locator('[data-detail-placeholder]').isVisible(),placeholder);
   if(!placeholder) await drawer.locator('img').evaluate(image=>image.decode());
   assert.equal(await drawer.locator('#place-detail-title').evaluate(el=>getComputedStyle(el).outlineStyle),'none');
@@ -85,14 +79,14 @@ async function checkDrawer(page,width,trigger,title,placeholder=false) {
 async function checkStandardTemplate(page,width) {
   const frame = page.locator('[data-viewport]');
   const timeline = page.locator('#map-timeline');
-  const dateButtons = timeline.locator('.timeline-date-strip input');
+  const dateButtons = page.locator('.timeline-date-strip input');
   const cards = timeline.locator('.ui-card--media');
   const scroller = timeline.locator('.timeline-panel-body');
   await dateButtons.last().waitFor();
   await checkHeader(page,['事件类别','地图范围'],'行程详情');
   assert.equal(await page.locator('[data-list]').count(),0);
   assert.equal(await page.locator('.map-shell-content').getByRole('heading',{name:'时间轴',exact:true}).count(),0);
-  assert.equal(await timeline.evaluate(el=>el.firstElementChild.classList.contains('timeline-date-strip')),true);
+  assert.equal(await timeline.evaluate(el=>el.firstElementChild.classList.contains('timeline-date-strip')),width>=1100);
   assert.equal(await cards.count(),9);
   assert.equal(await scroller.evaluate(el=>el.scrollHeight>el.clientHeight),true);
   const scrollStyle = await scroller.evaluate(el=>{const s=getComputedStyle(el);return {left:s.paddingInlineStart,right:s.paddingInlineEnd,width:el.offsetWidth-el.clientWidth,bar:s.scrollbarWidth};});
@@ -106,6 +100,7 @@ async function checkStandardTemplate(page,width) {
   await dateButtons.nth(1).click();
   assert.ok(await dateButtons.nth(1).isChecked());
   assert.equal(await frame.getByRole('button',{name:/山谷入口/}).count(),1);
+  if(width<1100) await page.locator('[data-view=list]').tap();
   const detail = page.getByRole('button',{name:'查看地点详情：山谷入口'});
   await detail.scrollIntoViewIfNeeded();
   if (width >= 1100) {
@@ -136,6 +131,7 @@ async function checkStandardTemplate(page,width) {
     assert(toolBounds.x>=original.x+original.width);
     assert(toolBounds.x+toolBounds.width<=detailBounds.x);
     await panel.getByRole('button',{name:'关闭地点详情'}).click(); await waitClosed();
+    await page.waitForFunction(()=>!history.state?.uiMapDetail);
     assert(await detail.evaluate(el=>document.activeElement===el));
     assert.equal(await scroller.evaluate(el=>el.scrollTop),oldScroll);
     assert.ok(await dateButtons.nth(1).isChecked());
@@ -168,13 +164,15 @@ async function checkStandardTemplate(page,width) {
   } else {
     const oldScroll = await scroller.evaluate(el=>el.scrollTop);
     const drawer = await checkDrawer(page,width,detail,'山谷入口');
-    await drawer.getByRole('button',{name:'关闭地点详情'}).click();
+    await drawer.getByRole('button',{name:'返回地点详情之前的视图'}).click();
+    await page.waitForFunction(()=>!history.state?.uiMapDetail);
     assert(await detail.evaluate(el=>document.activeElement===el));
     assert.equal(await scroller.evaluate(el=>el.scrollTop),oldScroll);
     assert.ok(await dateButtons.nth(1).isChecked());
     const emptyPhoto = page.getByRole('button',{name:'查看地点详情：东岸旅馆'});
     await checkDrawer(page,width,emptyPhoto,'东岸旅馆',true);
     await page.keyboard.press('Escape');
+    await page.waitForFunction(()=>!history.state?.uiMapDetail);
     assert(await emptyPhoto.evaluate(el=>document.activeElement===el));
   }
   const locate = page.getByRole('button',{name:'在地图定位山谷入口'});
@@ -183,13 +181,16 @@ async function checkStandardTemplate(page,width) {
   await page.keyboard.press('Escape');
   assert.equal(await frame.locator('.review-popup').count(),0);
   assert(await frame.getByRole('button',{name:/山谷入口/}).evaluate(el=>document.activeElement===el));
+  if(width<1100) await page.locator('[data-mobile-filter]').tap();
   const scope = page.getByRole('group',{name:'地图范围'});
   await scope.getByRole('button',{name:'全行程'}).click();
+  if(width<1100) await page.locator('[data-mobile-filter]').tap();
   await checkMarkers(page,9);
   await frame.getByRole('button',{name:/东港站/}).click();
   assert.ok(await dateButtons.nth(2).isChecked());
   await page.keyboard.press('Escape');
   assert.equal(await frame.locator('.review-popup').count(),0);
+  if(width<1100) await page.locator('[data-mobile-filter]').tap();
   await scope.getByRole('button',{name:'当天'}).click();
   assert.equal(await frame.locator('.ui-map-pin').count(),3);
   const categories = page.getByRole('group',{name:'事件类别'});
@@ -200,6 +201,7 @@ async function checkStandardTemplate(page,width) {
   await categories.getByRole('button',{name:'全部'}).click();
   assert.equal(await cards.count(),9);
   assert.equal(await frame.locator('.ui-map-pin').count(),3);
+  if(width<1100) await page.locator('[data-mobile-filter]').tap();
 }
 async function verify(engine,width) {
   const browser = await engine.launch(engine === chromium ? {channel:'chrome'} : {});
@@ -218,7 +220,7 @@ async function verify(engine,width) {
     for (const legacy of ['map-detail.html','map-detail.html?layout=adjacent','map-timeline-detail.html?detail=drawer']) {
       await template.goto(new URL(legacy,base).href);
       await template.waitForURL(new URL('map-timeline-detail.html',base).href);
-      await template.locator('[data-timeline] .ui-card').first().waitFor();
+      await template.locator('[data-timeline] .ui-card').first().waitFor({state:'attached'});
       assert.equal(await template.locator('[data-results], [data-list]').count(),0);
     }
     if(width>=1100) {

@@ -13,7 +13,7 @@ body { margin: 0; background: var(--ui-canvas); }
 .map-shell-tools, .map-shell-caption { position: absolute; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-2); }
 .map-shell-tools { inset: var(--ui-space-3) var(--ui-space-3) auto; }
 .map-shell-caption { inset: auto var(--ui-space-3) var(--ui-space-3); }
-.map-shell-caption > *:not(:empty) { background: var(--ui-highlight); border-radius: var(--ui-radius-control); padding: var(--ui-space-1) var(--ui-space-2); margin: 0; }
+.map-shell-caption > :not(button):not(:empty) { background: var(--ui-highlight); border-radius: var(--ui-radius-control); padding: var(--ui-space-1) var(--ui-space-2); margin: 0; }
 .map-shell-caption > :empty { display: none; }
 .map-place-drawer [hidden] { display: none !important; }
 .map-detail-photo { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--ui-radius-control); }
@@ -102,3 +102,67 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
 /* The timeline already reserves a rail gutter, so the panel uses one shared
    compact horizontal inset rather than repeating wide page padding. */
 .map-shell-content:has(> [data-timeline]:not([hidden])) { padding-inline: var(--ui-space-3); }
+
+/* UI-07 双端：同一地图、列表及详情节点保留，窄屏一次呈现一个工作区。 */
+.map-mobile-views, .map-mobile-dates, .map-detail-back-icon { display: none; }
+.map-shell-viewport { touch-action: none; cursor: grab; }
+.map-shell-viewport[data-panning] { cursor: grabbing; }
+.map-shell-caption .map-selected-place { margin-inline-start: auto; flex: none; }
+.map-shell-caption [data-map-status] { min-inline-size: 0; overflow-wrap: anywhere; }
+.map-shell-content .map-result-list { display: grid; align-content: start; gap: var(--ui-space-3); min-inline-size: 0; overflow: auto; overscroll-behavior: contain; padding-inline: var(--ui-space-1); padding-block-end: var(--ui-space-4); scrollbar-width: thin; }
+.map-shell-content:has(.map-result-list) .map-shell-timeline { grid-template-rows: auto minmax(0,1fr); }
+.map-shell-content .map-result-heading { display: grid; gap: var(--ui-compact-text-gap); }
+.map-shell-content .map-result-heading p { margin: 0; }
+@media (max-width: 1099px) {
+  body { overflow: hidden; }
+  .map-shell {
+    block-size: 100vh; block-size: 100dvh;
+    grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr);
+    padding: max(var(--ui-space-3), env(safe-area-inset-top)) max(var(--ui-space-4), env(safe-area-inset-right)) max(var(--ui-space-4), env(safe-area-inset-bottom)) max(var(--ui-space-4), env(safe-area-inset-left));
+    gap: var(--ui-space-3); overflow: hidden;
+  }
+  .map-shell-context { grid-area: 1/1; gap: var(--ui-space-2); max-block-size: 45dvh; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; padding: var(--ui-space-1); margin: calc(-1 * var(--ui-space-1)); }
+  .map-shell-context .ui-page-heading { gap: var(--ui-compact-text-gap); }
+  .map-shell-context .ui-page-title { font-size: var(--ui-type-page); }
+  .map-mobile-views { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--ui-space-2); }
+  .map-mobile-views > [role="group"] { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--ui-space-2); }
+  .map-mobile-views > [data-mobile-filter] { white-space: nowrap; }
+  .map-shell-filters:has(#filter-body[hidden]) { display: none; }
+  .map-shell-filters > .ui-panel-header { display: none; }
+  .map-shell-filters > .ui-panel-body { margin-block-start: 0; }
+  .map-mobile-dates:not(:empty) { display: block; min-width: 0; }
+  .map-mobile-dates .ui-date-jump-frame { margin: 0; }
+  .map-shell-map, .map-shell-content { grid-area: 2/1; min-block-size: 0; overflow: hidden; }
+  .map-shell-map { height: auto; }
+  /* On touch screens the timeline/list is page content, without a card-like wrapper. */
+  .map-shell-content:has(> [data-timeline]:not([hidden])) {
+    padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent;
+    grid-template-rows: minmax(0,1fr);
+  }
+  .map-shell-timeline { display: grid; min-block-size: 0; grid-template-rows: minmax(0,1fr); }
+  .map-shell-content { position: relative; z-index: 1; }
+  .map-shell-timeline .timeline-panel-body { max-block-size: none; min-block-size: 0; touch-action: pan-y; }
+  .map-shell-content .map-result-list { touch-action: pan-y; }
+  .map-shell[data-mobile-view="list"] .map-shell-viewport { touch-action: auto; }
+  .map-shell[data-mobile-view="map"] .map-shell-content, .map-shell[data-mobile-view="list"] .map-shell-map { visibility: hidden; pointer-events: none; }
+  .map-shell-filters { padding: var(--ui-space-2) var(--ui-space-3); }
+  .map-shell-filters .ui-section { gap: var(--ui-space-2); }
+  .map-shell-filters .ui-section-title { font-size: var(--ui-type-body); }
+  .map-shell-filters .ui-flow { gap: var(--ui-space-3); }
+  .map-shell-caption { gap: var(--ui-space-1); inset: auto var(--ui-space-2) var(--ui-space-2); }
+  .map-shell-tools { inset: var(--ui-space-2) var(--ui-space-2) auto; }
+  .map-shell-caption > [data-legend] { flex-basis: 100%; width: max-content; flex-grow: 0; }
+  .map-shell-caption .map-selected-place { margin-inline-start: auto; }
+  .map-place-drawer[open] { position: fixed; inset: 0; margin: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; box-shadow: none; grid-template-rows: auto minmax(0,1fr); }
+  .map-place-drawer .ui-dialog-header { padding: max(var(--ui-space-4),env(safe-area-inset-top)) max(var(--ui-space-4),env(safe-area-inset-right)) var(--ui-space-3) max(var(--ui-space-4),env(safe-area-inset-left)); justify-content: start; align-items: start; }
+  .map-place-drawer .ui-dialog-header > form { order: -1; margin: 0; flex: none; }
+  .map-place-drawer .map-detail-back-icon { display: block; }
+  .map-place-drawer .map-detail-close-icon { display: none; }
+  .map-place-drawer .ui-dialog-body { padding-inline: max(var(--ui-space-4),env(safe-area-inset-left)) max(var(--ui-space-4),env(safe-area-inset-right)); padding-block-end: max(var(--ui-space-4),env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+  .map-place-drawer .ui-dialog-title { font-size: var(--ui-type-section); }
+}
+/* Keep shared selected/pressed colors visible after touch; keyboard focus still uses ui.css. */
+.map-shell, .map-place-drawer { -webkit-tap-highlight-color: transparent; }
+@media (min-width: 1100px) {
+  .map-shell:has(.map-shell-detail:not([hidden])) [data-map-detail] { display: none; }
+}

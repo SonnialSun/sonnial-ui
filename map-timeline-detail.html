@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>地图详情 · Sonnial UI</title>
   <link rel="canonical" href="map-timeline-detail.html">
   <script>if (new URL(location.href).searchParams.get("detail") === "drawer") history.replaceState(null, "", "map-timeline-detail.html");</script>
@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css?v=ui11-map-preview">
   <link rel="stylesheet" href="assets/map-timeline/timeline.css?v=timeline-compact-rail">
   <link rel="stylesheet" href="assets/map-timeline/trip-cards.css?v=tickets-2">
-  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=timeline-compact-rail">
+  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=dual-end-2">
   <script defer src="ui-panel.js"></script>
   <script defer src="ui-dialog.js"></script>
   <script defer src="assets/map-timeline/trips-map-source.js?v=map-icons-1"></script>
@@ -18,7 +18,7 @@
   <script defer src="ui-date-jump.js?v=timeline-compact-rail"></script>
   <script defer src="assets/map-timeline/ui-timeline-candidate.js?v=timeline-day-node"></script>
   <script defer src="assets/map-timeline/ui-trip-cards.js?v=place-drawer-1"></script>
-  <script defer src="assets/map-timeline/map-shell.js?v=timeline-calendar"></script>
+  <script defer src="assets/map-timeline/map-shell.js?v=dual-end-2"></script>
   <script src="template-navigation.js" defer></script>
 </head>
 <body class="shared-ui" data-template-page>
@@ -31,6 +31,14 @@
         <h1 class="ui-page-title" id="page-title">山湖三日行</h1>
         <p class="ui-page-subtitle" id="page-subtitle">已完成 · <time class="ui-date-value" datetime="2027-04-09">2027-04-09</time> 至 <time class="ui-date-value" datetime="2027-04-11">2027-04-11</time> · 示例行程</p>
       </header>
+      <div class="map-mobile-views">
+        <div role="group" aria-label="地图和列表视图">
+          <button class="ui-button" type="button" data-view="map" aria-pressed="true" aria-controls="map-workspace">地图</button>
+          <button class="ui-button" type="button" data-view="list" aria-pressed="false" aria-controls="map-results">时间轴</button>
+        </div>
+        <button class="ui-button ui-button--with-icon ui-button--icon-after ui-panel-toggle" type="button" data-mobile-filter aria-expanded="false" aria-controls="filter-body"><span>筛选</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></button>
+      </div>
+      <div class="map-mobile-dates" data-mobile-dates></div>
       <section class="ui-panel map-shell-filters" aria-labelledby="filter-title">
         <div class="ui-panel-header">
           <h2 class="ui-panel-title" id="filter-title">筛选条件</h2>
@@ -38,10 +46,10 @@
         </div>
         <div class="ui-panel-body ui-flow" id="filter-body">
           <section class="ui-section">
-            <h2 class="ui-section-title">事件类别</h2>
+            <h2 class="ui-section-title" data-category-title>事件类别</h2>
             <div class="ui-section-content ui-filter-options" role="group" aria-label="事件类别" data-filters="category"></div>
           </section>
-          <section class="ui-section">
+          <section class="ui-section" data-scope-section>
             <h2 class="ui-section-title">地图范围</h2>
             <div class="ui-section-content ui-filter-options" role="group" aria-label="地图范围">
               <button class="ui-button ui-filter-option" type="button" data-scope="day" aria-pressed="true">当天</button>
@@ -51,7 +59,7 @@
         </div>
       </section>
     </aside>
-    <section class="map-shell-map" aria-label="行程地图（合成底图）">
+    <section class="map-shell-map" id="map-workspace" aria-label="地图（合成底图）">
       <div class="map-shell-viewport" role="region" aria-label="合成地图画布" data-viewport></div>
       <div class="map-shell-tools" role="group" aria-label="地图工具栏" data-tools>
         <button class="ui-button ui-icon-button" type="button" data-zoom="in" aria-label="放大地图">＋</button>
@@ -61,22 +69,23 @@
       <div class="map-shell-caption" data-caption>
         <div data-legend></div>
         <p class="ui-body-description" role="status" data-map-status>合成底图</p>
+        <button class="ui-button ui-button--with-icon ui-button--icon-after map-selected-place" type="button" data-map-detail hidden><span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></button>
       </div>
     </section>
-    <section class="ui-panel map-shell-content" aria-label="行程时间轴">
+    <section class="map-shell-content" id="map-results" aria-label="行程时间轴">
       <div class="map-shell-timeline" id="map-timeline" data-timeline>
         <p class="ui-body-description" data-photo-credit>示意照片来自 Unsplash · <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Mary Brennan</a>、<a href="https://unsplash.com/photos/a-view-of-a-mountain-with-trees-in-the-foreground-Wk53M_jU_0w">Ali Kazal</a>、<a href="https://unsplash.com/photos/majestic-mountains-loom-above-a-dense-forest-HBsmzKuGyuI">Andrei R. Popescu</a>、<a href="https://unsplash.com/photos/landscape-photography-of-trees-reflection-on-water-aYQ6ijVfE-k">Pietro De Grandi</a> · <a href="https://unsplash.com/license">授权说明</a>。</p>
       </div>
     </section>
     <section class="ui-panel map-shell-detail" id="place-detail-column" aria-labelledby="place-detail-title" hidden></section>
   </main>
-  <dialog class="ui-dialog ui-dialog--responsive map-place-drawer" id="place-detail" aria-labelledby="place-detail-title">
+  <dialog class="ui-dialog map-place-drawer" id="place-detail" aria-labelledby="place-detail-title">
     <header class="ui-dialog-header">
       <div class="ui-page-heading">
         <h2 class="ui-dialog-title" id="place-detail-title" tabindex="-1" autofocus></h2>
         <p class="ui-page-subtitle" data-detail-subtitle></p>
       </div>
-      <form method="dialog"><button type="submit" class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭地点详情"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button></form>
+      <form method="dialog"><button type="submit" class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭地点详情"><svg class="ui-icon map-detail-close-icon" aria-hidden="true"><use href="icons.svg#close"/></svg><svg class="ui-icon map-detail-back-icon" aria-hidden="true"><use href="icons.svg#arrow-left"/></svg></button></form>
     </header>
     <div class="ui-dialog-body ui-flow">
       <div class="ui-section">

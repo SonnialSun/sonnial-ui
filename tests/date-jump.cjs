@@ -59,6 +59,7 @@ async function check(engine,width) {
       await page.goto(name+'.html',{timeout:50000});
       await radios.first().waitFor();
       const template = name === 'map-timeline-detail';
+      if (template && mobile) await tap(page.locator('[data-view=list]'));
       const first = template?['西港站','松林观察台','湖畔旅馆']:[];
       const second = template?['山谷入口','湖畔步道','东岸旅馆']:[];
       const third = template?['河岸平台','东湾公园','东港站']:[];
@@ -105,10 +106,14 @@ async function check(engine,width) {
           assert.equal(await pins.count(),0);
         }
       } else {
+        if (mobile) await tap(page.locator('[data-mobile-filter]'));
         await tap(page.locator('[data-scope=all]'));
+        if (mobile) await tap(page.locator('[data-mobile-filter]'));
         await body.evaluate(el=>el.scrollTop=el.scrollHeight);
         await checkDay(2,[...first,...second,...third]);
+        if (mobile) await tap(page.locator('[data-mobile-filter]'));
         await tap(page.locator('[data-scope=day]'));
+        if (mobile) await tap(page.locator('[data-mobile-filter]'));
         await checkDay(2,third);
       }
       console.log(engine.name(),width,name,touch?'swipe':mobile?'scrollBy':'wheel','PASS');

@@ -37,7 +37,9 @@ async function verify(engine,width) {
     const status = page.locator('[data-map-status]');
     assert.match(await status.textContent(),/2027-04-10 · 3 个地点/);
     await snap('linked');
+    if (mobile) await tap(page.locator('[data-mobile-filter]'));
     await tap(page.locator('[data-scope=all]'));
+    if (mobile) await tap(page.locator('[data-mobile-filter]'));
     await tap(page.locator('.ui-map-pin[aria-label$="东湾公园"]'));
     await page.waitForTimeout(350);
     assert(await dates.nth(2).isChecked());

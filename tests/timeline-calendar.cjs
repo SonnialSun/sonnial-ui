@@ -74,7 +74,7 @@ async function verifyRail(page) {
       const t=time.getBoundingClientRect(), card=slot.getBoundingClientRect();
       return {time:t.left,slot:card.left,gap:card.top-t.bottom,empty:!time.textContent};
     });
-    const strip=body.parentElement.querySelector('.ui-date-jump');
+    const strip=body.parentElement.querySelector('.ui-date-jump') || document.querySelector('.map-mobile-dates .ui-date-jump');
     const frame=strip.parentElement, hint=frame.querySelector('[data-direction="left"]');
     const leftHint=hint.hasAttribute('data-visible');
     const dateLeading=leftHint ? hint.getBoundingClientRect().left : strip.getBoundingClientRect().left+parseFloat(getComputedStyle(strip).paddingLeft);
@@ -175,6 +175,7 @@ async function verify(engine,width) {
     assert.equal(await strip.count(),0);
     assert(await page.locator('.timeline-rail').evaluate(el=>el.hidden));
     await page.goto('map-timeline-detail.html');
+    if(width<1100) await page.locator('[data-view=list]').tap();
     await verifyDates(page);
     await page.waitForTimeout(100);
     await verifyRail(page);
