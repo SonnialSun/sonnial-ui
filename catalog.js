@@ -277,13 +277,22 @@ if (cardSections) {
   for (const input of choices) {
     input.addEventListener('click', () => jumpToCardSection(input));
   }
-  const layoutObserver = new ResizeObserver(() => {
+  function updateCardLayout() {
     if (desktop.matches) body.style.setProperty('--card-scroll-height', body.clientHeight + 'px');
     body.style.setProperty('--card-heading-height', heading.offsetHeight + 'px');
     syncCardSection();
-  });
+  }
+  // Mobile content height depends on the heading. Observe the body only when
+  // its height is constrained by the desktop viewport.
+  const layoutObserver = new ResizeObserver(() => requestAnimationFrame(updateCardLayout));
+  function observeCardViewport() {
+    if (desktop.matches) layoutObserver.observe(body);
+    else layoutObserver.unobserve(body);
+    updateCardLayout();
+  }
   layoutObserver.observe(heading);
-  layoutObserver.observe(body);
+  desktop.addEventListener('change', observeCardViewport);
+  observeCardViewport();
   for (const target of [body, window]) {
     target.addEventListener('scroll', syncCardSection, {passive:true});
   }
