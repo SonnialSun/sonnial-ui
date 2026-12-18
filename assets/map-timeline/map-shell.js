@@ -43,7 +43,9 @@ const drawerPlaceholder = drawer.querySelector('[data-detail-placeholder]');
 const timelineRoot = root.querySelector('#map-timeline');
 const photoCredit = root.querySelector('[data-photo-credit]');
 const filterBody = root.querySelector('#filter-body');
-const filterToggle = root.querySelector('.map-shell-filters .ui-panel-toggle');
+const desktopFilters = root.querySelector('.map-shell-filters');
+const filterDialog = document.querySelector('#map-filter-dialog');
+const filterDialogTitle = filterDialog.querySelector('.ui-dialog-title');
 const mobileFilterToggle = root.querySelector('[data-mobile-filter]');
 const wide = matchMedia('(min-width:1100px)');
 const pins = new Map();
@@ -70,7 +72,7 @@ let switchingDetailLayout = false;
 const filters = {[filterField]:''};
 let scope = isTimeline ? 'day' : 'all', selected = null, popup, drawerTrigger, drawerItem, timelineController, activeDay = scene === scenarios.active ? 1 : 0;
 let mobileView = 'map', mobileFiltersOpen = false;
-let detailHistory = false;
+let detailHistory = false, filterHistory = false;
 let detailOpen = false;
 let closingForLocation = false;
 let restoringFocus = true;
@@ -234,6 +236,7 @@ function revealItem(item) {
 }
 function mobileDetailHistory() {
   const state = {...history.state,uiMapDetail:drawerItem.id,uiMapView:mobileView};
+  delete state.uiMapFilter;
   if (detailHistory) history.replaceState(state,'',location.href);
   else {
     history.pushState(state,'',location.href);
@@ -343,7 +346,67 @@ drawer.addEventListener('close',()=>{
   }
   finishDetail();
 });
+function openMobileFilters({fromHistory=false}={}) {
+  if (wide.matches || detailOpen || filterDialog.open) return;
+  mobileFiltersOpen = true;
+  mobileFilterToggle.setAttribute('aria-expanded','true');
+  if (!fromHistory) {
+    const state = {...history.state,uiMapFilter:true};
+    delete state.uiMapDetail;
+    delete state.uiMapView;
+    history.pushState(state,'',location.href);
+  }
+  filterHistory = true;
+  openUiDialog(filterDialog);
+  filterDialogTitle.focus({preventScroll:true});
+}
+function closeMobileFilters({fromHistory=false,restoreFocus=true}={}) {
+  if (!mobileFiltersOpen) return;
+  mobileFiltersOpen = false;
+  mobileFilterToggle.setAttribute('aria-expanded','false');
+  if (filterDialog.open) filterDialog.close();
+  if (filterHistory) {
+    filterHistory = false;
+    if (!fromHistory && history.state?.uiMapFilter) history.back();
+  }
+  if (restoreFocus && !wide.matches) mobileFilterToggle.focus({preventScroll:true});
+}
+function syncFilterLayout() {
+  if (wide.matches) {
+    closeMobileFilters({restoreFocus:false});
+    desktopFilters.append(filterBody);
+    filterBody.classList.remove('ui-dialog-body');
+    desktopFilters.hidden = false;
+  } else {
+    filterDialog.append(filterBody);
+    filterBody.classList.add('ui-dialog-body');
+    desktopFilters.hidden = true;
+  }
+  filterBody.hidden = false;
+}
+filterDialog.querySelector('form').addEventListener('submit',event=>{
+  event.preventDefault();
+  closeMobileFilters();
+});
+filterDialog.addEventListener('cancel',event=>{
+  event.preventDefault();
+  closeMobileFilters();
+});
+filterDialog.addEventListener('click',event=>{
+  if (event.target !== filterDialog) return;
+  const rect = filterDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeMobileFilters();
+});
 window.addEventListener('popstate',()=>{
+  if (filterHistory && !history.state?.uiMapFilter) {
+    closeMobileFilters({fromHistory:true});
+    return;
+  }
+  if (history.state?.uiMapFilter) {
+    if (wide.matches) history.replaceState(null,'',location.href);
+    else openMobileFilters({fromHistory:true});
+    return;
+  }
   if (detailHistory && !history.state?.uiMapDetail) {
     closeDetail({fromHistory:true});
     return;
@@ -356,7 +419,7 @@ window.addEventListener('popstate',()=>{
     showDetail(item,trigger);
   }
 });
-if (history.state?.uiMapDetail) history.replaceState(null,'',location.href);
+if (history.state?.uiMapDetail || history.state?.uiMapFilter) history.replaceState(null,'',location.href);
 root.addEventListener('keydown',event=>{
   if (event.key === 'Escape' && !event.defaultPrevented && columnOpen()) {
     event.preventDefault();
@@ -423,7 +486,7 @@ function renderTimeline() {
   moveDateStrip();
 }
 function renderFilters() {
-  for (const group of root.querySelectorAll('[data-filters]')) {
+  for (const group of filterBody.querySelectorAll('[data-filters]')) {
     const field = group.dataset.filters;
     group.replaceChildren();
     for (const value of ['',...new Set(tripItems.map(item => item[field]))]) {
@@ -441,19 +504,13 @@ function renderFilters() {
 }
 function switchScope(value) {
   scope = value; selected = null; resetCamera();
-  for (const button of root.querySelectorAll('[data-scope]')) button.setAttribute('aria-pressed',String(button.dataset.scope === value));
+  for (const button of filterBody.querySelectorAll('[data-scope]')) button.setAttribute('aria-pressed',String(button.dataset.scope === value));
   timelineController?.selectEvent(null); renderMap();
   if (columnOpen()) select(drawerItem.id);
 }
 function respondToWidth() {
   contentPanel.classList.toggle('ui-panel',wide.matches);
-  if (wide.matches) {
-    filterBody.hidden = false;
-  } else {
-    filterBody.hidden = !mobileFiltersOpen;
-  }
-  filterToggle.setAttribute('aria-expanded',String(!filterBody.hidden));
-  mobileFilterToggle.setAttribute('aria-expanded',String(!filterBody.hidden));
+  syncFilterLayout();
   moveDateStrip();
   switchMobileView(mobileView);
   removePopup();
@@ -461,8 +518,8 @@ function respondToWidth() {
   updateMap();
 }
 root.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>switchMobileView(button.dataset.view)));
-mobileFilterToggle.addEventListener('click',()=>{mobileFiltersOpen = !filterBody.hidden;});
-root.querySelectorAll('[data-scope]').forEach(button => button.addEventListener('click',() => switchScope(button.dataset.scope)));
+mobileFilterToggle.addEventListener('click',()=>openMobileFilters());
+filterBody.querySelectorAll('[data-scope]').forEach(button => button.addEventListener('click',() => switchScope(button.dataset.scope)));
 tools.addEventListener('click',event => {
   const action = event.target.closest('[data-zoom]')?.dataset.zoom;
   if (!action) return;

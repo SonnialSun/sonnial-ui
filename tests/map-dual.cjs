@@ -88,7 +88,10 @@ async function verify(browser,engine,width,scene) {
   }
   const group=page.getByRole('group',{name:scene.timeline?'事件类别':scene.key==='history'?'年份':'地点类别'});
   await action(group.getByRole('button',{name:scene.filter,exact:true}),mobile);
-  if(mobile) await action(page.locator('[data-mobile-filter]'),true);
+  if(mobile) {
+    await action(page.getByRole('button',{name:'关闭筛选'}),true);
+    await page.waitForFunction(()=>!history.state?.uiMapFilter);
+  }
   if(scene.timeline) {
     const date=page.getByRole('radio',{name:/2027-04-10/});
     await action(date,mobile);

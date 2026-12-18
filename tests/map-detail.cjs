@@ -32,7 +32,9 @@ async function checkMarkers(page, count) {
   })));
 }
 async function checkHeader(page, groups, current) {
-  assert.deepEqual(await page.locator('.map-shell-context .ui-section-title').allTextContents(),groups);
+  assert.deepEqual(await page.locator('#filter-body .ui-section-title').allTextContents(),groups);
+  const filterParent = page.viewportSize().width < 1100 ? '#map-filter-dialog #filter-body' : '.map-shell-context #filter-body';
+  assert.equal(await page.locator(filterParent).count(),1);
   assert.equal(await page.locator('.map-shell-context .ui-menu-item, [data-scene], [data-layout]').count(),0);
   if (page.viewportSize().width<800) {
     assert(await page.getByRole('link',{name:'返回页面模板'}).isVisible());
@@ -45,13 +47,18 @@ async function checkHeader(page, groups, current) {
   });
   assert.deepEqual(rhythm,[8,4]);
 }
+async function closeMobileFilter(page) {
+  await page.getByRole('button',{name:'关闭筛选'}).tap();
+  await page.waitForFunction(()=>!history.state?.uiMapFilter);
+}
 async function checkCollapse(page,width) {
   if(width >= 1100) return;
   const toggle = page.locator('[data-mobile-filter]');
   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   await toggle.tap();
   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-  await toggle.tap();
+  await page.getByRole('dialog',{name:'筛选条件'}).waitFor();
+  await closeMobileFilter(page);
   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   assert(await page.evaluate(()=>document.documentElement.scrollHeight===innerHeight));
 }
@@ -184,7 +191,7 @@ async function checkStandardTemplate(page,width) {
   if(width<1100) await page.locator('[data-mobile-filter]').tap();
   const scope = page.getByRole('group',{name:'地图范围'});
   await scope.getByRole('button',{name:'全行程'}).click();
-  if(width<1100) await page.locator('[data-mobile-filter]').tap();
+  if(width<1100) await closeMobileFilter(page);
   await checkMarkers(page,9);
   await frame.getByRole('button',{name:/东港站/}).click();
   assert.ok(await dateButtons.nth(2).isChecked());
@@ -201,7 +208,7 @@ async function checkStandardTemplate(page,width) {
   await categories.getByRole('button',{name:'全部'}).click();
   assert.equal(await cards.count(),9);
   assert.equal(await frame.locator('.ui-map-pin').count(),3);
-  if(width<1100) await page.locator('[data-mobile-filter]').tap();
+  if(width<1100) await closeMobileFilter(page);
 }
 async function verify(engine,width) {
   const browser = await engine.launch(engine === chromium ? {channel:'chrome'} : {});

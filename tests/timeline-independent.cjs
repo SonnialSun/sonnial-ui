@@ -39,7 +39,7 @@ async function verify(engine,width) {
     await snap('linked');
     if (mobile) await tap(page.locator('[data-mobile-filter]'));
     await tap(page.locator('[data-scope=all]'));
-    if (mobile) await tap(page.locator('[data-mobile-filter]'));
+    if (mobile) {await tap(page.getByRole('button',{name:'关闭筛选'})); await page.waitForFunction(()=>!history.state?.uiMapFilter);}
     await tap(page.locator('.ui-map-pin[aria-label$="东湾公园"]'));
     await page.waitForTimeout(350);
     assert(await dates.nth(2).isChecked());

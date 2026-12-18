@@ -108,12 +108,12 @@ async function check(engine,width) {
       } else {
         if (mobile) await tap(page.locator('[data-mobile-filter]'));
         await tap(page.locator('[data-scope=all]'));
-        if (mobile) await tap(page.locator('[data-mobile-filter]'));
+        if (mobile) {await tap(page.getByRole('button',{name:'关闭筛选'})); await page.waitForFunction(()=>!history.state?.uiMapFilter);}
         await body.evaluate(el=>el.scrollTop=el.scrollHeight);
         await checkDay(2,[...first,...second,...third]);
         if (mobile) await tap(page.locator('[data-mobile-filter]'));
         await tap(page.locator('[data-scope=day]'));
-        if (mobile) await tap(page.locator('[data-mobile-filter]'));
+        if (mobile) {await tap(page.getByRole('button',{name:'关闭筛选'})); await page.waitForFunction(()=>!history.state?.uiMapFilter);}
         await checkDay(2,third);
       }
       console.log(engine.name(),width,name,touch?'swipe':mobile?'scrollBy':'wheel','PASS');

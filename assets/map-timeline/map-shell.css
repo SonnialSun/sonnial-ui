@@ -127,9 +127,7 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
   .map-mobile-views { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--ui-space-2); }
   .map-mobile-views > [role="group"] { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--ui-space-2); }
   .map-mobile-views > [data-mobile-filter] { white-space: nowrap; }
-  .map-shell-filters:has(#filter-body[hidden]) { display: none; }
-  .map-shell-filters > .ui-panel-header { display: none; }
-  .map-shell-filters > .ui-panel-body { margin-block-start: 0; }
+  .map-shell-filters { display: none; }
   .map-mobile-dates:not(:empty) { display: block; min-width: 0; }
   .map-mobile-dates .ui-date-jump-frame { margin: 0; }
   .map-shell-map, .map-shell-content { grid-area: 2/1; min-block-size: 0; overflow: hidden; }
@@ -145,10 +143,14 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
   .map-shell-content .map-result-list { touch-action: pan-y; }
   .map-shell[data-mobile-view="list"] .map-shell-viewport { touch-action: auto; }
   .map-shell[data-mobile-view="map"] .map-shell-content, .map-shell[data-mobile-view="list"] .map-shell-map { visibility: hidden; pointer-events: none; }
-  .map-shell-filters { padding: var(--ui-space-2) var(--ui-space-3); }
-  .map-shell-filters .ui-section { gap: var(--ui-space-2); }
-  .map-shell-filters .ui-section-title { font-size: var(--ui-type-body); }
-  .map-shell-filters .ui-flow { gap: var(--ui-space-3); }
+  .map-filter-dialog {
+    height: fit-content;
+    --ui-dialog-gutter: max(var(--ui-space-4), env(safe-area-inset-left), env(safe-area-inset-right));
+    max-height: calc(100dvh - max(var(--ui-space-4), env(safe-area-inset-top)) - max(var(--ui-space-4), env(safe-area-inset-bottom)));
+  }
+  .map-filter-dialog[open] { display: flex; flex-direction: column; }
+  .map-filter-dialog .ui-dialog-header { flex: none; }
+  .map-filter-dialog .ui-dialog-body { flex: 0 1 auto; min-height: 0; overscroll-behavior: contain; touch-action: pan-y; }
   .map-shell-caption { gap: var(--ui-space-1); inset: auto var(--ui-space-2) var(--ui-space-2); }
   .map-shell-tools { inset: var(--ui-space-2) var(--ui-space-2) auto; }
   .map-shell-caption > [data-legend] { flex-basis: 100%; width: max-content; flex-grow: 0; }
@@ -162,7 +164,7 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
   .map-place-drawer .ui-dialog-title { font-size: var(--ui-type-section); }
 }
 /* Keep shared selected/pressed colors visible after touch; keyboard focus still uses ui.css. */
-.map-shell, .map-place-drawer { -webkit-tap-highlight-color: transparent; }
+.map-shell, .map-place-drawer, .map-filter-dialog { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 1100px) {
   .map-shell:has(.map-shell-detail:not([hidden])) [data-map-detail] { display: none; }
 }

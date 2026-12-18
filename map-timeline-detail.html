@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css?v=ui11-map-preview">
   <link rel="stylesheet" href="assets/map-timeline/timeline.css?v=timeline-compact-rail">
   <link rel="stylesheet" href="assets/map-timeline/trip-cards.css?v=tickets-2">
-  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=dual-end-2">
+  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=dual-end-3">
   <script defer src="ui-panel.js"></script>
   <script defer src="ui-dialog.js"></script>
   <script defer src="assets/map-timeline/trips-map-source.js?v=map-icons-1"></script>
@@ -18,7 +18,7 @@
   <script defer src="ui-date-jump.js?v=timeline-compact-rail"></script>
   <script defer src="assets/map-timeline/ui-timeline-candidate.js?v=timeline-day-node"></script>
   <script defer src="assets/map-timeline/ui-trip-cards.js?v=place-drawer-1"></script>
-  <script defer src="assets/map-timeline/map-shell.js?v=dual-end-2"></script>
+  <script defer src="assets/map-timeline/map-shell.js?v=dual-end-3"></script>
   <script src="template-navigation.js" defer></script>
 </head>
 <body class="shared-ui" data-template-page>
@@ -36,7 +36,7 @@
           <button class="ui-button" type="button" data-view="map" aria-pressed="true" aria-controls="map-workspace">地图</button>
           <button class="ui-button" type="button" data-view="list" aria-pressed="false" aria-controls="map-results">时间轴</button>
         </div>
-        <button class="ui-button ui-button--with-icon ui-button--icon-after ui-panel-toggle" type="button" data-mobile-filter aria-expanded="false" aria-controls="filter-body"><span>筛选</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></button>
+        <button class="ui-button" type="button" data-mobile-filter aria-haspopup="dialog" aria-expanded="false" aria-controls="map-filter-dialog">筛选</button>
       </div>
       <div class="map-mobile-dates" data-mobile-dates></div>
       <section class="ui-panel map-shell-filters" aria-labelledby="filter-title">
@@ -79,6 +79,12 @@
     </section>
     <section class="ui-panel map-shell-detail" id="place-detail-column" aria-labelledby="place-detail-title" hidden></section>
   </main>
+  <dialog class="ui-dialog map-filter-dialog" id="map-filter-dialog" aria-labelledby="mobile-filter-title">
+    <header class="ui-dialog-header">
+      <h2 class="ui-dialog-title" id="mobile-filter-title" tabindex="-1" autofocus>筛选条件</h2>
+      <form method="dialog"><button type="submit" class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭筛选"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button></form>
+    </header>
+  </dialog>
   <dialog class="ui-dialog map-place-drawer" id="place-detail" aria-labelledby="place-detail-title">
     <header class="ui-dialog-header">
       <div class="ui-page-heading">
