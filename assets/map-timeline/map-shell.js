@@ -58,7 +58,7 @@ function safeBounds(box) {
     if (leftPanel.width) left = leftPanel.right - box.left + 12;
     if (rightPanel.width) {
       if (isAdjacent()) left = Math.max(left, rightPanel.right - box.left + 12);
-      else right = rightPanel.left - box.left - 12;
+      else right = Math.min(rightPanel.left - box.left - 12, tools.getBoundingClientRect().right - box.left);
     }
   }
   return {left,right,top:tools.getBoundingClientRect().bottom-box.top+12,bottom:caption.getBoundingClientRect().top-box.top-12};
@@ -220,7 +220,7 @@ drawerImage.addEventListener('error',()=>{
   drawerImage.hidden = true;
   drawerPlaceholder.hidden = false;
 });
-detailHeader.querySelector('[data-drawer-parent]').addEventListener('click',event=>{
+detailHeader.querySelector('[data-drawer-parent]')?.addEventListener('click',event=>{
   event.preventDefault();
   if (columnOpen()) closeDetailColumn();
   else drawer.close();

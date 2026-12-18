@@ -111,21 +111,24 @@ async function checkSplit(page,width) {
     const panel = page.locator('.map-shell-content');
     const first = cards.first();
     const second = cards.nth(1);
-    const waitClosed = () => page.waitForFunction(()=>Math.abs(document.querySelector('.map-shell-content').getBoundingClientRect().right-innerWidth)<1);
+    const waitClosed = () => page.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector('.map-shell')).gridTemplateColumns.split(' ')[2])<1);
     async function verifyColumn(trigger,title,index) {
       await trigger.click();
       await page.waitForFunction(() => {
         const list = document.querySelector('.map-shell-content').getBoundingClientRect();
         const column = document.querySelector('#place-detail-column').getBoundingClientRect();
         const expected = Math.min(440,Math.max(280,innerWidth*.25));
-        return Math.abs(column.width-expected)<1 && Math.abs(list.right-column.left)<1 && Math.abs(column.right-innerWidth)<1;
+        return Math.abs(column.width-expected)<1 && Math.abs(column.right-list.left)<1 && Math.abs(list.right-innerWidth)<1;
       });
       assert.equal(await column.locator('#place-detail-title').innerText(),title);
       assert.equal(await page.locator('dialog[open]').count(),0);
       assert.equal(await cards.count(),9);
       assert.equal(await cards.nth(index).getAttribute('aria-expanded'),'true');
       assert.equal(await panel.locator('[aria-current="true"]').count(),1);
-      assert.equal(Math.round((await panel.boundingBox()).width),Math.round(layout.content[2]));
+      const listBounds = await panel.boundingBox();
+      assert.equal(Math.round(listBounds.width),Math.round(layout.content[2]));
+      assert.equal(Math.round(listBounds.x),Math.round(layout.content[0]));
+      assert.equal(await column.locator('.ui-breadcrumbs').count(),0);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await column.locator('img').evaluate(image=>image.decode());
       assert(await column.getByRole('button',{name:'关闭地点详情'}).isVisible());
@@ -145,8 +148,8 @@ async function checkSplit(page,width) {
     await column.getByRole('button',{name:'定位',exact:true}).click();
     await close.waitFor();
     const bounds = await frame.locator('.review-popup').boundingBox();
-    const listBounds = await panel.boundingBox();
-    assert(bounds.x+bounds.width<=listBounds.x);
+    const detailBounds = await column.boundingBox();
+    assert(bounds.x+bounds.width<=detailBounds.x);
     await close.press('Escape');
     assert(await column.isVisible());
     await page.keyboard.press('Escape');
@@ -166,6 +169,7 @@ async function checkSplit(page,width) {
     await page.getByRole('group',{name:'地点类别'}).getByRole('button',{name:'全部',exact:true}).click();
   } else {
     const popupDrawer = await checkDrawer(page,width,popupDetails,'松林观察台');
+    assert.equal(await popupDrawer.locator('.ui-breadcrumbs').count(),0);
     await popupDrawer.getByRole('button',{name:'关闭地点详情'}).click();
     assert(await popupDetails.evaluate(el=>document.activeElement===el));
     await close.press('Escape');
