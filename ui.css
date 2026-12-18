@@ -44,6 +44,8 @@
     --ui-inline-button-line: var(--ui-card-copy-line);
     --ui-inline-button-padding-block: 2px;
     --ui-inline-button-padding-inline: var(--ui-space-1);
+    /* Location: (5 - 1.75/2) × 16/24 px, measured from the SVG left edge. */
+    --ui-icon-location-leading-inset: 2.75px;
     --ui-compact-text-gap: var(--ui-space-1);
     --ui-card-title-gap: var(--ui-compact-text-gap);
     --ui-card-copy-gap: var(--ui-space-1);
@@ -640,9 +642,13 @@
     column-gap: var(--ui-space-3);
   }
   .ui-card-footer { align-items: end; }
-  /* Align the first action's visible content with the adjacent text column. */
+  /* Align visible content, including the leading glyph's optical whitespace. */
   .ui-inline-actions, .ui-card-media-layout .ui-card-actions {
-    margin-inline-start: calc(-1 * var(--ui-inline-button-padding-inline));
+    margin-inline-start: calc(-1 * (var(--ui-inline-button-padding-inline) + var(--ui-inline-actions-optical-inset, 0px)));
+  }
+  .ui-inline-actions[data-leading-icon="location"],
+  .ui-card-media-layout .ui-card-actions:has(> .ui-card-locate:first-child) {
+    --ui-inline-actions-optical-inset: var(--ui-icon-location-leading-inset);
   }
   .ui-card-actions .ui-button { white-space: nowrap; }
   .ui-card--summary .ui-definition {
