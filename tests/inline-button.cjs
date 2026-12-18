@@ -112,7 +112,9 @@ async function verify(engine,width) {
         await page.locator('.review-popup').waitFor();
         await audit(page,id+' map-preview');
         const action=page.locator('#map-timeline .ui-card').filter({hasText:'松林观察台'}).getByRole('button',{name:'查看地点详情：松林观察台'});
-        await page.locator('.review-popup').getByRole('button',{name:'关闭地点信息'}).click();
+        assert.equal(await page.locator('.review-popup').locator('button,a,input,[role=button]').count(),0);
+        await marker.press('Escape');
+        await page.locator('.review-popup').waitFor({state:'hidden'});
         await action.click();
         const locate=page.locator('[data-drawer-locate]:visible');
         await locate.waitFor();
