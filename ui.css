@@ -40,6 +40,10 @@
     --ui-card-title-line: 24px;
     --ui-card-subtitle-line: 18px;
     --ui-card-copy-line: 20px;
+    --ui-inline-button-height: var(--ui-space-6);
+    --ui-inline-button-line: var(--ui-card-copy-line);
+    --ui-inline-button-padding-block: 2px;
+    --ui-inline-button-padding-inline: var(--ui-space-1);
     --ui-compact-text-gap: var(--ui-space-1);
     --ui-card-title-gap: var(--ui-compact-text-gap);
     --ui-card-copy-gap: var(--ui-space-1);
@@ -386,6 +390,7 @@
     margin-block: calc((var(--ui-card-title-line) - var(--ui-control-height)) / 2);
     white-space: nowrap;
   }
+  .ui-flight-card-heading .ui-button--text { margin-block: 0; }
   .ui-flight-card-route {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -574,7 +579,7 @@
     aspect-ratio: auto;
     object-position: center;
   }
-  .ui-card-media-layout > .ui-card-footer { grid-column: 2; }
+  .ui-card-media-layout > .ui-card-footer { grid-column: 2; min-block-size: var(--ui-control-height); }
   @container (width < 416px) {
     .ui-card-media-layout:not(:has(.ui-card-details[aria-expanded="true"]))
       :is(.ui-card-title, .ui-card-subtitle, .ui-card-media-copy > p:not([id])) {
@@ -590,7 +595,6 @@
     }
     .ui-card-media-layout :is(.ui-card-details, .ui-card-actions .ui-button) > span { display: none; }
     .ui-card-actions { column-gap: var(--ui-space-1); }
-    .ui-card-actions .ui-button { min-inline-size: 28px; }
   }
   @container (min-width: 416px) {
     .ui-card-media-layout {
@@ -628,6 +632,7 @@
     margin-block: calc((var(--ui-card-title-line) - var(--ui-control-height)) / 2);
     white-space: nowrap;
   }
+  .ui-card-details.ui-button--text { margin-block: 0; }
   .ui-card-details[aria-expanded="true"] .ui-icon { rotate: 90deg; }
   .ui-card-footer, .ui-card-actions {
     display: flex;
@@ -637,7 +642,6 @@
   }
   .ui-card-footer { align-items: end; }
   .ui-card-actions .ui-button { white-space: nowrap; }
-  .ui-card-actions .ui-button[aria-pressed="true"] { color: var(--ui-text); }
   .ui-card--summary .ui-definition {
     row-gap: var(--ui-card-copy-gap);
     line-height: var(--ui-card-copy-line);
@@ -724,15 +728,26 @@
     font-size: 22px;
     line-height: 1;
   }
-  .ui-icon-button--round { border-radius: 50%; }
+  .ui-icon-button:is(.ui-icon-button--round, .ui-icon-button--bare) { border-radius: 50%; }
   .ui-button:is(.ui-button--text, .ui-icon-button--bare) {
     border: 0;
     background: none;
     color: var(--ui-muted);
     box-shadow: none;
   }
-  .ui-button--text { padding-inline: 0; }
-  .ui-button:is(.ui-button--text, .ui-icon-button--bare):focus-visible { color: var(--ui-text); }
+  .ui-button--text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    min-height: var(--ui-inline-button-height);
+    min-width: var(--ui-inline-button-height);
+    padding: var(--ui-inline-button-padding-block) var(--ui-inline-button-padding-inline);
+    font-size: var(--ui-type-body);
+    line-height: var(--ui-inline-button-line);
+    border-radius: var(--ui-radius-label);
+  }
+  .ui-button:is(.ui-button--text, .ui-icon-button--bare):is(:focus-visible, [aria-pressed="true"]) { color: var(--ui-text); }
   @media (hover: hover) {
     .ui-control:not(:disabled, [readonly]):hover {
       background-color: var(--ui-hover-white);
@@ -762,6 +777,7 @@
     font-weight: 400;
     white-space: nowrap;
   }
+  .ui-section-heading > .ui-button--text { margin-block: 0; }
   .ui-section-content { margin-block-start: var(--ui-gap-section-content); }
   .ui-subsection-content { margin-block-start: var(--ui-gap-subsection-content); }
   .ui-subsection-content.ui-stack { gap: var(--ui-gap-subsection-content); }

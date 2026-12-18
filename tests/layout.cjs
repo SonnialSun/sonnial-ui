@@ -104,7 +104,7 @@ async function verifyLayout() {
       );
       assert.deepEqual(headings, [
         {titleToRule: 8, titleToTop: 0, ruleToContent: 12, actionHeight: null},
-        {titleToRule: 8, titleToTop: 0, ruleToContent: 12, actionHeight: 44},
+        {titleToRule: 8, titleToTop: 0, ruleToContent: 12, actionHeight: 24},
       ], `一级标题分隔线与「查看全部」热区 @ ${width}px`);
       await page.goto(new URL('structure.html', base).href);
       const panel = page.locator('.ui-panel-toggle[aria-controls=card-filter-fields]');
