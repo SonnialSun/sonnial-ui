@@ -108,7 +108,7 @@ function openPoint(pin, item) {
 function regionClick(area) {
   area.classList.add('active');
   const canvas = stage.querySelector('.synthetic-canvas');
-  canvas.querySelector('.review-popup')?.remove();
+  closeReviewMapPopup(canvas);
   const old = canvas.querySelector('.synthetic-popup');
   if (old) old.remove();
   const popup = document.createElement('div');
@@ -201,7 +201,7 @@ stage.addEventListener('click', event => {
     return;
   }
   if (action === 'map-zoom' || action === 'coverage-zoom') {
-    stage.querySelector('.review-popup')?.remove();
+    closeReviewMapPopup(stage.querySelector('.synthetic-canvas'));
     stage.querySelector('.synthetic-popup')?.remove();
     if (id === 'reset') { zoom = 1; pan = [0,0]; }
     else zoom = Math.max(0.7, Math.min(2.2, zoom * (id === 'in' ? 1.2 : 1 / 1.2)));
@@ -233,7 +233,7 @@ stage.addEventListener('pointerdown', event => {
   if (event.target.closest('button,select,.synthetic-popup,.review-popup,[data-area],.review-route-hit') || !event.target.closest('.synthetic-canvas')) return;
   event.target.setPointerCapture(event.pointerId);
   drag = {x: event.clientX - pan[0], y: event.clientY - pan[1]};
-  stage.querySelector('.review-popup')?.remove();
+  closeReviewMapPopup(stage.querySelector('.synthetic-canvas'));
   stage.querySelector('.synthetic-popup')?.remove();
 });
 stage.addEventListener('pointermove', event => {

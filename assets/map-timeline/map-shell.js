@@ -40,7 +40,7 @@ let camera = {zoom:1, x:50, y:50};
 const visibleItems = () => tripItems.filter(item => !filters.category || item.category === filters.category);
 const mapItems = () => scope === 'day' ? visibleItems().filter(item => item.day === activeDay) : visibleItems();
 const findItem = id => tripItems.find(item => item.id === id);
-function removePopup() { popup?.element.remove(); popup = undefined; }
+function removePopup() { closeReviewMapPopup(viewport); popup = undefined; }
 function resetCamera() { camera = {zoom:1,x:50,y:50}; }
 function rect(selector) { return root.querySelector(selector).getBoundingClientRect(); }
 function safeBounds(box) {
@@ -82,13 +82,12 @@ function select(id) {
   status.textContent = findItem(id)?.name || '合成底图';
 }
 function openPopup(id) {
-  removePopup();
   const pin = pins.get(id);
   if (!pin || pin.hidden) return;
-  popup = openReviewMapPopup({canvas:viewport,pin,item:findItem(id),detailAction:createPlaceDetailButton(findItem(id)),safeBounds,panBy:(x,y) => {
+  popup = openReviewMapPopup({canvas:viewport,pin,item:findItem(id),safeBounds,panBy:(x,y) => {
     const {scaleX,scaleY} = updateMap(); camera.x -= x/scaleX; camera.y -= y/scaleY; updateMap();
   }});
-  if (!wide.matches) viewport.scrollIntoView({block:'nearest',behavior:'instant'});
+  if (popup && !wide.matches) viewport.scrollIntoView({block:'nearest',behavior:'instant'});
 }
 function locateSelected() {
   if (selected == null) return;
@@ -173,7 +172,6 @@ function showDetail(item, trigger) {
   else drawerImage.removeAttribute('src');
   if (usesDetailColumn()) {
     // The map and result list stay live while the place is open.
-    if (trigger.closest('.review-popup')) drawerTrigger = pins.get(item.id);
     removePopup();
     select(item.id);
     detailColumn.hidden = false;

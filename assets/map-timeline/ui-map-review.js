@@ -50,10 +50,42 @@ function activateReviewRoutes(root, status) {
   }
 }
 
-function openReviewMapPopup({canvas,pin,item,panBy,safeBounds,detailAction}) {
-  canvas.querySelector('.review-popup')?.remove();
+const reviewMapPopups = new WeakMap();
+const reviewPopupCanvases = new WeakSet();
+let reviewPopupId = 0;
+
+function closeReviewMapPopup(canvas,{restoreFocus = false} = {}) {
+  const previous = reviewMapPopups.get(canvas);
+  if (!previous) return;
+  reviewMapPopups.delete(canvas);
+  previous.element.remove();
+  previous.pin.removeAttribute('aria-describedby');
+  if (previous.describedBy) previous.pin.setAttribute('aria-describedby',previous.describedBy);
+  if (restoreFocus && previous.pin.isConnected) previous.pin.focus({preventScroll:true});
+}
+
+function bindReviewPopupDismissal(canvas) {
+  if (reviewPopupCanvases.has(canvas)) return;
+  reviewPopupCanvases.add(canvas);
+  canvas.addEventListener('click',event=>{
+    if (!event.target.closest('.ui-map-pin,.review-popup')) closeReviewMapPopup(canvas);
+  });
+  canvas.addEventListener('keydown',event=>{
+    if (event.key !== 'Escape' || !reviewMapPopups.get(canvas)?.element.isConnected) return;
+    event.preventDefault();
+    closeReviewMapPopup(canvas,{restoreFocus:true});
+  });
+}
+
+function openReviewMapPopup({canvas,pin,item,panBy,safeBounds}) {
+  const previous = reviewMapPopups.get(canvas);
+  const toggle = previous?.element.isConnected && previous.pin === pin;
+  closeReviewMapPopup(canvas,{restoreFocus:toggle});
+  if (toggle) return;
+  bindReviewPopupDismissal(canvas);
   const popup = document.createElement('article');
   popup.className = 'ui-card review-popup';
+  popup.id = 'ui-map-preview-'+(++reviewPopupId);
   const content = document.createElement('div');
   content.className = 'review-popup-content';
   const media = document.createElement('div');
@@ -70,49 +102,22 @@ function openReviewMapPopup({canvas,pin,item,panBy,safeBounds,detailAction}) {
     media.append(image);
   } else placeholder();
   const copy = document.createElement('div');
-  copy.className = 'ui-card-body review-popup-copy';
-  const heading = document.createElement('div');
-  heading.className = 'ui-card-heading';
-  const labels = document.createElement('div');
-  labels.className = 'ui-card-header';
+  copy.className = 'ui-card-header review-popup-copy';
   const title = document.createElement('h3');
   title.className = 'ui-card-title';
   title.textContent = item.name;
-  labels.append(title);
+  copy.append(title);
   if (item.localName) {
     const subtitle = document.createElement('p');
     subtitle.className = 'ui-card-subtitle';
     subtitle.textContent = item.localName;
-    labels.append(subtitle);
-  }
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.className = 'ui-button ui-icon-button ui-icon-button--bare';
-  close.setAttribute('aria-label','关闭地点信息');
-  close.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
-  heading.append(labels,close);
-  copy.append(heading);
-  if (detailAction) {
-    const actions = document.createElement('div');
-    actions.className = 'ui-card-actions review-popup-actions';
-    actions.append(detailAction);
-    copy.append(actions);
+    copy.append(subtitle);
   }
   content.append(media);
   popup.append(content,copy);
   canvas.append(popup);
-
-  const dismiss = () => {
-    popup.remove();
-    pin.focus({preventScroll:true});
-  };
-  close.addEventListener('click',dismiss);
-  popup.addEventListener('keydown',event=>{
-    if (event.key === 'Escape') {event.preventDefault(); dismiss();}
-  });
-  pin.onkeydown = event => {
-    if (event.key === 'Escape' && popup.isConnected) {event.preventDefault();dismiss();}
-  };
+  const describedBy = pin.getAttribute('aria-describedby');
+  pin.setAttribute('aria-describedby',[describedBy,popup.id].filter(Boolean).join(' '));
 
   function layout() {
     if (!popup.isConnected || !pin.isConnected) return;
@@ -151,6 +156,8 @@ function openReviewMapPopup({canvas,pin,item,panBy,safeBounds,detailAction}) {
     popup.style.setProperty('--review-tip-x',(centerX-left)+'px');
   }
   layout();
-  close.focus({preventScroll:true});
-  return {element:popup, layout};
+  pin.focus({preventScroll:true});
+  const entry = {element:popup,pin,describedBy,layout};
+  reviewMapPopups.set(canvas,entry);
+  return entry;
 }

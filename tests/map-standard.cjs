@@ -9,13 +9,10 @@ async function checkPopup(page, container, pin, withPhoto) {
   const geometry = await popup.evaluate((card, expectedPhoto) => {
     const marker = card.parentElement.querySelector('.ui-map-pin[aria-pressed="true"]');
     const image = card.querySelector('.review-popup-media');
-    const close = card.querySelector('.ui-icon-button');
     const position = card.dataset.placement;
     const box = card.getBoundingClientRect();
     const anchor = marker.getBoundingClientRect();
     const photo = image.getBoundingClientRect();
-    const closeBox = close.getBoundingClientRect();
-    const visiblePhotoBottom = Math.min(photo.bottom,card.querySelector(".review-popup-content").getBoundingClientRect().bottom);
     const style = getComputedStyle(card);
     const tip = getComputedStyle(card,'::after');
     const probe = document.createElement('article');
@@ -35,10 +32,8 @@ async function checkPopup(page, container, pin, withPhoto) {
       expectedInset:parseFloat(padding)+parseFloat(style.borderTopWidth),
       ratio:photo.width/photo.height,
       hasPhoto: Boolean(image.querySelector('img')) === expectedPhoto,
-      closeClearance: closeBox.top-visiblePhotoBottom,
-      closeHit: close.contains(document.elementFromPoint(closeBox.left+closeBox.width/2,closeBox.top+closeBox.height/2)),
+      actions:card.querySelectorAll("button,a,input,[role=button]").length,
       placeholder: image.classList.contains('ui-card-image-placeholder'),
-      close: {bare:close.classList.contains('ui-icon-button--bare'),background:getComputedStyle(close).backgroundColor,shadow:getComputedStyle(close).boxShadow},
       pinVisible: marker.contains(document.elementFromPoint(expectedX,anchor.top+anchor.height/2)),
       noHorizontalOverflow: card.scrollWidth <= card.clientWidth,
       insideMap: box.left >= card.parentElement.getBoundingClientRect().left-1 &&
@@ -53,17 +48,34 @@ async function checkPopup(page, container, pin, withPhoto) {
   assert(geometry.photoInsets.every(inset=>Math.abs(inset-geometry.expectedInset)<1.1),JSON.stringify(geometry));
   assert(Math.abs(geometry.ratio-16/9)<0.025,JSON.stringify(geometry));
   assert(geometry.hasPhoto && geometry.placeholder===!withPhoto);
-  assert(geometry.closeClearance>=0 && geometry.closeHit,JSON.stringify(geometry));
-  assert.deepEqual(geometry.close,{bare:true,background:'rgba(0, 0, 0, 0)',shadow:'none'});
+  assert.equal(geometry.actions,0);
   assert(geometry.insideMap && geometry.noHorizontalOverflow,JSON.stringify(geometry));
   const toolbar = page.locator('#map-sample .map-toolbar:visible, [data-tools]:visible');
   const toolbarBounds = await toolbar.boundingBox();
   const popupBounds = await popup.boundingBox();
   assert(popupBounds.y>=toolbarBounds.y+toolbarBounds.height-1);
-  const close = popup.getByRole('button',{name:'关闭地点信息'});
-  await close.press('Escape');
-  assert(await pin.evaluate(element=>element===document.activeElement));
+  assert(await pin.evaluate(element=>element.getAttribute('aria-describedby')===element.ownerDocument.querySelector('.review-popup').id));
+  await pin.press('Escape');
+  assert.equal(await popup.count(),0);
+  assert(await pin.evaluate(element=>element===document.activeElement && !element.hasAttribute('aria-describedby')));
   return geometry.position;
+}
+
+async function dismissOnBlank(page,canvas,width) {
+  const point = await canvas.evaluate(element=>{
+    const box = element.getBoundingClientRect();
+    for(let y=Math.max(0,box.top)+8;y<Math.min(innerHeight,box.bottom)-8;y+=12) {
+      for(let x=Math.max(0,box.left)+8;x<Math.min(innerWidth,box.right)-8;x+=12) {
+        const hit = document.elementFromPoint(x,y);
+        if (hit && element.contains(hit) &&
+          !hit.closest('button,a,.review-popup,.review-route-hit,.map-sample-note,.review-map-detail-status')) return {x,y};
+      }
+    }
+    throw new Error('no visible blank map point');
+  });
+  if(width<800) await page.touchscreen.tap(point.x,point.y);
+  else await page.mouse.click(point.x,point.y);
+  assert.equal(await canvas.locator('.review-popup').count(),0);
 }
 
 async function verify(engine,width) {
@@ -90,6 +102,17 @@ async function verify(engine,width) {
     assert.equal(await park.getAttribute('aria-pressed'),'true');
     assert.equal(await park.evaluate(pin=>getComputedStyle(pin).backgroundColor),'rgb(23, 24, 26)');
     const first = await checkPopup(page,stage,park,true);
+    await park.click();
+    await dismissOnBlank(page,stage.locator('.synthetic-canvas'),width);
+    await park.click();
+    await park.click();
+    assert.equal(await stage.locator('.review-popup').count(),0);
+    await park.click();
+    const next = stage.getByRole('button',{name:/合成西港机场/});
+    await next.click();
+    assert.equal(await stage.locator('.review-popup').count(),1);
+    assert(await stage.locator('.review-popup h3').getByText('合成西港机场').isVisible());
+    await next.press('Escape');
     await page.locator('#condition').selectOption('edge');
     await stage.scrollIntoViewIfNeeded();
     const airport = stage.getByRole('button',{name:/合成西港机场/});
@@ -108,8 +131,13 @@ async function verify(engine,width) {
     await marker.scrollIntoViewIfNeeded();
     await marker.click();
     await checkPopup(page,map,marker,true);
+    await marker.click();
+    await dismissOnBlank(page,map,width);
+    await marker.click();
+    await marker.click();
+    assert.equal(await map.locator('.review-popup').count(),0);
     assert.deepEqual(errors,[]);
-    console.log(`${engine.name()} ${width}: pin 32px, deep routes 2.5/2px, card 16:9, edge-to-tip, no overlap, bare close, zoom and map template passed`);
+    console.log(`${engine.name()} ${width}: pin 32px, deep routes 2.5/2px, card 16:9, edge-to-tip, no overlap, no popup actions, blank/toggle/switch/Escape, zoom and map template passed`);
   } finally { await browser.close(); }
 }
 (async()=>{

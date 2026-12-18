@@ -147,11 +147,11 @@ async function checkStandardTemplate(page,width) {
     assert.equal(await panel.locator('#place-detail-title').innerText(),'山谷入口');
     assert.equal(await emptyPhoto.getAttribute('aria-expanded'),'false');
     await panel.getByRole('button',{name:'定位',exact:true}).click();
-    const popupClose = frame.getByRole('button',{name:'关闭地点信息'});
-    await popupClose.waitFor();
+    await frame.locator('.review-popup').waitFor();
     const popup = await frame.locator('.review-popup').boundingBox();
     assert(popup.x+popup.width<=detailBounds.x);
-    await popupClose.press('Escape');
+    await page.keyboard.press('Escape');
+    assert.equal(await frame.locator('.review-popup').count(),0);
     assert(await panel.isVisible());
     await page.keyboard.press('Escape'); await waitClosed();
     assert(await detail.evaluate(el=>document.activeElement===el));
@@ -179,15 +179,17 @@ async function checkStandardTemplate(page,width) {
   }
   const locate = page.getByRole('button',{name:'在地图定位山谷入口'});
   await locate.click();
-  const close = frame.getByRole('button',{name:'关闭地点信息'});
-  await close.waitFor(); await close.press('Escape');
+  await frame.locator('.review-popup').waitFor();
+  await page.keyboard.press('Escape');
+  assert.equal(await frame.locator('.review-popup').count(),0);
   assert(await frame.getByRole('button',{name:/山谷入口/}).evaluate(el=>document.activeElement===el));
   const scope = page.getByRole('group',{name:'地图范围'});
   await scope.getByRole('button',{name:'全行程'}).click();
   await checkMarkers(page,9);
   await frame.getByRole('button',{name:/东港站/}).click();
   assert.ok(await dateButtons.nth(2).isChecked());
-  await close.press('Escape');
+  await page.keyboard.press('Escape');
+  assert.equal(await frame.locator('.review-popup').count(),0);
   await scope.getByRole('button',{name:'当天'}).click();
   assert.equal(await frame.locator('.ui-map-pin').count(),3);
   const categories = page.getByRole('group',{name:'事件类别'});
