@@ -765,4 +765,5 @@ focusChoices.addEventListener('change', event => {
 });
 
 updateLanguage();
-selectSection('kana');
+// A tap can select a section before the deferred game script finishes loading.
+selectSection(document.querySelector('[data-section]:checked')?.value ?? 'kana');
