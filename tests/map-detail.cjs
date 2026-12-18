@@ -6,16 +6,14 @@ const geometry = page => page.evaluate(() => {
   const box = selector=>{const r=document.querySelector(selector).getBoundingClientRect(); return [r.left,r.top,r.width,r.height];};
   return {map:box('[data-viewport]'),left:box('.map-shell-context'),content:box('.map-shell-content'),tools:box('[data-tools]'),pageWidth:document.documentElement.scrollWidth,windowWidth:innerWidth};
 });
-async function checkMap(page,width,adjacent) {
+async function checkMap(page,width) {
   const layout = await geometry(page);
   assert.equal(layout.pageWidth,layout.windowWidth);
   if(width >= 1100) {
     assert.deepEqual(layout.map,[0,0,width,800]);
     assert.equal(layout.left[0],0);
-    if(adjacent) {
-      assert.equal(layout.content[0],layout.left[2]);
-      assert(layout.tools[0]>=layout.content[0]+layout.content[2]);
-    } else assert.equal(layout.content[0]+layout.content[2],width);
+    assert.equal(layout.content[0],layout.left[2]);
+    assert(layout.tools[0]>=layout.content[0]+layout.content[2]);
   } else {
     assert.equal(layout.map[0],16);
     assert.equal(layout.map[2],width-32);
@@ -75,131 +73,7 @@ async function checkDrawer(page,width,trigger,title,placeholder=false) {
   assert.equal(await drawer.locator('#place-detail-title').evaluate(el=>getComputedStyle(el).outlineStyle),'none');
   return drawer;
 }
-async function checkSplit(page,width) {
-  const frame = page.locator('[data-viewport]');
-  const cards = page.locator('[data-results] button');
-  await cards.last().waitFor({state:'attached'});
-  await page.locator('[data-results] img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
-  await checkHeader(page,['地点类别','所在区域'],'地图详情');
-  const rhythm = await page.evaluate(()=>{
-    const box=selector=>document.querySelector(selector).getBoundingClientRect();
-    return [box('[data-count]').top-box('#results-title').bottom,box('[data-results] .ui-card').top-box('[data-count]').bottom];
-  });
-  assert.deepEqual(rhythm,[12,8]);
-  assert.equal(await page.locator('[data-timeline]').count(),0);
-  const layout = await checkMap(page,width,false);
-  if(width >= 1100) {
-    const panel=page.locator('.map-shell-content');
-    assert(await panel.evaluate(el=>el.scrollHeight>el.clientHeight));
-    await panel.evaluate(el=>el.scrollTop=150);
-    assert(await panel.evaluate(el=>el.scrollTop>0));
-    await panel.evaluate(el=>el.scrollTop=0);
-  }
-  await checkCollapse(page,width);
-  await checkMarkers(page,9);
-  const pin = frame.getByRole('button',{name:/松林观察台/});
-  if(width>=1100) await pin.click(); else await pin.tap();
-  const close = frame.getByRole('button',{name:'关闭地点信息'});
-  await close.waitFor();
-  const popup = await frame.locator('.review-popup').boundingBox();
-  const tools = await page.locator('[data-tools]').boundingBox();
-  assert(popup.y>=tools.y+tools.height-1);
-  if(width>=1100) {assert(popup.x>=layout.left[2]); assert(popup.x+popup.width<=layout.content[0]);}
-  const popupDetails = frame.getByRole('button',{name:'查看地点详情：松林观察台'});
-  if (width >= 1100) {
-    const column = page.locator('#place-detail-column');
-    const panel = page.locator('.map-shell-content');
-    const first = cards.first();
-    const second = cards.nth(1);
-    const waitClosed = () => page.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector('.map-shell')).gridTemplateColumns.split(' ')[2])<1);
-    async function verifyColumn(trigger,title,index) {
-      await trigger.click();
-      await page.waitForFunction(() => {
-        const list = document.querySelector('.map-shell-content').getBoundingClientRect();
-        const column = document.querySelector('#place-detail-column').getBoundingClientRect();
-        const expected = Math.min(440,Math.max(280,innerWidth*.25));
-        return Math.abs(column.width-expected)<1 && Math.abs(column.right-list.left)<1 && Math.abs(list.right-innerWidth)<1;
-      });
-      assert.equal(await column.locator('#place-detail-title').innerText(),title);
-      assert.equal(await page.locator('dialog[open]').count(),0);
-      assert.equal(await cards.count(),9);
-      assert.equal(await cards.nth(index).getAttribute('aria-expanded'),'true');
-      assert.equal(await panel.locator('[aria-current="true"]').count(),1);
-      const listBounds = await panel.boundingBox();
-      assert.equal(Math.round(listBounds.width),Math.round(layout.content[2]));
-      assert.equal(Math.round(listBounds.x),Math.round(layout.content[0]));
-      assert.equal(await column.locator('.ui-breadcrumbs').count(),0);
-      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-      await column.locator('img').evaluate(image=>image.decode());
-      assert(await column.getByRole('button',{name:'关闭地点详情'}).isVisible());
-    }
-    await verifyColumn(popupDetails,'松林观察台',0);
-    await column.getByRole('button',{name:'关闭地点详情'}).click();
-    await waitClosed();
-    assert(await pin.evaluate(el=>document.activeElement===el));
-    await page.getByRole('button',{name:'恢复地图范围'}).click();
-    await verifyColumn(first,'松林观察台',0);
-    await checkMarkers(page,9);
-    await second.scrollIntoViewIfNeeded();
-    const scrolled = await panel.evaluate(el=>el.scrollTop);
-    await verifyColumn(second,'湖畔步道',1);
-    assert.equal(await first.getAttribute('aria-expanded'),'false');
-    assert.equal(await panel.evaluate(el=>el.scrollTop),scrolled);
-    await column.getByRole('button',{name:'定位',exact:true}).click();
-    await close.waitFor();
-    const bounds = await frame.locator('.review-popup').boundingBox();
-    const detailBounds = await column.boundingBox();
-    assert(bounds.x+bounds.width<=detailBounds.x);
-    await close.press('Escape');
-    assert(await column.isVisible());
-    await page.keyboard.press('Escape');
-    await waitClosed();
-    assert(await second.evaluate(el=>document.activeElement===el));
-    await verifyColumn(first,'松林观察台',0);
-    await page.setViewportSize({width:390,height:800});
-    await page.getByRole('dialog',{name:'松林观察台'}).waitFor();
-    await page.setViewportSize({width,height:800});
-    await column.waitFor();
-    await column.getByRole('button',{name:'关闭地点详情'}).click();
-    await waitClosed();
-    await verifyColumn(first,'松林观察台',0);
-    await page.getByRole('group',{name:'地点类别'}).getByRole('button',{name:'休息区'}).click();
-    assert(!(await column.isVisible()));
-    await waitClosed();
-    await page.getByRole('group',{name:'地点类别'}).getByRole('button',{name:'全部',exact:true}).click();
-  } else {
-    const popupDrawer = await checkDrawer(page,width,popupDetails,'松林观察台');
-    assert.equal(await popupDrawer.locator('.ui-breadcrumbs').count(),0);
-    await popupDrawer.getByRole('button',{name:'关闭地点详情'}).click();
-    assert(await popupDetails.evaluate(el=>document.activeElement===el));
-    await close.press('Escape');
-    assert(await pin.evaluate(el=>document.activeElement===el));
-    await page.getByRole('button',{name:'放大地图'}).click();
-    await page.getByRole('button',{name:'恢复地图范围'}).click();
-    const drawer = await checkDrawer(page,width,cards.first(),'松林观察台');
-    await page.keyboard.press('Escape');
-    assert(await cards.first().evaluate(el=>document.activeElement===el));
-    await checkDrawer(page,width,cards.first(),'松林观察台');
-    await drawer.getByRole('button',{name:'定位',exact:true}).click();
-    await close.waitFor(); await close.press('Escape');
-  }
-  const categories = page.getByRole('group',{name:'地点类别'});
-  const regions = page.getByRole('group',{name:'所在区域'});
-  await categories.getByRole('button',{name:'休息区'}).click();
-  assert.equal(await cards.count(),4);
-  assert.equal(await frame.locator('.ui-map-pin').count(),4);
-  await regions.getByRole('button',{name:'北区'}).click();
-  assert.equal(await cards.count(),0);
-  assert.equal(await frame.locator('.ui-map-pin').count(),0);
-  assert(await page.getByText('没有符合筛选条件的地点。').isVisible());
-  await categories.getByRole('button',{name:'全部',exact:true}).click();
-  assert.equal(await cards.count(),3);
-  await regions.getByRole('button',{name:'全部',exact:true}).click();
-  assert.equal(await cards.count(),9);
-  await page.getByRole('navigation',{name:'面包屑'}).getByRole('link',{name:'页面模板',exact:true}).click();
-  await page.waitForURL(new URL('templates.html',base).href);
-}
-async function checkAdjacent(page,width) {
+async function checkStandardTemplate(page,width) {
   const frame = page.locator('[data-viewport]');
   const timeline = page.locator('#map-timeline');
   const dateButtons = timeline.locator('.timeline-date-strip input');
@@ -219,7 +93,7 @@ async function checkAdjacent(page,width) {
   await scroller.evaluate(el=>el.scrollTop=0);
   const cardInset = await scroller.evaluate(el=>el.getBoundingClientRect().right-el.querySelector('.ui-card').getBoundingClientRect().right);
   assert(cardInset>=12,`card trailing space ${cardInset}`);
-  await checkMap(page,width,true); await checkCollapse(page,width); await checkMarkers(page,3);
+  await checkMap(page,width); await checkCollapse(page,width); await checkMarkers(page,3);
   await dateButtons.nth(1).click();
   assert.ok(await dateButtons.nth(1).isChecked());
   assert.equal(await frame.getByRole('button',{name:/山谷入口/}).count(),1);
@@ -326,21 +200,23 @@ async function verify(engine,width) {
     page.context().on('request',request=>{if(/^https?:/.test(request.url()) && new URL(request.url()).origin !== base.origin) requests.push(request.url());});
     page.context().on('response',response=>{if(response.status()>=400) failed.push(response.url());});
     await page.goto(new URL('templates.html',base).href);
-    const split = await openTemplate(page,'在新标签页打开：地图详情','map-detail.html');
-    await checkSplit(split,width);
-    const adjacent = await openTemplate(split,'在新标签页打开：地图详情左侧双列','map-timeline-detail.html');
-    await checkAdjacent(adjacent,width);
-    if(width===1280) {
-      await adjacent.goto(new URL('map-timeline-detail.html?detail=drawer',base).href);
-      const oldMode = await checkDrawer(adjacent,width,adjacent.getByRole('button',{name:'查看地点详情：松林观察台'}),'松林观察台');
-      assert(await oldMode.evaluate(el=>el.matches(':modal')));
-      assert.equal(await adjacent.locator('#place-detail-column').isVisible(),false);
-      await oldMode.getByRole('button',{name:'关闭地点详情'}).click();
+    assert.equal(await page.locator('a[href*="map-detail.html"],a[href*="detail=drawer"]').count(),0);
+    assert.equal(await page.locator('a[href="map-timeline-detail.html"]').count(),1);
+    const template = await openTemplate(page,'在新标签页打开：地图详情','map-timeline-detail.html');
+    await checkStandardTemplate(template,width);
+    for (const legacy of ['map-detail.html','map-detail.html?layout=adjacent','map-timeline-detail.html?detail=drawer']) {
+      await template.goto(new URL(legacy,base).href);
+      await template.waitForURL(new URL('map-timeline-detail.html',base).href);
+      await template.locator('[data-timeline] .ui-card').first().waitFor();
+      assert.equal(await template.locator('[data-results], [data-list]').count(),0);
     }
-    await adjacent.goto(new URL('map-detail.html?layout=adjacent',base).href);
-    await adjacent.waitForURL(new URL('map-timeline-detail.html',base).href);
+    if(width>=1100) {
+      await template.getByRole('button',{name:'查看地点详情：松林观察台'}).click();
+      await template.locator('#place-detail-column').waitFor();
+      assert.equal(await template.locator('dialog[open]').count(),0);
+    }
     assert.deepEqual(errors,[]); assert.deepEqual(requests,[]); assert.deepEqual(failed,[]);
-    console.log(`${engine.name()} ${width}: independent templates, actual filters, title-free timeline, hidden scrollbar and map/date/detail interactions passed`);
+    console.log(`${engine.name()} ${width}: single map template, legacy redirects, timeline, map and third-column interactions passed`);
   } finally {await browser.close();}
 }
 (async()=>{for(const [engine,width] of [[chromium,1100],[chromium,1280],[chromium,1920],[chromium,390],[chromium,320],[webkit,360]]) await verify(engine,width);})().catch(error=>{console.error(error);process.exitCode=1;});

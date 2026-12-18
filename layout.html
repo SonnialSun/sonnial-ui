@@ -191,20 +191,16 @@
         <h2 class="ui-section-title" id="map-layout">地图页面布局</h2>
         <div class="ui-section-content ui-flow">
           <div class="ui-subsection">
-            <h3 class="ui-subsection-title">左右浮层</h3>
-            <div class="ui-subsection-content ui-stack"><p class="ui-body-description">宽屏地图满幅铺底，左侧为标题和地点类别、所在区域筛选，右侧为结果列表。点击地点详情时，列表保持原宽度和靠右位置，在列表左侧展开独立详情列。详情顶部使用标题、副标题和关闭按钮。筛选、列表和详情可分别滚动，地图工具、标记和小窗适应剩余地图净区。</p><div><a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="map-detail.html" target="_blank" rel="noopener"><span>查看左右浮层模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a></div></div>
+            <h3 class="ui-subsection-title">左侧双列与地图</h3>
+            <div class="ui-subsection-content ui-stack"><p class="ui-body-description">宽屏地图满幅铺底，筛选列与时间轴或主内容列在左侧相邻贴边。时间轴以日期选择条作为顶部入口，事件列表独立纵向滚动，隐藏滚动条并在内容两侧各留 12 px。地图控件根据剩余净区定位。</p><div><a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="map-timeline-detail.html" target="_blank" rel="noopener"><span>查看地图详情模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a></div></div>
           </div>
           <div class="ui-subsection">
-            <h3 class="ui-subsection-title">左侧双列</h3>
-            <div class="ui-subsection-content ui-stack"><p class="ui-body-description">筛选列与时间轴或主内容列相邻贴边，地图继续满幅铺底，右侧是地图净区。使用同一个地图页壳 <code>data-map-layout="adjacent"</code> 排列浮层，地图控制依据实际净区定位。时间轴列以日期选择条作为顶部入口，日期和事件列表独立纵向滚动，隐藏滚动条并在内容两侧各留 12 px。试用“地点＋向右箭头”打开地图最右侧的半透明面板，保留左侧两列和地图的操作。</p><div><a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="map-timeline-detail.html" target="_blank" rel="noopener"><span>查看左侧双列模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a></div></div>
-          </div>
-          <div class="ui-subsection">
-            <h3 class="ui-subsection-title">地点详情</h3>
-            <p class="ui-subsection-content ui-reading">地点列表提供标准“详情＋向右箭头”，左侧双列的时间轴地点卡片与地图标记小窗试用“地点＋向右箭头”。左右浮层在宽屏中于列表左侧展开独立详情列并保留原列表，窄屏使用响应式对话框；左侧双列试用桌面右侧非模态半透明地点面板，手机居中弹窗；原抽屉可通过模板的对照入口体验。关闭后回到原入口，保留筛选、当前日期和列表滚动位置。“定位”是独立的地图操作。</p>
+            <h3 class="ui-subsection-title">地点详情第三列</h3>
+            <p class="ui-subsection-content ui-reading">点击时间轴地点卡片或地图小窗的“地点＋向右箭头”，地图最右侧向内展开半透明详情列。左侧两列固定，地图继续可操作，地图工具和标记适应剩余净区。详情顶部保留标题、副标题及关闭按钮，地点内容独立滚动，切换地点更新同一面板。“定位”独立操作，关闭回到原入口，保留筛选、日期及滚动位置。</p>
           </div>
           <div class="ui-subsection">
             <h3 class="ui-subsection-title">窄屏与筛选</h3>
-            <p class="ui-subsection-content ui-reading">两种布局通过独立页面模板展示，页面内的筛选项对应实际内容，例如地点类别、所在区域、行程事件类别及地图范围。1100 px 以下，两种布局均回到纵向单列，保留页面 16 px 左右留白，依次展示标题、可伸展筛选面板、内嵌地图、列表或时间轴。宽屏筛选直接展示，每组使用内容一级标题和标准筛选按钮。窄屏可收起整组筛选，标题栏复用可伸展面板。</p>
+            <p class="ui-subsection-content ui-reading">筛选项对应实际内容，例如行程事件类别及地图范围。1100 px 以下回到纵向单列，保留页面 16 px 左右留白，依次展示标题、可伸展筛选面板、内嵌地图和时间轴，地点详情使用响应式对话框。宽屏筛选直接展示，每组使用内容一级标题和标准筛选按钮。窄屏可收起整组筛选，标题栏复用可伸展面板。</p>
           </div>
         </div>
       </section>

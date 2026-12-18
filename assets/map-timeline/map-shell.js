@@ -8,62 +8,47 @@ function sampleItems(names, categories, description, pinTypes = []) {
     region: points[index][1] <= 45 ? '北区' : points[index][0] >= 65 ? '东区' : '南区',
     day: Math.floor(index / 3), time: ['09:00','12:30','16:00'][index % 3]}));
 }
-const examples = {
-  places: {
-    items:sampleItems(['松林观察台','湖畔步道','山谷入口','东岸公园','林间休息点','河岸平台','峰景台','北湾小径','南坡草地'], ['景观','休息区'], '合成地点资料，用于体验地图和列表的关联。'), route:true},
-  trip: {
-    items:sampleItems(['西港站','松林观察台','湖畔旅馆','山谷入口','湖畔步道','东岸旅馆','河岸平台','东湾公园','东港站'],
-      ['交通','景点','住宿','景点','景点','住宿','活动','景点','交通'], '已完成的示例行程记录。',
-      ['transport','sight','lodging','sight','sight','lodging','place','sight','transport']).map(item =>
-        ['交通','住宿'].includes(item.category) ? {...item,image:undefined} : item), route:true}
-};
+const tripItems = sampleItems(['西港站','松林观察台','湖畔旅馆','山谷入口','湖畔步道','东岸旅馆','河岸平台','东湾公园','东港站'],
+  ['交通','景点','住宿','景点','景点','住宿','活动','景点','交通'], '已完成的示例行程记录。',
+  ['transport','sight','lodging','sight','sight','lodging','place','sight','transport']).map(item =>
+    ['交通','住宿'].includes(item.category) ? {...item,image:undefined} : item);
 const root = document.querySelector('.map-shell');
 const viewport = root.querySelector('[data-viewport]');
 const tools = root.querySelector('[data-tools]');
 const caption = root.querySelector('[data-caption]');
 const status = root.querySelector('[data-map-status]');
 const drawer = document.querySelector('#place-detail');
-const compareDrawer = root.dataset.mapLayout === 'adjacent' && new URLSearchParams(location.search).get('detail') === 'drawer';
-const detailColumn = compareDrawer ? null : root.querySelector('#place-detail-column');
+const detailColumn = root.querySelector('#place-detail-column');
 const detailHeader = drawer.querySelector('.ui-dialog-header');
 const detailBody = drawer.querySelector('.ui-dialog-body');
 const detailTitle = drawer.querySelector('#place-detail-title');
 const drawerImage = drawer.querySelector('[data-detail-image]');
 const drawerPlaceholder = drawer.querySelector('[data-detail-placeholder]');
 const timelineRoot = root.querySelector('#map-timeline');
-const results = root.querySelector('[data-results]');
 const photoCredit = root.querySelector('[data-photo-credit]');
 const filterBody = root.querySelector('#filter-body');
 const filterToggle = root.querySelector('.ui-panel-toggle');
 const wide = matchMedia('(min-width:1100px)');
 const pins = new Map();
-const isAdjacent = () => root.dataset.mapLayout === 'adjacent';
-const usesDetailColumn = () => Boolean(detailColumn && wide.matches);
-const columnOpen = () => Boolean(detailColumn && !detailColumn.hidden);
+const usesDetailColumn = () => wide.matches;
+const columnOpen = () => !detailColumn.hidden;
 let switchingDetailLayout = false;
-const scene = isAdjacent() ? examples.trip : examples.places;
-const filters = {category:'',region:''};
+const filters = {category:''};
 let scope = 'day', selected = null, popup, drawerTrigger, drawerItem, locateAfterClose = false, timelineController, activeDay = 0;
 let camera = {zoom:1, x:50, y:50};
-const visibleItems = () => scene.items.filter(item => (!filters.category || item.category === filters.category) && (!filters.region || item.region === filters.region));
-const mapItems = () => isAdjacent() && scope === 'day' ? visibleItems().filter(item => item.day === activeDay) : visibleItems();
-const findItem = id => scene.items.find(item => item.id === id);
+const visibleItems = () => tripItems.filter(item => !filters.category || item.category === filters.category);
+const mapItems = () => scope === 'day' ? visibleItems().filter(item => item.day === activeDay) : visibleItems();
+const findItem = id => tripItems.find(item => item.id === id);
 function removePopup() { popup?.element.remove(); popup = undefined; }
 function resetCamera() { camera = {zoom:1,x:50,y:50}; }
 function rect(selector) { return root.querySelector(selector).getBoundingClientRect(); }
 function safeBounds(box) {
   const leftPanel = rect('.map-shell-context');
-  const rightPanel = rect('.map-shell-content');
+  const timelinePanel = rect('.map-shell-content');
   let left = 12, right = box.width - 12;
   if (wide.matches) {
-    if (leftPanel.width) left = leftPanel.right - box.left + 12;
-    if (rightPanel.width) {
-      if (isAdjacent()) {
-        left = Math.max(left, rightPanel.right - box.left + 12);
-        right = tools.getBoundingClientRect().right - box.left;
-      }
-      else right = Math.min(rightPanel.left - box.left - 12, tools.getBoundingClientRect().right - box.left);
-    }
+    left = Math.max(left, leftPanel.right - box.left + 12, timelinePanel.right - box.left + 12);
+    right = tools.getBoundingClientRect().right - box.left;
   }
   return {left,right,top:tools.getBoundingClientRect().bottom-box.top+12,bottom:caption.getBoundingClientRect().top-box.top-12};
 }
@@ -91,10 +76,7 @@ function updateMap() {
 function select(id) {
   selected = id;
   for (const [key,pin] of pins) pin.setAttribute('aria-pressed', String(key === id));
-  for (const card of results?.querySelectorAll('[data-item]') || []) {
-    if (card.dataset.item === id) card.setAttribute('aria-current','true'); else card.removeAttribute('aria-current');
-  }
-  if (isAdjacent()) timelineController?.selectEvent(id);
+  timelineController?.selectEvent(id);
   status.textContent = findItem(id)?.name || '合成底图';
 }
 function openPopup(id) {
@@ -115,8 +97,8 @@ function locateSelected() {
 function renderMap() {
   removePopup(); pins.clear();
   const items = mapItems();
-  const path = isAdjacent() ? items.map((item,index) => `${index ? 'L' : 'M'}${item.point.join(' ')}`).join(' ') : 'M18 32 26 47 38 66 50 43 68 24 81 56';
-  const routes = scene.route && !filters.category && !filters.region && items.length > 1 ? [{endpoints:true,evidence:'recorded',path}] : [];
+  const path = items.map((item,index) => `${index ? 'L' : 'M'}${item.point.join(' ')}`).join(' ');
+  const routes = !filters.category && items.length > 1 ? [{endpoints:true,evidence:'recorded',path}] : [];
   // UI-07's published abstract illustration. The sample does not use geographic or personal data.
   const terrain = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="100" fill="#dce7e6"/><path fill="#eef0e7" d="M0 0H100V60L83 69 72 56 65 73 53 68 47 81 35 72 22 84 14 79 0 95Z"/><path fill="none" stroke="white" stroke-width="1.1" d="M0 36 22 37 52 29 74 35 100 24M0 72 22 60 51 56 75 44 100 46M19 0 21 33 34 65M67 0 60 32 69 58 77 73"/></svg>';
   viewport.innerHTML = terrain + `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="示例路径"><g data-camera>${reviewRouteMarkup(routes)}</g></svg>`;
@@ -124,7 +106,7 @@ function renderMap() {
   activateReviewRoutes(viewport,status);
   for (const item of items) {
     const pin = mapMarker(item,false,() => {
-      if (isAdjacent() && item.day !== activeDay) {
+      if (item.day !== activeDay) {
         activeDay = item.day;
         timelineController.selectDay(String(item.day),{notify:false});
       }
@@ -138,14 +120,13 @@ function renderMap() {
 function textElement(tag, className, text) {
   const element = document.createElement(tag); element.className = className; element.textContent = text; return element;
 }
-function createPlaceDetailButton(item, stretched = false) {
+function createPlaceDetailButton(item) {
   const button = textElement('button','ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details','');
   button.type = 'button';
-  if (stretched) button.classList.add('ui-card-action');
   button.setAttribute('aria-label','查看地点详情：'+item.name);
   button.dataset.placeDetail = item.id;
   configureDetailButton(button);
-  button.innerHTML = '<span>'+(isAdjacent() ? '地点' : '详情')+'</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg>';
+  button.innerHTML = '<span>地点</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg>';
   button.addEventListener('click',()=>showDetail(item,button));
   return button;
 }
@@ -164,7 +145,7 @@ function syncDetailButtons() {
   root.querySelectorAll('[data-place-detail]').forEach(configureDetailButton);
 }
 function showDetail(item, trigger) {
-  if (usesDetailColumn() && isAdjacent() && item.day !== activeDay) {
+  if (usesDetailColumn() && item.day !== activeDay) {
     timelineController.selectDay(String(item.day),{move:false});
   }
   drawerTrigger = trigger;
@@ -202,7 +183,6 @@ function closeDetailColumn(restoreFocus = true) {
   }
 }
 function syncDetailLayout() {
-  if (!detailColumn) return;
   if (usesDetailColumn() && detailHeader.parentElement !== detailColumn) {
     const wasOpen = drawer.open;
     if (wasOpen) {
@@ -227,11 +207,6 @@ drawerImage.addEventListener('error',()=>{
   drawerImage.hidden = true;
   drawerPlaceholder.hidden = false;
 });
-detailHeader.querySelector('[data-drawer-parent]')?.addEventListener('click',event=>{
-  event.preventDefault();
-  if (columnOpen()) closeDetailColumn();
-  else drawer.close();
-});
 detailHeader.querySelector('form').addEventListener('submit',event=>{
   if (!columnOpen()) return;
   event.preventDefault();
@@ -252,7 +227,7 @@ drawer.addEventListener('close',()=>{
     return;
   }
   if (locateAfterClose) {
-    if (isAdjacent() && drawerItem.day !== activeDay) timelineController.selectDay(String(drawerItem.day),{move:false});
+    if (drawerItem.day !== activeDay) timelineController.selectDay(String(drawerItem.day),{move:false});
     select(drawerItem.id);
     locateSelected();
   } else if (drawerTrigger?.isConnected) drawerTrigger.focus({preventScroll:true});
@@ -297,39 +272,18 @@ function renderTimeline() {
   timelineController.selectDay(String(activeDay),{move:activeDay !== 0,notify:false});
   timelineRoot.querySelector('.timeline-panel-body').append(photoCredit);
 }
-function renderContent() {
-  if (isAdjacent()) renderTimeline();
-  else renderList();
-}
-function renderList() {
-  results.replaceChildren();
-  const items = visibleItems();
-  root.querySelector('[data-count]').textContent = `共 ${items.length} 条记录`;
-  if (!items.length) results.append(textElement('p','ui-body-description','没有符合筛选条件的地点。'));
-  for (const item of items) {
-    const card = textElement('article','ui-card ui-card--compact-media ui-card--actionable',''); card.dataset.item = item.id;
-    const image = document.createElement('img'); image.className = 'ui-card-image'; image.src = item.image; image.alt = '';
-    const body = textElement('span','ui-card-body',''); const header = textElement('span','ui-card-header','');
-    header.append(textElement('strong','ui-card-title',item.name),textElement('span','ui-card-subtitle',item.localName));
-    const tag = textElement('span','ui-label',item.category); tag.dataset.tone = 'strong';
-    const heading = textElement('div','ui-card-heading','');
-    heading.append(header,createPlaceDetailButton(item,true));
-    body.append(heading,tag); card.append(image,body);
-    results.append(card);
-  }
-}
 function renderFilters() {
   for (const group of root.querySelectorAll('[data-filters]')) {
     const field = group.dataset.filters;
     group.replaceChildren();
-    for (const value of ['',...new Set(scene.items.map(item => item[field]))]) {
+    for (const value of ['',...new Set(tripItems.map(item => item[field]))]) {
       const button = textElement('button','ui-button ui-filter-option',value || '全部'); button.type = 'button';
       button.setAttribute('aria-pressed',String(filters[field] === value));
       button.addEventListener('click',() => {
         filters[field] = value; selected = null; resetCamera(); status.textContent = '合成底图';
         for (const option of group.children) option.setAttribute('aria-pressed',String(option === button));
         if (columnOpen() && !visibleItems().some(item=>item.id === drawerItem.id)) closeDetailColumn(false);
-        renderContent(); renderMap();
+        renderTimeline(); renderMap();
         if (columnOpen()) select(drawerItem.id);
       }); group.append(button);
     }
@@ -360,5 +314,5 @@ tools.addEventListener('click',event => {
 wide.addEventListener('change',respondToWidth);
 const mapResizeObserver = new ResizeObserver(() => {updateMap(); popup?.layout();});
 mapResizeObserver.observe(viewport);
-if (detailColumn) mapResizeObserver.observe(tools);
-respondToWidth(); renderFilters(); renderContent(); renderMap();
+mapResizeObserver.observe(tools);
+respondToWidth(); renderFilters(); renderTimeline(); renderMap();

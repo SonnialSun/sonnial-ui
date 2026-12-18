@@ -1,4 +1,4 @@
-/* Candidate page geometry. Component skins and states come from ui.css and UI-05. */
+/* Map detail template geometry. Component skins and states come from ui.css and UI-05. */
 body { margin: 0; background: var(--ui-canvas); }
 .map-shell { display: grid; gap: var(--ui-space-4); padding: var(--ui-space-4); min-width: 0; }
 .map-shell [hidden] { display: none !important; }
@@ -15,16 +15,12 @@ body { margin: 0; background: var(--ui-canvas); }
 .map-shell-caption { inset: auto var(--ui-space-3) var(--ui-space-3); }
 .map-shell-caption > *:not(:empty) { background: var(--ui-highlight); border-radius: var(--ui-radius-control); padding: var(--ui-space-1) var(--ui-space-2); margin: 0; }
 .map-shell-caption > :empty { display: none; }
-.map-shell-content [data-results] .ui-card { inline-size: 100%; }
 .map-place-drawer [hidden] { display: none !important; }
 .map-detail-photo { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--ui-radius-control); }
 .map-detail-photo.ui-card-image-placeholder { display: grid; }
 .map-place-drawer .ui-dialog-header { align-items: start; }
 body:has(.map-place-drawer[open]) { overflow: hidden; }
 .map-shell-detail .ui-dialog-title:focus { outline: none; }
-.map-shell-content [data-results] .ui-card-header { min-width: 0; }
-.map-shell-content [data-results] .ui-card-heading { align-items: start; }
-.map-shell-content [data-results] .ui-card-title { overflow-wrap: anywhere; }
 .map-shell-timeline, #map-timeline { min-inline-size: 0; }
 .map-shell-timeline .timeline-date-strip { padding-inline: var(--ui-space-3); }
 .map-shell-timeline .timeline-panel-body {
@@ -42,15 +38,23 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
 .map-shell-timeline .timeline-event-node { grid-area: 1/1/3/2; }
 .map-shell-timeline .timeline-event-body { grid-area: 2/2; }
 @media (min-width: 1100px) {
-  .map-shell { --context-width: clamp(230px, 20vw, 280px); --content-width: clamp(320px, 29vw, 420px); --map-left-inset: var(--context-width); --map-right-inset: var(--content-width); position: relative; isolation: isolate; height: 100dvh; grid-template-columns: var(--context-width) minmax(0,1fr) var(--content-width); grid-template-rows: minmax(0,1fr); padding: 0; gap: 0; }
-  .map-shell[data-map-layout=adjacent] { --content-width: clamp(365px, 32vw, 460px); --map-left-inset: calc(var(--context-width) + var(--content-width)); --map-right-inset: 0px; grid-template-columns: var(--context-width) var(--content-width) minmax(0,1fr); }
+  .map-shell {
+    --context-width: clamp(230px, 20vw, 280px);
+    --content-width: clamp(365px, 32vw, 460px);
+    --detail-width: 0px;
+    --map-left-inset: calc(var(--context-width) + var(--content-width));
+    --map-right-inset: var(--detail-width);
+    position: relative; isolation: isolate; height: 100dvh;
+    grid-template-columns: var(--context-width) var(--content-width) minmax(0,1fr) var(--detail-width);
+    grid-template-rows: minmax(0,1fr); padding: 0; gap: 0;
+  }
+  .map-shell:has(> .map-shell-detail:not([hidden])) { --detail-width: clamp(280px, 25vw, 440px); }
   .map-shell:has(> .map-shell-context[hidden]) { --context-width: 0px; }
   .map-shell:has(> .map-shell-content[hidden]) { --content-width: 0px; }
-  .map-shell-map { grid-area: 1/1/2/4; height: auto; min-height: 0; border-radius: 0; }
+  .map-shell-map { grid-area: 1/1/2/-1; height: auto; min-height: 0; border-radius: 0; }
   .map-shell-context, .map-shell-content { grid-row: 1; z-index: 4; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: var(--ui-space-6); border: 0; border-radius: 0; box-shadow: none; background: var(--ui-glass-sidebar); backdrop-filter: blur(14px); }
   .map-shell-context { grid-column: 1; }
-  .map-shell-content { grid-column: 3; }
-  .map-shell[data-map-layout=adjacent] .map-shell-content { grid-column: 2; }
+  .map-shell-content { grid-column: 2; }
   .map-shell-filters { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 0; }
   .map-shell-filters > .ui-panel-header { display: none; }
   .map-shell-filters > .ui-panel-body { margin-block-start: 0; }
@@ -58,31 +62,10 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
   .map-shell-content:has(> [data-timeline]:not([hidden])) { grid-template-rows: minmax(0,1fr); align-content: stretch; overflow: hidden; }
   .map-shell-timeline { display: grid; grid-template-rows: auto minmax(0,1fr); min-block-size: 0; }
   .map-shell-timeline .timeline-panel-body { max-block-size: none; min-block-size: 0; }
-}
 
-/* An independent detail panel shares the map plane with the existing content slots. */
-@media (min-width: 1100px) {
-  .map-shell[data-map-layout=split] {
-    --detail-width: 0px;
-    --map-right-inset: calc(var(--content-width) + var(--detail-width));
-    grid-template-columns: var(--context-width) minmax(0,1fr) var(--detail-width) var(--content-width);
-  }
-  .map-shell[data-map-layout=split]:has(> .map-shell-detail:not([hidden])) {
-    --detail-width: clamp(280px, 25vw, 440px);
-  }
-  .map-shell[data-map-layout=split] .map-shell-map { grid-column: 1 / -1; }
-  .map-shell[data-map-layout=split] .map-shell-content { grid-column: 4; }
-  .map-shell[data-map-layout=adjacent] {
-    --detail-width: 0px;
-    --map-right-inset: var(--detail-width);
-    grid-template-columns: var(--context-width) var(--content-width) minmax(0,1fr) var(--detail-width);
-  }
-  .map-shell[data-map-layout=adjacent]:has(> .map-shell-detail:not([hidden])) {
-    --detail-width: clamp(280px, 25vw, 440px);
-  }
-  .map-shell[data-map-layout=adjacent] .map-shell-map { grid-column: 1 / -1; }
+  /* The third panel expands over the full-width map. */
   .map-shell-detail {
-    grid-column: 3;
+    grid-column: 4;
     grid-row: 1;
     z-index: 4;
     display: grid;
@@ -91,16 +74,11 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
     overflow: hidden;
     padding: 0;
     border: none;
-    border-inline-end: 1px solid var(--ui-line);
+    border-inline-start: 1px solid var(--ui-line);
     border-radius: 0;
     box-shadow: none;
     background: var(--ui-glass-sidebar);
     backdrop-filter: blur(14px);
-  }
-  .map-shell[data-map-layout=adjacent] .map-shell-detail {
-    grid-column: 4;
-    border-inline-start: 1px solid var(--ui-line);
-    border-inline-end: none;
   }
   .map-shell-detail .ui-dialog-header {
     align-items: start;
@@ -111,8 +89,8 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
   .map-shell-detail .ui-dialog-body { min-width: 0; overscroll-behavior: contain; }
 }
 @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
-  .map-shell:has(> .map-shell-detail) { transition: grid-template-columns 220ms ease; }
-  .map-shell:has(> .map-shell-detail) :is(.map-shell-tools, .map-shell-caption) { transition: inset-inline-end 220ms ease; }
+  .map-shell { transition: grid-template-columns 220ms ease; }
+  .map-shell :is(.map-shell-tools, .map-shell-caption) { transition: inset-inline-end 220ms ease; }
 }
 
 /* A separate location panel does not expand the text inside its timeline card. */

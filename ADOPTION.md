@@ -83,4 +83,4 @@ const jump = mountUiDateJump(strip, list, days.map(day => ({
 })), updateDayMap);
 ```
 
-`section` 指向列表内对应日期的 DOM 节点。首日默认选中，首次地图渲染由宿主完成。点按、方向键、Home、End 和跨日滚动都通过同一个回调传递日期 ID。滚动只更新选中项和关联内容，不抢焦点、不改变页面地址。日期条自动横向跟随。地图反向定位调用 `jump.select(index, {notify:false})`，避免重复通知。销毁时先调用 `jump.destroy()` 再移除日期条和列表。参见 [时间轴](timeline.html) 和 [地图详情左侧双列模板](map-timeline-detail.html)。
+`section` 指向列表内对应日期的 DOM 节点。首日默认选中，首次地图渲染由宿主完成。点按、方向键、Home、End 和跨日滚动都通过同一个回调传递日期 ID。滚动只更新选中项和关联内容，不抢焦点、不改变页面地址。日期条自动横向跟随。地图反向定位调用 `jump.select(index, {notify:false})`，避免重复通知。销毁时先调用 `jump.destroy()` 再移除日期条和列表。参见 [时间轴](timeline.html) 和 [地图详情模板](map-timeline-detail.html)。
