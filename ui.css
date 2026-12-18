@@ -814,6 +814,7 @@
     border-radius: var(--ui-radius-label);
   }
   .ui-button--text[aria-pressed="true"] {
+    border-radius: 0;
     border-block-end: 1px solid var(--ui-text);
     padding-block-end: calc(var(--ui-inline-button-padding-block) - 1px);
   }

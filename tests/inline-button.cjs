@@ -17,7 +17,7 @@ async function audit(page,id) {
       const selected=button.getAttribute('aria-pressed')==='true';
       return {name:button.getAttribute('aria-label')||button.textContent.trim(),selected,
         padding:[style.paddingLeft,style.paddingRight],border:[style.borderTopWidth,style.borderRightWidth,style.borderBottomWidth,style.borderLeftWidth],
-        color:style.color,background:style.backgroundColor,shadow:style.boxShadow,line:style.lineHeight,
+        color:style.color,background:style.backgroundColor,shadow:style.boxShadow,line:style.lineHeight,radius:style.borderRadius,
         start:start-box.left,margin:[style.marginLeft,style.marginRight],height:box.height};
     });
     const groups = [...document.querySelectorAll('.ui-inline-actions,.ui-card-actions')].filter(visible).map(group=>{
@@ -39,7 +39,7 @@ async function audit(page,id) {
     assert.equal(row.shadow,'none',JSON.stringify(row));
     assert.equal(row.line,'20px',JSON.stringify(row));
     assert(Math.abs(row.start)<0.6 && row.margin.every(value=>value==='0px') && row.height>=24,JSON.stringify(row));
-    if(row.selected) assert.equal(row.color,'rgb(23, 24, 26)',JSON.stringify(row));
+    if(row.selected) {assert.equal(row.radius,'0px',JSON.stringify(row));assert.equal(row.color,'rgb(23, 24, 26)',JSON.stringify(row));}
   }
   for(const group of report.groups) {
     assert.deepEqual(group.margin,['0px','0px'],JSON.stringify(group));
