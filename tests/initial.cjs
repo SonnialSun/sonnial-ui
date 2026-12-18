@@ -10,10 +10,11 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  await p.goto('practice-settings.html',{waitUntil:'commit'});
  await p.tap('[data-section='+key+']');
  assert.equal(await p.innerText('#counter'),'');
+ await p.tap('#settingsButton');
  resume();
  await p.waitForLoadState();
  assert.equal(await p.innerText('#counter'),'1 / '+count);
- await p.tap('#settingsButton');
+ assert(await p.isVisible('#practiceSettings'));
  assert(await p.locator('#scopeChoices [value='+key+'-all]').isChecked());
  console.log(engine.name(),key,count,'early tap preserved');
  }

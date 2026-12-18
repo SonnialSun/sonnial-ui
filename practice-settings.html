@@ -7,6 +7,23 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="ui.css?v=map-layout-2">
 <link rel="stylesheet" href="practice.css">
+<script>
+  // Hold an early settings tap until the deferred scripts have populated the dialog.
+  (() => {
+    let pending;
+    function rememberSettings(event) {
+      const trigger = event.target.closest('[data-ui-dialog]');
+      if (!trigger) return;
+      event.stopPropagation();
+      pending = trigger;
+    }
+    document.addEventListener('click', rememberSettings, true);
+    document.addEventListener('DOMContentLoaded', () => {
+      document.removeEventListener('click', rememberSettings, true);
+      pending?.click();
+    }, {once:true});
+  })();
+</script>
 <script defer src="ui-dialog.js"></script>
 <script defer src="ui-card-stack.js"></script>
 <script defer src="ui-range.js"></script>
