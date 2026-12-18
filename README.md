@@ -36,7 +36,7 @@
 
 ### 地图页面布局
 
-[地图布局规范](layout.html#map-layout) 给出左右浮层和左侧双列两种形式，共用 `assets/map-timeline/map-shell.css` 的页面壳。默认 `data-map-layout="split"`，左右为可选内容槽；`data-map-layout="adjacent"` 将第二个内容槽放到左侧第一列之后，地图工具根据浮层宽度移入右侧净区。两种形式在 1100 px 以下回到同一个纵向单列。页面标题上方使用面包屑，宽屏筛选按一级标题分组，窄屏可通过已有 `ui-panel-toggle` 收起整组；时间轴示例调用 `mountTimeline` 和标准事件卡。`map-shell.js` 中合成场景、日期和示意地图相机属于目录实例，产品提供自己的数据和地图 SDK 适配器。
+[地图布局规范](layout.html#map-layout) 给出左右浮层和左侧双列两个独立页面模板，共用 `assets/map-timeline/map-shell.css` 的页面壳。`map-detail.html` 使用 `data-map-layout="split"`，左右为可选内容槽；`map-timeline-detail.html` 使用 `data-map-layout="adjacent"`，第二个内容槽放到左侧第一列之后，地图工具根据浮层宽度移入右侧净区。两种形式在 1100 px 以下回到同一个纵向单列。页面标题上方使用面包屑，筛选按实际场景及一级标题分组，窄屏可通过已有 `ui-panel-toggle` 收起整组。时间轴从日期选择条开始，事件滚动区隐藏滚动条、两侧保留 12 px，复用 `mountTimeline` 和标准事件卡。`map-shell.js` 中合成场景、日期和示意地图相机属于目录实例，产品提供自己的数据和地图 SDK 适配器。
 
 ## 目录与页面模板
 
