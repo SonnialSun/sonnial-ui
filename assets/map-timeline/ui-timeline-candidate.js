@@ -79,10 +79,13 @@ function mountTimeline(root, {days = [], undated, emptyText, renderEvent, onDate
       title.append(' · 第' + ordinal(index+1) + '天');
       const header = document.createElement('header');
       header.className = 'timeline-day-header';
+      const dayNode = document.createElement('span');
+      dayNode.className = 'timeline-day-node';
+      dayNode.setAttribute('aria-hidden','true');
       const range = document.createElement('p');
       range.className = 'ui-body-description timeline-day-range';
       range.textContent = clockText(group);
-      header.append(title, range);
+      header.append(dayNode, title, range);
       section.append(header);
     } else section.append(title);
     if (!group.date && group.dateStatus) section.append(createScheduleDate(group.dateStatus));
@@ -127,11 +130,11 @@ function mountTimeline(root, {days = [], undated, emptyText, renderEvent, onDate
   if (undated) body.append(dateSection(undated));
   if (!days.length && !undated) body.append(placeholder(emptyText));
   root.append(body);
-  // A single continuous rail connects actual dated event centers regardless of
-  // day headings, empty groups, or card heights. Undated events remain separate.
+  // Connect the day headings and dated events on the same continuous rail,
+  // including dates without events. Undated events remain separate.
   function updateRail() {
     if (!body.isConnected) return;
-    const dated = [...body.querySelectorAll('[data-dated] .timeline-event-node')];
+    const dated = [...body.querySelectorAll('[data-dated] :is(.timeline-day-node, .timeline-event-node)')];
     const nodes = dated.length ? dated : [...body.querySelectorAll('.timeline-event-node')];
     rail.hidden = nodes.length < 2;
     if (nodes.length < 2) return;

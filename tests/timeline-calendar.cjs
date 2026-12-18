@@ -16,13 +16,16 @@ async function waitHints(page, expected) {
 async function verifyDates(page) {
   const result = await page.locator('.ui-date-jump .ui-choice').evaluateAll(choices=>choices.map(choice=>{
     const date = choice.querySelector('time');
-    return {date:date.dateTime,day:date.textContent,weekday:choice.querySelector('.ui-choice-caption').textContent,
+    const caption=choice.querySelector('.ui-choice-caption');
+    return {date:date.dateTime,day:date.textContent,weekday:caption.textContent,
+      gap:caption.getBoundingClientRect().top-date.getBoundingClientRect().bottom,
       label:choice.querySelector('input').getAttribute('aria-label')};
   }));
   for(const entry of result) {
     assert.equal(entry.day,String(Number(entry.date.slice(8))));
     assert.equal(entry.weekday,weekdays[new Date(entry.date+'T00:00:00Z').getUTCDay()]);
     assert.equal(entry.label,entry.date+' '+entry.weekday);
+    assert(Math.abs(entry.gap)<0.5,JSON.stringify(entry));
   }
   const sections = await page.locator('.timeline-day[data-dated]').evaluateAll(days=>days.map(day=>({
     date:day.querySelector('h3 time').textContent, title:day.querySelector('h3').textContent,
@@ -45,11 +48,15 @@ async function verifyRail(page) {
   const report = await page.locator('.timeline-panel-body').evaluate(body=>{
     const rail=body.querySelector('.timeline-rail');
     const rect=rail.getBoundingClientRect();
-    const nodes=[...body.querySelectorAll('[data-dated] .timeline-event-node')];
+    const nodes=[...body.querySelectorAll('[data-dated] :is(.timeline-day-node, .timeline-event-node)')];
     const centers=nodes.map(node=>{
       const r=node.getBoundingClientRect(), style=getComputedStyle(node,'::before');
+      const isDay=node.classList.contains('timeline-day-node');
+      const heading=isDay?node.parentElement.querySelector('h3').getBoundingClientRect():null;
       return {x:r.left+parseFloat(style.left)+parseFloat(style.width)/2,
-        y:r.top+parseFloat(style.top)+parseFloat(style.height)/2,day:node.closest('.timeline-day').id};
+        y:r.top+parseFloat(style.top)+parseFloat(style.height)/2,day:node.closest('.timeline-day').id,
+        isDay,headingCenter:heading?heading.top+heading.height/2:null,diameter:parseFloat(style.width)};
+
     });
     const left=body.getBoundingClientRect().left+body.clientLeft+parseFloat(getComputedStyle(body).paddingLeft);
     const headers=[...body.querySelectorAll('.timeline-day-header')].map(header=>({
@@ -80,14 +87,17 @@ async function verifyRail(page) {
       assert(Math.abs(row.gap-4)<0.5,JSON.stringify(row));
     }
   }
+  assert.equal(report.centers.filter(c=>c.isDay).length,report.headers.length);
   for(const c of report.centers) {
+    assert.equal(c.diameter,c.isDay?8:6);
+    if(c.isDay) assert(Math.abs(c.y-c.headingCenter)<1,JSON.stringify(c));
     assert(Math.abs(c.x-report.rail.x)<1);
     assert(c.y>=report.rail.top-1 && c.y<=report.rail.bottom+1);
   }
   assert(Math.abs(report.rail.top-report.centers[0].y)<1);
   assert(Math.abs(report.rail.bottom-report.centers.at(-1).y)<1);
   assert(report.centers.some((c,i)=>i>0&&c.day!==report.centers[i-1].day));
-  return report.centers.length;
+  return report.centers.filter(c=>!c.isDay).length;
 }
 async function verify(engine,width) {
   const browser=await engine.launch();

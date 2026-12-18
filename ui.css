@@ -218,7 +218,7 @@
   .ui-date-jump::-webkit-scrollbar { display: none; }
   .ui-date-jump > .ui-choice { flex: none; min-inline-size: 3rem; }
   .ui-date-jump .ui-choice > span {
-    gap: var(--ui-space-1);
+    gap: 0;
     padding: var(--ui-space-2);
     line-height: 1.25;
     white-space: nowrap;
