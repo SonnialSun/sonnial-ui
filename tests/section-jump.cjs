@@ -47,6 +47,14 @@ async function check(engine, width) {
         assert.equal(result.height,44,context);
         assert.equal(result.overflow,false,context);
       }
+      for (const [action, index] of [['goBack', 3], ['goForward', 0]]) {
+        await page[action]();
+        await page.waitForFunction(id => document.querySelector('.ui-section-jump :checked').value === id,
+          ids[index], {timeout: 3000});
+        const gap = await group.evaluate(nav =>
+          document.getElementById(location.hash.slice(1)).getBoundingClientRect().top - nav.getBoundingClientRect().bottom);
+        assert.ok(Math.abs(gap - (mobile ? 16 : 32)) <= 1.5, name + ' ' + action + ' ' + gap);
+      }
       console.log(engine.name(),width,name,'OK');
     }
     assert.deepEqual(errors,[]);

@@ -48,5 +48,16 @@ for (const group of document.querySelectorAll('.ui-section-jump')) {
   for (const target of [body, window]) {
     target.addEventListener('scroll', syncSection, {passive:true});
   }
+  // History can restore the document without moving the desktop's nested scroller.
+  window.addEventListener('hashchange', () => {
+    if (!desktop.matches) return;
+    const target = location.hash
+      ? sections.find(section => '#' + encodeURIComponent(section.id) === location.hash)
+      : sections[0];
+    if (target) {
+      target.scrollIntoView({block: 'start'});
+      syncSection();
+    }
+  });
   window.addEventListener('pageshow', syncSection);
 }
