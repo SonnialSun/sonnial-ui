@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>页面模板 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=section-jump">
+  <link rel="stylesheet" href="ui.css?v=footer-cards">
   <link rel="stylesheet" href="catalog.css?v=timeline-split">
   <script src="catalog.js?v=timeline-split" defer></script>
   <script src="ui-section-jump.js?v=timeline-split" defer></script>
@@ -21,49 +21,67 @@
       <div class="ui-stack">
         <div class="ui-page-heading">
           <h1 class="ui-page-title">全部模板</h1>
-          <p class="ui-page-subtitle">选择模板，在独立页面体验完整交互。</p>
+          <p class="ui-page-subtitle">选择模板，在新标签页体验完整交互。</p>
         </div>
         <div class="ui-section-jump" role="radiogroup" aria-label="跳转到全部模板分组">
-          <label class="ui-choice"><input type="radio" name="section" value="template-list" checked><span>列表</span></label>
-          <label class="ui-choice"><input type="radio" name="section" value="template-maps"><span>地图</span></label>
-          <label class="ui-choice"><input type="radio" name="section" value="template-study"><span>练习</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="template-list" checked><span>页面布局</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="template-examples"><span>联动示例</span></label>
         </div>
       </div>
     </header>
     <div class="ui-page-body">
   <div class="catalog-content ui-flow">
   <section class="ui-section" aria-labelledby="template-list">
-    <h2 class="ui-section-title" id="template-list">列表与检索</h2>
-    <ul class="results ui-grid ui-section-content">
-      <li class="ui-panel">
-        <h3 class="ui-panel-title">记录列表</h3>
-        <p class="ui-subsection-content ui-body-description">适用于搜索、结果列表和按需展开的历史详情。</p>
-        <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="record-list.html" target="_blank" rel="noopener" aria-label="在新标签页打开：记录列表"><span>在新标签页打开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-right"/></svg></a>
+    <h2 class="ui-section-title" id="template-list">页面布局</h2>
+    <ul class="results ui-card-grid ui-section-content">
+      <li class="ui-card ui-card--with-footer" id="template-records">
+        <div class="ui-card-body">
+          <div class="ui-card-header"><h3 class="ui-card-title">记录列表</h3></div>
+          <p class="ui-card-copy">搜索记录，展开历史详情。</p>
+        </div>
+        <div class="ui-card-footer">
+          <div class="ui-inline-actions">
+            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="record-list.html" target="_blank" rel="noopener" aria-label="在新标签页打开：记录列表"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+          </div>
+        </div>
+      </li>
+      <li class="ui-card ui-card--with-footer" id="template-maps">
+        <div class="ui-card-body">
+          <div class="ui-card-header"><h3 class="ui-card-title">地图详情</h3></div>
+          <p class="ui-card-copy">筛选和时间轴并列显示在地图左侧。选择地点后，右侧展开详情，仍可操作地图、切换日期和查看其他地点。</p>
+        </div>
+        <div class="ui-card-footer">
+          <div class="ui-inline-actions">
+            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="map-timeline-detail.html" target="_blank" rel="noopener" aria-label="在新标签页打开：地图详情"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+          </div>
+        </div>
+      </li>
+      <li class="ui-card ui-card--with-footer" id="template-study">
+        <div class="ui-card-body">
+          <div class="ui-card-header"><h3 class="ui-card-title">日语练习</h3></div>
+          <p class="ui-card-copy">翻动练习卡、播放发音，并在设置中调整练习内容。</p>
+        </div>
+        <div class="ui-card-footer">
+          <div class="ui-inline-actions">
+            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="practice-settings.html" target="_blank" rel="noopener" aria-label="在新标签页打开：日语练习"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+          </div>
+        </div>
       </li>
     </ul>
   </section>
-  <section class="ui-section" aria-labelledby="template-maps">
-    <h2 class="ui-section-title" id="template-maps">地图与联动</h2>
-    <ul class="results ui-grid ui-section-content">
-      <li class="ui-panel">
-        <h3 class="ui-panel-title">地图详情</h3>
-        <p class="ui-subsection-content ui-body-description">左侧双列筛选与内容，地图满幅铺底。地点详情从地图右侧向内展开第三列。</p>
-        <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="map-timeline-detail.html" target="_blank" rel="noopener" aria-label="在新标签页打开：地图详情"><span>在新标签页打开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
-      </li>
-      <li class="ui-panel">
-        <h3 class="ui-panel-title">日期切换与地图联动</h3>
-        <p class="ui-subsection-content ui-body-description">切换日期或滚动时间轴，查看当天的地点和路线。选择事件可定位到地图。</p>
-        <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="timeline-map.html" target="_blank" rel="noopener" aria-label="在新标签页打开：日期切换与地图联动"><span>在新标签页打开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
-      </li>
-    </ul>
-  </section>
-  <section class="ui-section" aria-labelledby="template-study">
-    <h2 class="ui-section-title" id="template-study">练习与设置</h2>
-    <ul class="results ui-grid ui-section-content">
-      <li class="ui-panel">
-        <h3 class="ui-panel-title">日语练习</h3>
-        <p class="ui-subsection-content ui-body-description">以日语练习为原型，展示堆叠练习卡、发音和响应式设置。</p>
-        <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="practice-settings.html" target="_blank" rel="noopener" aria-label="在新标签页打开：日语练习"><span>在新标签页打开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-right"/></svg></a>
+  <section class="ui-section" aria-labelledby="template-examples">
+    <h2 class="ui-section-title" id="template-examples">联动示例</h2>
+    <ul class="results ui-card-grid ui-section-content">
+      <li class="ui-card ui-card--with-footer" id="template-linkage">
+        <div class="ui-card-body">
+          <div class="ui-card-header"><h3 class="ui-card-title">日期切换与地图联动</h3></div>
+          <p class="ui-card-copy">切换日期或滚动时间轴，查看当天地点和路线。选择行程事件可定位到地图。</p>
+        </div>
+        <div class="ui-card-footer">
+          <div class="ui-inline-actions">
+            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="timeline-map.html" target="_blank" rel="noopener" aria-label="在新标签页打开：日期切换与地图联动"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+          </div>
+        </div>
       </li>
     </ul>
   </section>

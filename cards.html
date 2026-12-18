@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卡片 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=section-jump">
+  <link rel="stylesheet" href="ui.css?v=footer-cards">
   <link rel="stylesheet" href="catalog.css?v=timeline-split">
   <script src="ui-card-stack.js?v=kana-demos" defer></script>
   <script src="catalog.js?v=timeline-split" defer></script>
@@ -51,6 +51,47 @@
               <span class="ui-card-copy" id="selected-card-copy">按时间浏览已保存的记录。</span>
             </span>
           </button>
+        </div>
+      </div>
+    </div>
+    <div class="ui-subsection" id="footer-cards">
+      <h3 class="ui-subsection-title">带底部操作的文本卡片</h3>
+      <div class="ui-subsection-content ui-stack">
+        <p class="ui-body-description ui-reading">同一行内的文案可长可短。标题、正文和操作文字左对齐，底部操作保持在同一高度。手机单列按内容自然展开。</p>
+        <div class="ui-card-grid">
+          <article class="ui-card ui-card--with-footer" id="demo-template-records">
+            <div class="ui-card-body">
+              <div class="ui-card-header"><h4 class="ui-card-title">记录列表</h4></div>
+              <p class="ui-card-copy">搜索记录，展开历史详情。</p>
+            </div>
+            <div class="ui-card-footer">
+              <div class="ui-inline-actions">
+                <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="record-list.html" target="_blank" rel="noopener" aria-label="在新标签页打开：记录列表"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="ui-card ui-card--with-footer" id="demo-template-maps">
+            <div class="ui-card-body">
+              <div class="ui-card-header"><h4 class="ui-card-title">地图详情</h4></div>
+              <p class="ui-card-copy">筛选和时间轴并列显示在地图左侧。选择地点后，右侧展开详情，仍可操作地图、切换日期和查看其他地点。</p>
+            </div>
+            <div class="ui-card-footer">
+              <div class="ui-inline-actions">
+                <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="map-timeline-detail.html" target="_blank" rel="noopener" aria-label="在新标签页打开：地图详情"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="ui-card ui-card--with-footer" id="demo-template-study">
+            <div class="ui-card-body">
+              <div class="ui-card-header"><h4 class="ui-card-title">日语练习</h4></div>
+              <p class="ui-card-copy">翻动练习卡、播放发音，并在设置中调整练习内容。</p>
+            </div>
+            <div class="ui-card-footer">
+              <div class="ui-inline-actions">
+                <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="practice-settings.html" target="_blank" rel="noopener" aria-label="在新标签页打开：日语练习"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </div>

@@ -57,7 +57,7 @@ async function verifyLayout() {
             grid.querySelector('[data-stack-demo]') ? 'stack' : 'default',
         };
       }));
-      assert.equal(grids.length, 9, '所有卡片集合使用公共网格');
+      assert.equal(grids.length, 10, '所有卡片集合使用公共网格');
       assert.equal(grids.filter(grid => grid.layout === 'waterfall').length, 1);
       assert.equal(grids.filter(grid => grid.layout === 'stack').length, 1);
       for (const grid of grids) {

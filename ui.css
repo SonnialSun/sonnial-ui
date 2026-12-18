@@ -702,6 +702,13 @@
     column-gap: var(--ui-space-3);
   }
   .ui-card-footer { align-items: end; }
+  /* Keep the action row at the bottom of each stretched grid item. */
+  .ui-card--with-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-3);
+  }
+  .ui-card--with-footer > .ui-card-footer { margin-block-start: auto; }
   /* Align visible content, including the leading glyph's optical whitespace. */
   .ui-inline-actions, .ui-card-media-layout .ui-card-actions {
     margin-inline-start: calc(-1 * (var(--ui-inline-button-padding-inline) + var(--ui-inline-actions-optical-inset, 0px)));

@@ -91,7 +91,13 @@ async function verify(engine, width) {
           const value = await card.inputValue();
           await click(card.locator('..'));
           await page.waitForURL('**#' + value);
-          await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+          // WebKit may update the fragment before the scroll has settled.
+          await page.waitForFunction(gap=>{
+            const target = document.getElementById(location.hash.slice(1));
+            const heading = target.matches('h2') ? target : target.querySelector('h2');
+            const nav = document.querySelector('.ui-section-jump');
+            return Math.abs(heading.getBoundingClientRect().top-nav.getBoundingClientRect().bottom-gap)<1.5;
+          }, mobile ? 16 : 32, {timeout:2000});
           const result = await page.evaluate(() => {
             const rect = el=>el.getBoundingClientRect();
             const target = document.getElementById(location.hash.slice(1));
@@ -124,7 +130,7 @@ async function verify(engine, width) {
       }
       console.log(id,name,pages.length,'pages OK');
     }
-    assert.equal(count,41);
+    assert.equal(count,40);
     if (mobile) {
       await page.goto('cards.html#trip-cards');
       await click(back);
