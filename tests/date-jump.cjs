@@ -55,13 +55,13 @@ async function check(engine,width) {
       assert.equal(snapshot.title,await days.nth(index).locator('h3 time').innerText());
       assert.equal(new URL(page.url()).hash,'');
     }
-    for (const name of ['timeline-map','map-timeline-detail']) {
+    for (const name of ['timeline','map-timeline-detail']) {
       await page.goto(name+'.html',{timeout:50000});
       await radios.first().waitFor();
-      const template = name !== 'timeline-map';
-      const first = template?['西港站','松林观察台','湖畔旅馆']:['west-airport'];
-      const second = template?['山谷入口','湖畔步道','东岸旅馆']:['east-airport'];
-      const third = template?['河岸平台','东湾公园','东港站']:['bay-park','north-lodging'];
+      const template = name === 'map-timeline-detail';
+      const first = template?['西港站','松林观察台','湖畔旅馆']:[];
+      const second = template?['山谷入口','湖畔步道','东岸旅馆']:[];
+      const third = template?['河岸平台','东湾公园','东港站']:[];
       await checkDay(0,first);
       await body.evaluate(el=>el.scrollIntoView({block:'center'}));
       const initialY = await page.evaluate(()=>window.scrollY);
@@ -98,7 +98,7 @@ async function check(engine,width) {
         await body.evaluate(el=>el.scrollTop=el.scrollHeight);
         await checkDay(8,[]);
         await body.evaluate(el=>el.scrollTop=0);
-        await checkDay(0,['north-lodging']);
+        await checkDay(0,[]);
         for(const value of ['pending','empty']) {
           await page.selectOption('#timeline-scene',value);
           assert.equal(await strip.count(),0);

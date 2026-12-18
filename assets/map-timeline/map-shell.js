@@ -8,6 +8,7 @@ function sampleItems(names, categories, description, pinTypes = []) {
     region: points[index][1] <= 45 ? '北区' : points[index][0] >= 65 ? '东区' : '南区',
     day: Math.floor(index / 3), time: ['09:00','12:30','16:00'][index % 3]}));
 }
+const dates = ['2027-04-09','2027-04-10','2027-04-11'];
 const tripItems = sampleItems(['西港站','松林观察台','湖畔旅馆','山谷入口','湖畔步道','东岸旅馆','河岸平台','东湾公园','东港站'],
   ['交通','景点','住宿','景点','景点','住宿','活动','景点','交通'], '已完成的示例行程记录。',
   ['transport','sight','lodging','sight','sight','lodging','place','sight','transport']).map(item =>
@@ -97,6 +98,8 @@ function locateSelected() {
 function renderMap() {
   removePopup(); pins.clear();
   const items = mapItems();
+  const range = scope === 'day' ? dates[activeDay].slice(5).replace('-', '/') : '全行程';
+  status.textContent = range + ' · ' + items.length + ' 个地点';
   const path = items.map((item,index) => `${index ? 'L' : 'M'}${item.point.join(' ')}`).join(' ');
   const routes = !filters.category && items.length > 1 ? [{endpoints:true,evidence:'recorded',path}] : [];
   // UI-07's published abstract illustration. The sample does not use geographic or personal data.
@@ -109,6 +112,13 @@ function renderMap() {
       if (item.day !== activeDay) {
         activeDay = item.day;
         timelineController.selectDay(String(item.day),{notify:false});
+      }
+      const row = timelineRoot.querySelector('[data-event="' + item.id + '"]');
+      if (row) {
+        const body = timelineRoot.querySelector('.timeline-panel-body');
+        const bounds = body.getBoundingClientRect();
+        const box = row.getBoundingClientRect();
+        if (box.top < bounds.top || box.bottom > bounds.bottom) body.scrollTop += box.top - bounds.top - 4;
       }
       if (columnOpen()) showDetail(item,pin);
       else {select(item.id); openPopup(item.id);}
@@ -246,7 +256,6 @@ root.addEventListener('keydown',event=>{
 });
 function renderTimeline() {
   const items = visibleItems();
-  const dates = ['2027-04-09','2027-04-10','2027-04-11'];
   timelineController?.destroy();
   timelineRoot.replaceChildren();
   const days = dates.map((date,index) => ({id:String(index), date, shortLabel:date.slice(5).replace('-','/'), dayLabel:`第 ${index+1} 天`,
@@ -259,7 +268,7 @@ function renderTimeline() {
     },
     onDateChange(id) {
       if (columnOpen() && drawerItem.day !== Number(id)) closeDetailColumn(false);
-      activeDay = Number(id); selected = null; resetCamera(); status.textContent = '合成底图'; renderMap();
+      activeDay = Number(id); selected = null; resetCamera(); renderMap();
     },
     onEventSelect(item) {
       if (columnOpen() && drawerItem.id !== item.id) {
@@ -280,7 +289,7 @@ function renderFilters() {
       const button = textElement('button','ui-button ui-filter-option',value || '全部'); button.type = 'button';
       button.setAttribute('aria-pressed',String(filters[field] === value));
       button.addEventListener('click',() => {
-        filters[field] = value; selected = null; resetCamera(); status.textContent = '合成底图';
+        filters[field] = value; selected = null; resetCamera();
         for (const option of group.children) option.setAttribute('aria-pressed',String(option === button));
         if (columnOpen() && !visibleItems().some(item=>item.id === drawerItem.id)) closeDetailColumn(false);
         renderTimeline(); renderMap();
@@ -290,7 +299,7 @@ function renderFilters() {
   }
 }
 function switchScope(value) {
-  scope = value; selected = null; resetCamera(); status.textContent = '合成底图';
+  scope = value; selected = null; resetCamera();
   for (const button of root.querySelectorAll('[data-scope]')) button.setAttribute('aria-pressed',String(button.dataset.scope === value));
   timelineController.selectEvent(null); renderMap();
   if (columnOpen()) select(drawerItem.id);

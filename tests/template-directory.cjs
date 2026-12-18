@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const {chromium, webkit} = require('playwright');
 const baseURL = process.env.UI_TEST_URL || 'http://127.0.0.1:8000/';
-const examples=['record-list','map-timeline-detail','practice-settings','timeline-map'];
+const examples=['record-list','map-timeline-detail','practice-settings'];
 async function verify(engine,width,preview=false) {
   const mobile=width<800;
   const browser=await engine.launch();
@@ -41,7 +41,7 @@ async function verify(engine,width,preview=false) {
       for (const method of ['arrow','history']){
         await link.evaluate(el=>el.scrollIntoView({block:'center'}));
         const y=await surface.evaluate(()=>window.scrollY);
-        if(i===3)assert(y>0);
+        if(i===2 && width===320)assert(y>0);
         await click(link);
         await surface.waitForURL(url);
         const back=surface.getByRole('link',{name:'返回页面模板'});
@@ -53,8 +53,12 @@ async function verify(engine,width,preview=false) {
         assert(await surface.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         if(method==='arrow') await snap(name);
         if(i===0 && method==='history') {
-          await surface.locator('.ui-page-menu-select').selectOption({label:'归档列表'});
+          await click(surface.locator('a[href="#archive"]'));
           await surface.waitForURL(url+'#archive');
+          await surface.locator('#archive-query').fill('随访');
+          assert.equal(await surface.locator('#archive-count').textContent(),'共 1 条记录');
+          await click(surface.getByRole('link',{name:'返回个人记录'}));
+          await surface.waitForURL(url);
         }
         if(method==='arrow')await click(back);
         else if(preview)await page.evaluate(()=>history.back());
@@ -62,7 +66,7 @@ async function verify(engine,width,preview=false) {
         await surface.waitForURL(new URL('templates.html',baseURL).href);
         await surface.waitForFunction(y=>Math.abs(scrollY-y)<2,y);
         assert(await surface.locator('.catalog-primary').isVisible());
-        if(i===3 && method==='arrow')await snap('returned');
+        if(i===2 && method==='arrow')await snap('returned');
         console.log(id,name,method,'restored',y);
       }
     }

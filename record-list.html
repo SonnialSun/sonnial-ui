@@ -1,22 +1,32 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>资料档案 · 个人记录</title>
-<link rel="stylesheet" href="ui.css?v=map-layout-2"><link rel="stylesheet" href="catalog.css?v=directory"><script src="catalog.js?v=directory" defer></script>
+<link rel="stylesheet" href="ui.css?v=map-layout-2"><link rel="stylesheet" href="catalog.css?v=records"><script src="record-list.js" defer></script>
 <script src="template-navigation.js" defer></script>
 </head>
 <body class="shared-ui" data-template-page>
 <div class="ui-page-shell record-template">
-<aside class="ui-page-sidebar"><header class="ui-page-heading"><span class="ui-site-name">个人记录</span></header>
-<nav class="ui-page-menu" aria-label="资料档案"><a class="ui-menu-item" href="#overview">概览</a><a class="ui-menu-item" href="#archive">归档列表</a></nav></aside>
-<main class="ui-page-content"><header class="ui-page-heading"><h1 class="ui-page-title">资料档案</h1><p class="ui-page-subtitle">浏览和筛选已归档资料。</p></header>
-<div class="ui-page-body ui-flow">
-<section class="ui-section" id="overview"><h2 class="ui-section-title">概览</h2><div class="ui-section-content"><div class="ui-grid">
+<aside class="ui-page-sidebar">
+  <p class="ui-menu-group-label">个人记录</p>
+  <nav class="ui-page-menu ui-menu-items" aria-label="个人记录">
+    <a class="ui-menu-item" href="#overview"><span class="ui-menu-item-label"><span class="ui-menu-item-head">概览</span></span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+    <a class="ui-menu-item" href="#archive"><span class="ui-menu-item-label"><span class="ui-menu-item-head">归档列表</span></span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+  </nav>
+</aside>
+<main class="ui-page-content">
+<header class="ui-page-heading" id="records-home"><h1 class="ui-page-title">个人记录</h1><p class="ui-page-subtitle">查看记录概览，或筛选已归档资料。</p></header>
+<header class="ui-page-heading" id="records-heading">
+  <a class="ui-button ui-icon-button ui-icon-button--bare" href="record-list.html" aria-label="返回个人记录"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#arrow-left"/></svg></a>
+  <h1 class="ui-page-title" tabindex="-1"></h1><p class="ui-page-subtitle"></p>
+</header>
+<div class="ui-page-body">
+<div class="ui-grid" id="overview">
 <article class="ui-panel ui-stack"><h3 class="ui-panel-title">年度检查记录</h3><p class="ui-body-description">合成记录 · 2026 年 12 月</p><dl class="ui-definition"><dt>状态</dt><dd><span class="ui-label">已归档</span></dd><dt>记录数</dt><dd>3 条</dd></dl></article>
-<article class="ui-panel ui-stack"><h3 class="ui-panel-title">随访摘要</h3><p class="ui-body-description">合成记录 · 2026 年 11 月</p><dl class="ui-definition"><dt>状态</dt><dd><span class="ui-label" data-tone="warning">待核对</span></dd><dt>记录数</dt><dd>2 条</dd></dl></article></div></div></section>
-<section class="ui-section" id="archive"><h2 class="ui-section-title">归档列表</h2><div class="ui-section-content ui-stack">
+<article class="ui-panel ui-stack"><h3 class="ui-panel-title">随访摘要</h3><p class="ui-body-description">合成记录 · 2026 年 11 月</p><dl class="ui-definition"><dt>状态</dt><dd><span class="ui-label" data-tone="warning">待核对</span></dd><dt>记录数</dt><dd>2 条</dd></dl></article></div>
+<div class="ui-stack" id="archive">
 <div class="ui-panel ui-stack"><label class="ui-field">按名称筛选<input class="ui-control" id="archive-query" type="search" placeholder="例：随访"></label><p id="archive-count" role="status">共 2 条记录</p></div><div class="ui-table-scroll" role="region" aria-label="归档记录表" tabindex="0">
 <table class="ui-table"><caption class="ui-body-description">示例记录</caption><thead><tr><th scope="col">名称</th><th scope="col">归档日期</th><th scope="col">状态</th></tr></thead>
 <tbody><tr><th scope="row">年度检查记录</th><td><time datetime="2026-12-09">2026-12-09</time></td><td><span class="ui-label">已归档</span></td></tr>
-<tr><th scope="row">随访摘要</th><td><time datetime="2026-12-08">2026-12-08</time></td><td><span class="ui-label" data-tone="warning">待核对</span></td></tr></tbody></table></div></div></section></div></main></div>
+<tr><th scope="row">随访摘要</th><td><time datetime="2026-12-08">2026-12-08</time></td><td><span class="ui-label" data-tone="warning">待核对</span></td></tr></tbody></table></div></div></main></div>
 </body>
 </html>

@@ -24,7 +24,7 @@ async function verify(engine,width) {
           top:frame.top,height:frame.height,control:btn.top,bottom:frame.bottom-btn.bottom,gap:btn.top-copy.bottom,
           overflow:card.scrollWidth>card.clientWidth,gridGap:getComputedStyle(card.parentElement).gap};
       }));
-      assert.equal(positions.length,path.startsWith('templates')?4:3);
+      assert.equal(positions.length,3);
       const first=positions.slice(0,3);
       for(const pos of positions) {
         assert(pos.dx<0.2 && !pos.overflow && pos.gridGap==='12px',JSON.stringify(pos));
@@ -43,9 +43,9 @@ async function verify(engine,width) {
       if(process.env.UI_EVIDENCE) await page.screenshot({path:process.env.UI_EVIDENCE+'/UI13-'+id+'-'+path.split('.')[0]+'.png'});
       if(path==='templates.html'){
         const opened=mobile ? page : page.waitForEvent('popup');
-        await cards.last().getByRole('link').click();
+        await cards.nth(1).getByRole('link').click();
         const tab=await opened;
-        await tab.waitForURL('**/timeline-map.html');
+        await tab.waitForURL('**/map-timeline-detail.html');
         await tab.locator('.ui-map-pin:not([hidden])').first().waitFor();
         if(!mobile) await tab.close();
       }

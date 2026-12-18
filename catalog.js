@@ -102,7 +102,8 @@ function buildCatalog(shell) {
 
   if (single) {
     // Resolve old preview URLs against real links in the directory only.
-    const view = new URLSearchParams(location.search).get('view');
+    const requested = new URLSearchParams(location.search).get('view');
+    const view = requested === 'timeline-map' ? 'map-timeline-detail' : requested;
     const legacy = [...shell.querySelectorAll('a[data-template]')].find(link =>
       link.getAttribute('href') === view + '.html');
     if (legacy) location.replace(legacy.href);
@@ -160,55 +161,8 @@ setupTemplateLinks();
 const catalogShell = document.querySelector('.catalog-shell');
 if (catalogShell) buildCatalog(catalogShell);
 
-for (const menu of document.querySelectorAll('.ui-page-menu')) {
-  if (menu.closest('.catalog-shell')) {
-    if (matchMedia('(min-width: 800px)').matches) menu.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
-    continue;
-  }
-  const links = [...menu.querySelectorAll('a[href]')];
-  if (!links.length) continue;
-
-  const select = document.createElement('select');
-  select.className = 'ui-control ui-page-menu-select';
-  select.setAttribute('aria-label', menu.getAttribute('aria-label') || '页面导航');
-
-  const appendOptions = (container, items) => {
-    for (const link of items) {
-      container.append(new Option(link.textContent.trim(), link.href));
-    }
-  };
-
-  const groups = menu.querySelectorAll('.ui-menu-group');
-  if (groups.length) {
-    for (const group of groups) {
-      const options = document.createElement('optgroup');
-      options.label = group.querySelector('.ui-menu-group-label').textContent.trim();
-      appendOptions(options, group.querySelectorAll('a[href]'));
-      select.append(options);
-    }
-  } else {
-    appendOptions(select, links);
-  }
-
-  const syncSelection = () => {
-    const current = links.find(link => link.href === location.href) ||
-      links.find(link => link.hasAttribute('aria-current')) || links[0];
-    select.value = current.href;
-  };
-  syncSelection();
-  select.addEventListener('change', () => {
-    // A template's own section menu should not add steps to the trip back.
-    if (document.body.hasAttribute('data-template-page')) location.replace(select.value);
-    else location.assign(select.value);
-  });
-  window.addEventListener('pageshow', syncSelection);
-  window.addEventListener('hashchange', syncSelection);
-  const active = menu.querySelector('[aria-current="page"]');
-  if (active && matchMedia('(min-width: 800px)').matches) {
-    active.scrollIntoView({block: 'nearest'});
-  }
-  menu.prepend(select);
-  menu.classList.add('ui-page-menu--has-dropdown');
+if (catalogShell && matchMedia('(min-width: 800px)').matches) {
+  catalogShell.querySelector('.ui-page-menu [aria-current]')?.scrollIntoView({block:'nearest'});
 }
 
 for (const button of document.querySelectorAll('[data-demo]')) {
@@ -312,14 +266,6 @@ for (const group of document.querySelectorAll('[data-ui-tabs]')) {
 
 document.querySelector('#retry-example')?.addEventListener('click', () => {
   document.querySelector('#retry-status').textContent = '已重新读取示例。';
-});
-
-document.querySelector('#archive-query')?.addEventListener('input', event => {
-  const query = event.target.value.trim();
-  const rows = [...document.querySelectorAll('#archive tbody tr')];
-  for (const row of rows) row.hidden = !row.textContent.includes(query);
-  const count = rows.filter(row => !row.hidden).length;
-  document.querySelector('#archive-count').textContent = `共 ${count} 条记录`;
 });
 
 for (const demo of document.querySelectorAll('[data-audio-state-demo]')) {

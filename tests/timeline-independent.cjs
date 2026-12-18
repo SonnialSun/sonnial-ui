@@ -31,23 +31,18 @@ async function verify(engine,width) {
     }
     assert.deepEqual(resources.filter(src=>/trips-map|ui-map|timeline-map/.test(src)),[]);
     await page.goto('timeline-map.html');
+    await page.waitForURL('**/map-timeline-detail.html');
     assert.equal(await page.locator('.catalog-shell, iframe').count(),0);
-    const markers=page.locator('.ui-map-pin:not([hidden])');
-    for (const [i,expected] of [[0,['west-airport']],[1,['east-airport']],[2,['bay-park','north-lodging']]]){
-      await tap(dates.nth(i));
-      await page.waitForTimeout(200);
-      assert.deepEqual(await markers.evaluateAll(els=>els.map(el=>el.dataset.place).sort()),expected);
-      if(i===1){
-        await page.locator('.timeline-demo-layout').evaluate(el=>el.scrollIntoView({block:'start'}));
-        await snap('linked');
-        if(mobile) {
-          await page.locator('#map-sample').evaluate(el=>el.scrollIntoView({block:'center'}));
-          await snap('map');
-        }
-      }
-    }
-    await tap(page.locator('[data-event=park-plan] [aria-label^="在地图定位"]'));
-    assert.match(await page.locator('#map-link-status').textContent(),/海湾公园/);
+    await tap(dates.nth(1));
+    const status = page.locator('[data-map-status]');
+    assert.match(await status.textContent(),/04\/10 · 3 个地点/);
+    await snap('linked');
+    await tap(page.locator('[data-scope=all]'));
+    await tap(page.locator('.ui-map-pin[aria-label$="东湾公园"]'));
+    await page.waitForTimeout(350);
+    assert(await dates.nth(2).isChecked());
+    assert.equal(await page.locator('[data-event][data-selected]').getAttribute('data-event'),'7');
+    assert.match(await status.textContent(),/东湾公园/);
     assert.deepEqual(errors,[]);
     console.log(engine.name(),width,'independent / five states / linked dates / location OK');
   } finally {await browser.close();}

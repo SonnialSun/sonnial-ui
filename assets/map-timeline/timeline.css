@@ -1,11 +1,5 @@
 .timeline-scene { max-inline-size: 24rem; }
-.timeline-demo-layout { display: grid; gap: var(--ui-space-4); min-inline-size: 0; }
-.timeline-demo-layout > *, #timeline-demo { min-inline-size: 0; }
-.timeline-map-demo > .ui-body-description { margin-block: 0 var(--ui-space-2); }
-.timeline-map-demo .ui-map-pin[hidden] { display: none; }
-@media (min-width: 1050px) {
-  .timeline-demo-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-}
+#timeline-demo { min-inline-size: 0; }
 .timeline-panel-body {
   max-block-size: min(55vh, 29rem);
   overflow: auto;

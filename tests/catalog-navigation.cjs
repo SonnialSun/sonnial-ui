@@ -38,7 +38,7 @@ async function verify(engine, width) {
       if (!pages.length) {
         assert.equal(await page.locator('main h1').innerText(),name);
         assert.equal(await page.locator('.ui-page-sidebar,.ui-section-jump,iframe').count(),0);
-        assert.equal(await page.locator('a[data-template]').count(),4);
+        assert.equal(await page.locator('a[data-template]').count(),3);
         assert.equal(await main.locator('[aria-current]').getAttribute('aria-label'),name);
         await snap(name);
         continue;
