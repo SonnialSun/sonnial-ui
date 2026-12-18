@@ -23,6 +23,10 @@ const tools = root.querySelector('[data-tools]');
 const caption = root.querySelector('[data-caption]');
 const status = root.querySelector('[data-map-status]');
 const drawer = document.querySelector('#place-detail');
+const detailColumn = root.querySelector('#place-detail-column');
+const detailHeader = drawer.querySelector('.ui-dialog-header');
+const detailBody = drawer.querySelector('.ui-dialog-body');
+const detailTitle = drawer.querySelector('#place-detail-title');
 const drawerImage = drawer.querySelector('[data-detail-image]');
 const drawerPlaceholder = drawer.querySelector('[data-detail-placeholder]');
 const timelineRoot = root.querySelector('#map-timeline');
@@ -33,6 +37,9 @@ const filterToggle = root.querySelector('.ui-panel-toggle');
 const wide = matchMedia('(min-width:1100px)');
 const pins = new Map();
 const isAdjacent = () => root.dataset.mapLayout === 'adjacent';
+const usesDetailColumn = () => Boolean(detailColumn && wide.matches);
+const columnOpen = () => Boolean(detailColumn && !detailColumn.hidden);
+let switchingDetailLayout = false;
 const scene = isAdjacent() ? examples.trip : examples.places;
 const filters = {category:'',region:''};
 let scope = 'day', selected = null, popup, drawerTrigger, drawerItem, locateAfterClose = false, timelineController, activeDay = 0;
@@ -117,7 +124,8 @@ function renderMap() {
         activeDay = item.day;
         timelineController.selectDay(String(item.day),{notify:false});
       }
-      select(item.id); openPopup(item.id);
+      if (columnOpen()) showDetail(item,pin);
+      else {select(item.id); openPopup(item.id);}
     });
     pins.set(item.id,pin); viewport.append(pin);
   }
@@ -131,40 +139,111 @@ function createPlaceDetailButton(item, stretched = false) {
   button.type = 'button';
   if (stretched) button.classList.add('ui-card-action');
   button.setAttribute('aria-label','查看地点详情：'+item.name);
-  button.setAttribute('aria-haspopup','dialog');
-  button.setAttribute('aria-controls',drawer.id);
+  button.dataset.placeDetail = item.id;
+  configureDetailButton(button);
   button.innerHTML = '<span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg>';
   button.addEventListener('click',()=>showDetail(item,button));
   return button;
+}
+function configureDetailButton(button) {
+  if (usesDetailColumn()) {
+    button.removeAttribute('aria-haspopup');
+    button.setAttribute('aria-controls',detailColumn.id);
+    button.setAttribute('aria-expanded',String(columnOpen() && drawerItem?.id === button.dataset.placeDetail));
+  } else {
+    button.removeAttribute('aria-expanded');
+    button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('aria-controls',drawer.id);
+  }
+}
+function syncDetailButtons() {
+  root.querySelectorAll('[data-place-detail]').forEach(configureDetailButton);
 }
 function showDetail(item, trigger) {
   drawerTrigger = trigger;
   drawerItem = item;
   locateAfterClose = false;
-  drawer.querySelector('#place-detail-title').textContent = item.name;
-  drawer.querySelector('[data-detail-subtitle]').textContent = item.localName;
-  drawer.querySelector('[data-detail-region]').textContent = item.region;
-  drawer.querySelector('[data-detail-description]').textContent = item.description;
+  detailTitle.textContent = item.name;
+  detailHeader.querySelector('[data-detail-subtitle]').textContent = item.localName;
+  detailBody.querySelector('[data-detail-region]').textContent = item.region;
+  detailBody.querySelector('[data-detail-description]').textContent = item.description;
   drawerImage.hidden = !item.image;
   drawerPlaceholder.hidden = Boolean(item.image);
   if (item.image) drawerImage.src = item.image;
   else drawerImage.removeAttribute('src');
-  openUiDialog(drawer);
-  drawer.querySelector('.ui-dialog-body').scrollTop = 0;
+  if (usesDetailColumn()) {
+    // The map and result list stay live while the place is open.
+    if (trigger.closest('.review-popup')) drawerTrigger = pins.get(item.id);
+    removePopup();
+    select(item.id);
+    detailColumn.hidden = false;
+    syncDetailButtons();
+    updateMap();
+    detailTitle.focus({preventScroll:true});
+  } else openUiDialog(drawer);
+  detailBody.scrollTop = 0;
+}
+function closeDetailColumn(restoreFocus = true) {
+  if (!columnOpen()) return;
+  detailColumn.hidden = true;
+  syncDetailButtons();
+  updateMap();
+  if (restoreFocus) {
+    const trigger = drawerTrigger?.isConnected ? drawerTrigger :
+      results?.querySelector('[data-place-detail="'+drawerItem.id+'"]');
+    trigger?.focus({preventScroll:true});
+  }
+}
+function syncDetailLayout() {
+  if (!detailColumn) return;
+  if (usesDetailColumn() && detailHeader.parentElement !== detailColumn) {
+    const wasOpen = drawer.open;
+    if (wasOpen) {
+      switchingDetailLayout = true;
+      drawer.close();
+    }
+    detailColumn.append(detailHeader,detailBody);
+    if (wasOpen) {
+      detailColumn.hidden = false;
+      select(drawerItem.id);
+      detailTitle.focus({preventScroll:true});
+    }
+  } else if (!usesDetailColumn() && detailHeader.parentElement !== drawer) {
+    const wasOpen = columnOpen();
+    closeDetailColumn(false);
+    drawer.append(detailHeader,detailBody);
+    if (wasOpen) openUiDialog(drawer);
+  }
+  syncDetailButtons();
 }
 drawerImage.addEventListener('error',()=>{
   drawerImage.hidden = true;
   drawerPlaceholder.hidden = false;
 });
-drawer.querySelector('[data-drawer-parent]').addEventListener('click',event=>{
+detailHeader.querySelector('[data-drawer-parent]').addEventListener('click',event=>{
   event.preventDefault();
-  drawer.close();
+  if (columnOpen()) closeDetailColumn();
+  else drawer.close();
 });
-drawer.querySelector('[data-drawer-locate]').addEventListener('click',()=>{
-  locateAfterClose = true;
-  drawer.close();
+detailHeader.querySelector('form').addEventListener('submit',event=>{
+  if (!columnOpen()) return;
+  event.preventDefault();
+  closeDetailColumn();
+});
+detailBody.querySelector('[data-drawer-locate]').addEventListener('click',()=>{
+  if (columnOpen()) {
+    select(drawerItem.id);
+    locateSelected();
+  } else {
+    locateAfterClose = true;
+    drawer.close();
+  }
 });
 drawer.addEventListener('close',()=>{
+  if (switchingDetailLayout) {
+    switchingDetailLayout = false;
+    return;
+  }
   if (locateAfterClose) {
     if (isAdjacent() && drawerItem.day !== activeDay) timelineController.selectDay(String(drawerItem.day),{move:false});
     select(drawerItem.id);
@@ -176,6 +255,12 @@ drawer.addEventListener('click',event=>{
   const bounds = drawer.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right ||
       event.clientY < bounds.top || event.clientY > bounds.bottom) drawer.close();
+});
+root.addEventListener('keydown',event=>{
+  if (event.key === 'Escape' && !event.defaultPrevented && columnOpen()) {
+    event.preventDefault();
+    closeDetailColumn();
+  }
 });
 function renderTimeline() {
   const items = visibleItems();
@@ -232,7 +317,9 @@ function renderFilters() {
       button.addEventListener('click',() => {
         filters[field] = value; selected = null; resetCamera(); status.textContent = '合成底图';
         for (const option of group.children) option.setAttribute('aria-pressed',String(option === button));
+        if (columnOpen() && !visibleItems().some(item=>item.id === drawerItem.id)) closeDetailColumn(false);
         renderContent(); renderMap();
+        if (columnOpen()) select(drawerItem.id);
       }); group.append(button);
     }
   }
@@ -244,7 +331,7 @@ function switchScope(value) {
 }
 function respondToWidth() {
   if (wide.matches) {filterBody.hidden = false; filterToggle.setAttribute('aria-expanded','true');}
-  removePopup(); resetCamera(); updateMap();
+  removePopup(); resetCamera(); syncDetailLayout(); updateMap();
 }
 root.querySelectorAll('[data-scope]').forEach(button => button.addEventListener('click',() => switchScope(button.dataset.scope)));
 tools.addEventListener('click',event => {
@@ -259,5 +346,7 @@ tools.addEventListener('click',event => {
   updateMap();
 });
 wide.addEventListener('change',respondToWidth);
-new ResizeObserver(() => {updateMap(); popup?.layout();}).observe(viewport);
+const mapResizeObserver = new ResizeObserver(() => {updateMap(); popup?.layout();});
+mapResizeObserver.observe(viewport);
+if (detailColumn) mapResizeObserver.observe(tools);
 respondToWidth(); renderFilters(); renderContent(); renderMap();

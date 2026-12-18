@@ -4,15 +4,15 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>地图详情 · 左右浮层 · Sonnial UI</title>
   <script>if (new URL(location.href).searchParams.get('layout') === 'adjacent') location.replace('map-timeline-detail.html');</script>
-  <link rel="stylesheet" href="ui.css?v=section-jump">
+  <link rel="stylesheet" href="ui.css?v=date-jump">
   <link rel="stylesheet" href="assets/map-timeline/trips-map-source.css">
   <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css">
-  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=place-drawer-1">
+  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=split-detail-column">
   <script defer src="ui-panel.js"></script>
   <script defer src="ui-dialog.js"></script>
   <script defer src="assets/map-timeline/trips-map-source.js"></script>
   <script defer src="assets/map-timeline/ui-map-review.js?v=place-drawer-1"></script>
-  <script defer src="assets/map-timeline/map-shell.js?v=place-drawer-1"></script>
+  <script defer src="assets/map-timeline/map-shell.js?v=split-detail-column"></script>
 </head>
 <body class="shared-ui">
   <main class="map-shell" data-map-layout="split" aria-label="地图详情模板">
@@ -65,6 +65,7 @@
         </section>
       </div>
     </section>
+    <section class="ui-panel map-shell-detail" id="place-detail-column" aria-labelledby="place-detail-title" hidden></section>
   </main>
   <dialog class="ui-dialog ui-dialog--responsive map-place-drawer" id="place-detail" aria-labelledby="place-detail-title">
     <header class="ui-dialog-header">

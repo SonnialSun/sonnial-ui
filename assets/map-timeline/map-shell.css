@@ -21,6 +21,7 @@ body { margin: 0; background: var(--ui-canvas); }
 .map-detail-photo.ui-card-image-placeholder { display: grid; }
 .map-place-drawer .ui-dialog-header { align-items: start; }
 body:has(.map-place-drawer[open]) { overflow: hidden; }
+.map-shell-detail .ui-dialog-title:focus { outline: none; }
 .map-shell-content [data-results] .ui-card-header { min-width: 0; }
 .map-shell-content [data-results] .ui-card-heading { align-items: start; }
 .map-shell-content [data-results] .ui-card-title { overflow-wrap: anywhere; }
@@ -57,4 +58,44 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
   .map-shell-content:has(> [data-timeline]:not([hidden])) { grid-template-rows: minmax(0,1fr); align-content: stretch; overflow: hidden; }
   .map-shell-timeline { display: grid; grid-template-rows: auto minmax(0,1fr); min-block-size: 0; }
   .map-shell-timeline .timeline-panel-body { max-block-size: none; min-block-size: 0; }
+}
+
+/* The split template adds a non-modal detail column without covering its result list. */
+@media (min-width: 1100px) {
+  .map-shell[data-map-layout=split] {
+    --detail-width: 0px;
+    --map-right-inset: calc(var(--content-width) + var(--detail-width));
+    grid-template-columns: var(--context-width) minmax(0,1fr) var(--content-width) var(--detail-width);
+  }
+  .map-shell[data-map-layout=split]:has(> .map-shell-detail:not([hidden])) {
+    --detail-width: clamp(280px, 25vw, 440px);
+  }
+  .map-shell[data-map-layout=split] .map-shell-map { grid-column: 1 / -1; }
+  .map-shell-detail {
+    grid-column: 4;
+    grid-row: 1;
+    z-index: 4;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+    border: none;
+    border-inline-start: 1px solid var(--ui-line);
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--ui-glass-sidebar);
+    backdrop-filter: blur(14px);
+  }
+  .map-shell-detail .ui-dialog-header {
+    align-items: start;
+    padding: var(--ui-space-6) var(--ui-space-6) var(--ui-space-3);
+  }
+  .map-shell-detail .ui-dialog-title { font-size: 22px; }
+  .map-shell[data-map-layout=split] [data-place-detail][aria-expanded="true"] .ui-icon { rotate: none; }
+  .map-shell-detail .ui-dialog-body { min-width: 0; overscroll-behavior: contain; }
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .map-shell[data-map-layout=split] { transition: grid-template-columns 220ms ease; }
+  .map-shell[data-map-layout=split] :is(.map-shell-tools, .map-shell-caption) { transition: inset-inline-end 220ms ease; }
 }
