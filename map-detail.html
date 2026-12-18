@@ -3,34 +3,53 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>地图详情模板 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=inline-text-button-5">
+  <link rel="stylesheet" href="ui.css?v=map-layout-2">
   <link rel="stylesheet" href="assets/map-timeline/trips-map-source.css">
   <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css">
-  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=map-detail-1">
+  <link rel="stylesheet" href="assets/map-timeline/timeline.css">
+  <link rel="stylesheet" href="assets/map-timeline/trip-cards.css?v=tickets-2">
+  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=map-layout-2">
   <script defer src="ui-panel.js"></script>
   <script defer src="assets/map-timeline/trips-map-source.js"></script>
   <script defer src="assets/map-timeline/ui-map-review.js"></script>
-  <script defer src="assets/map-timeline/map-shell.js?v=map-detail-1"></script>
+  <script defer src="assets/map-timeline/ui-timeline-candidate.js"></script>
+  <script defer src="assets/map-timeline/ui-trip-cards.js?v=tickets-2"></script>
+  <script defer src="assets/map-timeline/map-shell.js?v=map-layout-2"></script>
 </head>
 <body class="shared-ui">
-  <main class="map-shell" aria-label="地图详情模板">
+  <main class="map-shell" data-map-layout="split" aria-label="地图详情模板">
     <aside class="ui-panel map-shell-context" aria-labelledby="page-title">
-      <header class="ui-page-heading ui-page-heading--with-back">
-        <a class="ui-button ui-icon-button ui-icon-button--bare" href="templates.html" aria-label="返回页面模板"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#arrow-left"/></svg></a>
+      <header class="ui-page-heading">
+        <nav class="ui-breadcrumbs" aria-label="面包屑">
+          <ol><li><a href="index.html">组件库</a></li><li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg><a href="templates.html">页面模板</a></li><li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg><span aria-current="page">地图详情</span></li></ol>
+        </nav>
         <h1 class="ui-page-title" id="page-title">地点浏览</h1>
         <p class="ui-page-subtitle" id="page-subtitle">查看位置与资料。</p>
       </header>
-      <nav class="ui-menu-items" aria-label="示例内容">
-        <button class="ui-menu-item" type="button" data-scene="places" aria-current="page">地点浏览</button>
-        <button class="ui-menu-item" type="button" data-scene="monitoring">生态监测</button>
-      </nav>
       <section class="ui-panel map-shell-filters" aria-labelledby="filter-title">
         <div class="ui-panel-header">
-          <h2 class="ui-panel-title" id="filter-title">类别筛选</h2>
-          <button type="button" class="ui-button ui-icon-button ui-icon-button--bare ui-panel-toggle" aria-label="类别筛选" aria-expanded="true" aria-controls="filter-body"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></button>
+          <h2 class="ui-panel-title" id="filter-title">筛选条件</h2>
+          <button type="button" class="ui-button ui-icon-button ui-icon-button--bare ui-panel-toggle" aria-label="筛选条件" aria-expanded="true" aria-controls="filter-body"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></button>
         </div>
-        <div class="ui-panel-body" id="filter-body">
-          <div class="ui-filter-options" role="group" aria-label="类别筛选" data-filters></div>
+        <div class="ui-panel-body ui-flow" id="filter-body">
+          <section class="ui-section">
+            <h2 class="ui-section-title">布局样式</h2>
+            <div class="ui-section-content ui-filter-options" role="group" aria-label="布局样式">
+              <button class="ui-button ui-filter-option" type="button" data-layout="split" aria-pressed="true">左右浮层</button>
+              <button class="ui-button ui-filter-option" type="button" data-layout="adjacent" aria-pressed="false">左侧双列</button>
+            </div>
+          </section>
+          <section class="ui-section">
+            <h2 class="ui-section-title">示例内容</h2>
+            <div class="ui-section-content ui-filter-options" role="group" aria-label="示例内容">
+              <button class="ui-button ui-filter-option" type="button" data-scene="places" aria-pressed="true">地点浏览</button>
+              <button class="ui-button ui-filter-option" type="button" data-scene="monitoring" aria-pressed="false">生态监测</button>
+            </div>
+          </section>
+          <section class="ui-section">
+            <h2 class="ui-section-title">类别筛选</h2>
+            <div class="ui-section-content ui-filter-options" role="group" aria-label="类别筛选" data-filters></div>
+          </section>
         </div>
       </section>
     </aside>
@@ -50,12 +69,16 @@
       <div class="ui-flow" data-list>
         <section class="ui-section">
           <h2 class="ui-section-title" id="results-title" tabindex="-1">地点列表</h2>
-          <div class="ui-section-content ui-stack">
+          <div class="ui-section-content ui-result-list">
             <p class="ui-body-description" role="status" data-count></p>
             <div class="ui-stack" data-results></div>
-            <p class="ui-body-description">示意照片来自 Unsplash · <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Mary Brennan</a>、<a href="https://unsplash.com/photos/a-view-of-a-mountain-with-trees-in-the-foreground-Wk53M_jU_0w">Ali Kazal</a>、<a href="https://unsplash.com/photos/majestic-mountains-loom-above-a-dense-forest-HBsmzKuGyuI">Andrei R. Popescu</a>、<a href="https://unsplash.com/photos/landscape-photography-of-trees-reflection-on-water-aYQ6ijVfE-k">Pietro De Grandi</a> · <a href="https://unsplash.com/license">授权说明</a>。</p>
+            <p class="ui-body-description" data-photo-credit>示意照片来自 Unsplash · <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Mary Brennan</a>、<a href="https://unsplash.com/photos/a-view-of-a-mountain-with-trees-in-the-foreground-Wk53M_jU_0w">Ali Kazal</a>、<a href="https://unsplash.com/photos/majestic-mountains-loom-above-a-dense-forest-HBsmzKuGyuI">Andrei R. Popescu</a>、<a href="https://unsplash.com/photos/landscape-photography-of-trees-reflection-on-water-aYQ6ijVfE-k">Pietro De Grandi</a> · <a href="https://unsplash.com/license">授权说明</a>。</p>
           </div>
         </section>
+      </div>
+      <div class="map-shell-timeline" data-timeline hidden>
+        <h2 class="ui-section-title" id="timeline-title" tabindex="-1">时间轴</h2>
+        <div class="ui-section-content" id="map-timeline"></div>
       </div>
       <div class="ui-flow" data-detail hidden>
         <header class="ui-page-heading ui-stack">

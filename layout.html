@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=inline-text-button-5">
+  <link rel="stylesheet" href="ui.css?v=map-layout-2">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js?v=trip-links" defer></script>
 </head>
@@ -42,7 +42,7 @@
         <ul class="layout-rules ui-section-content ui-reading">
           <li>进入只有一个明确父页的子页时，返回入口放在内容区主标题左侧，使用无底色左箭头。左侧分组主菜单用于切换主要页面，并高亮当前页。</li>
           <li>返回入口指向实际父页。直接打开子页链接时，也可以回到正确的上一级。</li>
-          <li>当页面有多级祖先，而且用户需要辨认路径或跳回不同祖先时，使用主标题上方的面包屑。面包屑的祖先可点击，当前页用普通文字。</li>
+          <li>当页面有多级祖先、地图详情模板需要保留页面层级，或用户需要跳回不同祖先时，使用 <code>ui-breadcrumbs</code>。祖先可点击，当前页用普通文字；面包屑与主标题间距 8 px，主标题与副标题间距 4 px，三者共用左对齐线。</li>
           <li>模板入口使用面板标题、正文辅助说明和图文导航操作，在新标签页打开独立示例。操作呈现为既有的无底色图文样式，底层保留链接语义。无底色图文按钮可与正文混排，最小高宽 24 px，文字行高 20 px，上下内边距 2 px、左右 4 px，图文间距 4 px，按内容自适应宽度。侧图卡普通文字行之间使用 4 px，文字区到操作栏使用 8 px，操作栏随内容自然确定高度。与正文对齐的无底色按钮组使用 <code>ui-inline-actions</code>，起始侧补偿按钮水平内边距 4 px，以及首个图标内部的可见图形留白。图标在前统一额外补偿 2 px（总计 6 px）；文字在前补偿 4 px。视觉校正采用整数像素，使首个可见图标或文字和正文共用视觉对齐线。</li>
         </ul>
       </section>
@@ -140,7 +140,25 @@
           <li>卡片集合用 <code>ui-card-grid</code>，手机默认单列，桌面从 800 px 起默认三列。条目少时仍各占一格，空列保留。</li>
           <li>各列等宽，行列间距统一为 12 px。手机单列占满页面左右留白之间的宽度。需要通栏呈现的筛选或成组内容用面板。</li>
           <li>大图卡可加 <code>ui-card-cover-grid--waterfall</code>，在手机端采用双列瀑布流。堆叠卡片组用 <code>ui-card-grid--stacked</code>，在桌面和手机上都保持单列。横向和纵向只决定翻动方向。</li>
+          <li>列表标题下需要记录计数时用 <code>ui-section-content ui-result-list</code>，一级标题底线至计数 12 px、计数到第一张卡片 8 px、卡片之间 12 px，计数使用标准正文辅助说明。</li>
         </ul>
+      </section>
+      <section class="ui-section">
+        <h2 class="ui-section-title" id="map-layout">地图页面布局</h2>
+        <div class="ui-section-content ui-flow">
+          <div class="ui-subsection">
+            <h3 class="ui-subsection-title">左右浮层</h3>
+            <div class="ui-subsection-content ui-stack"><p class="ui-body-description">宽屏地图满幅铺底，左侧为标题和筛选，右侧为结果列表或详情。左右贴边玻璃面板分别滚动，地图工具、标记和小窗避开两个浮层。</p><div><a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="map-detail.html" target="_blank" rel="noopener"><span>查看左右浮层模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a></div></div>
+          </div>
+          <div class="ui-subsection">
+            <h3 class="ui-subsection-title">左侧双列</h3>
+            <div class="ui-subsection-content ui-stack"><p class="ui-body-description">筛选列与时间轴或主内容列相邻贴边，地图继续满幅铺底，右侧是地图净区。使用同一个地图页壳 <code>data-map-layout="adjacent"</code> 排列浮层，地图控制依据实际净区定位。</p><div><a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="map-detail.html?layout=adjacent" target="_blank" rel="noopener"><span>查看左侧双列模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a></div></div>
+          </div>
+          <div class="ui-subsection">
+            <h3 class="ui-subsection-title">窄屏与筛选</h3>
+            <p class="ui-subsection-content ui-reading">1100 px 以下，两种布局均回到纵向单列，保留页面 16 px 左右留白，依次展示标题、可伸展筛选面板、内嵌地图、列表或时间轴。宽屏筛选直接展示，每组使用内容一级标题和标准筛选按钮。窄屏可收起整组筛选，标题栏复用可伸展面板；日期条和时间轴之间的内容使用已有组件。</p>
+          </div>
+        </div>
       </section>
       <section class="ui-section">
         <h2 class="ui-section-title" id="dialog-layout">对话框</h2>

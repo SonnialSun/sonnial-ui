@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>导航 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=inline-text-button-5">
+  <link rel="stylesheet" href="ui.css?v=map-layout-2">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
   <script src="catalog.js?v=trip-links" defer></script>
 </head>
@@ -25,6 +25,16 @@
   <main class="ui-page-content">
     <header class="ui-page-heading"><h1 class="ui-page-title">导航</h1><p class="ui-page-subtitle">用菜单切换页面，用选项卡切换页内视图。</p></header>
     <div class="ui-page-body"><div class="ui-flow catalog-content">
+    <section class="ui-section">
+      <h2 class="ui-section-title" id="breadcrumbs">面包屑</h2>
+      <div class="ui-section-content ui-page-heading">
+        <nav class="ui-breadcrumbs" aria-label="面包屑">
+          <ol><li><a href="index.html">组件库</a></li><li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg><span aria-current="page">导航</span></li></ol>
+        </nav>
+        <div class="ui-page-title">页面主标题</div>
+        <p class="ui-page-subtitle">面包屑、主标题和副标题共用左对齐线。</p>
+      </div>
+    </section>
     <section class="ui-section">
       <h2 class="ui-section-title" id="menu-items">菜单项</h2>
       <div class="ui-section-content ui-stack">
