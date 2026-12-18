@@ -5,14 +5,14 @@ if (tripCardShowcase) {
   // The host supplies scheduled and recorded times. No dates are inferred by the card.
   const routes = {
     flight: {
-      计划中: ['21:20', '07:05', '预计次日抵达'],
-      进行中: ['21:32', '07:15', '已起飞，预计次日抵达'],
-      已完成: ['21:32', '07:12', '已降落，次日抵达'],
+      计划中: ['21:20', '07:05'],
+      进行中: ['21:32', '07:15'],
+      已完成: ['21:32', '07:12'],
     },
     transport: {
-      计划中: ['09:00', '11:10', '预计行驶 2 小时 10 分'],
-      进行中: ['09:05', '11:15', '已发车，正在前往东湾'],
-      已完成: ['09:05', '11:13', '已到站，全程 2 小时 8 分'],
+      计划中: ['09:00', '11:10'],
+      进行中: ['09:05', '11:15'],
+      已完成: ['09:05', '11:13'],
     },
   };
   const visits = {
@@ -31,16 +31,25 @@ if (tripCardShowcase) {
         operator: undefined, number: undefined, detail: '班次与时刻待定',
       });
     }
-    const [start, end, detail] = routes[example.family][state];
+    const [start, end] = routes[example.family][state];
+    if (example.family === 'transport') {
+      return hostTripCard(example, state, {
+        number: 'G81', subtitle: '2027-02-10',
+        departure: {...example.departure, time: start},
+        arrival: {...example.arrival, time: end},
+        seat: {type: '一等座', carriage: '01 车', place: '02A 号'},
+        fare: '¥ 268.50',
+      });
+    }
     return hostTripCard(example, state, {
       departure: {...example.departure, time: start},
       arrival: {...example.arrival, time: end},
-      detail,
     });
   }
 
   function renderTripCardShowcase() {
-    grid.replaceChildren(...tripCardExamples.map(example => createTripCard(preview(example, picker.value)).element));
+    const events = tripCardExamples.flatMap(example => flightEvents(preview(example, picker.value)));
+    grid.replaceChildren(...events.map(event => createTripCard(event).element));
   }
   picker.addEventListener('change', renderTripCardShowcase);
   renderTripCardShowcase();

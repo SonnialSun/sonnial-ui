@@ -4,13 +4,12 @@ const mapStatus = document.querySelector('#map-link-status');
 const localDates = ['2027-02-08','2027-02-09','2027-02-10','2027-02-11','2027-02-12','2027-02-13','2027-02-14','2027-02-15','2027-02-16'];
 
 const [flightExample, transportExample, lodgingExample, placeExample] = tripCardExamples;
+const [outbound, landing] = flightEvents(hostTripCard(flightExample, '计划中'));
 const hostStories = {
   planning: [{
-    ...hostTripCard(flightExample,'计划中'),
-    id:'flight-out', title:'出发航段', time:'21:20', detail:'预计次日 07:05 抵达 · 出发地当地时间', placeId:'west-airport', routeKind:'flight-out'
+    ...outbound, id:'flight-out', time:outbound.departure.time, placeId:'west-airport', routeKind:'flight-out'
   }, {
-    ...hostTripCard(flightExample,'计划中',{arrivalOnly:true,operator:undefined,number:undefined}),
-    id:'arrival', title:'跨日抵达', time:'07:05', detail:'对应前一天的航段 · 到达地当地时间', placeId:'east-airport', routeKind:'flight-out'
+    ...landing, id:'arrival', time:landing.arrival.time, placeId:'east-airport', routeKind:'flight-out'
   }, {
     ...hostTripCard(placeExample,'待安排',{image:undefined,subtitle:'合成景点'}),
     id:'park-plan', title:'海湾公园计划', detail:'时段待安排', placeId:'bay-park'

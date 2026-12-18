@@ -8,10 +8,10 @@
   <link rel="stylesheet" href="catalog.css?v=trip-links">
   <script src="ui-card-stack.js?v=kana-demos" defer></script>
   <script src="catalog.js?v=trip-links" defer></script>
-  <link rel="stylesheet" href="assets/map-timeline/trip-cards.css">
-  <script src="assets/map-timeline/ui-trip-cards.js?v=states" defer></script>
-  <script src="assets/map-timeline/trip-card-fixtures.js?v=states" defer></script>
-  <script src="assets/map-timeline/trip-card-gallery.js?v=states" defer></script>
+  <link rel="stylesheet" href="assets/map-timeline/trip-cards.css?v=tickets-2">
+  <script src="assets/map-timeline/ui-trip-cards.js?v=tickets-2" defer></script>
+  <script src="assets/map-timeline/trip-card-fixtures.js?v=tickets-2" defer></script>
+  <script src="assets/map-timeline/trip-card-gallery.js?v=tickets-2" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell">
@@ -89,9 +89,9 @@
               </button>
             </div>
             <div class="ui-flight-card-route">
-              <div class="ui-flight-card-endpoint"><span>出发</span><strong>PVG</strong><div>上海浦东 T2</div><time>18:35 · 北京时间</time></div>
+              <div class="ui-flight-card-endpoint"><span>出发</span><strong>上海浦东</strong><time class="trip-event-clock">18:35</time><div>PVG · T2 · 北京时间</div></div>
               <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
-              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>HND</strong><div>东京羽田 T3</div><time>22:30 · 日本时间</time></div>
+              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>东京羽田</strong><time class="trip-event-clock">22:30</time><div>HND · T3 · 日本时间</div></div>
             </div>
             <div class="ui-flight-card-operator"><span class="ui-flight-card-brand">示例航空</span><strong>QA 208</strong></div>
           </article>
@@ -104,9 +104,9 @@
               </button>
             </div>
             <div class="ui-flight-card-route">
-              <div class="ui-flight-card-endpoint"><span>出发</span><strong>HND</strong><div>东京羽田 T3</div><time>13:10 · 日本时间</time></div>
+              <div class="ui-flight-card-endpoint"><span>出发</span><strong>东京羽田</strong><time class="trip-event-clock">13:10</time><div>HND · T3 · 日本时间</div></div>
               <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
-              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>PVG</strong><div>上海浦东 T2</div><time>15:30 · 北京时间</time></div>
+              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>上海浦东</strong><time class="trip-event-clock">15:30</time><div>PVG · T2 · 北京时间</div></div>
             </div>
             <div class="ui-flight-card-operator"><span class="ui-flight-card-brand">示例航空</span><strong>QA 209</strong></div>
           </article>
@@ -367,7 +367,7 @@
 <section class="ui-section" id="trip-event-cards" data-trip-card-showcase>
   <h2 class="ui-section-title">行程事件卡片与状态</h2>
   <div class="ui-section-content ui-stack">
-    <p class="ui-body-description catalog-jumps">切换状态，对比预计时间、实际进度与完成记录。<a href="timeline.html">查看时间轴示例</a></p>
+    <p class="ui-body-description catalog-jumps">跨日航班按出发日和抵达日分卡，时刻均为当地时间。车票与航班信息为示例。<a href="timeline.html">查看时间轴示例</a></p>
     <label class="ui-field trip-card-state-picker">卡片状态<select class="ui-control">
       <option>计划中</option><option>进行中</option><option>已完成</option><option>待安排</option>
     </select></label>
@@ -376,8 +376,8 @@
       <table class="ui-table">
         <thead><tr><th scope="col">事件类别</th><th scope="col">卡片类型</th><th scope="col">状态变体</th></tr></thead>
         <tbody>
-          <tr><th scope="row">机票</th><td>航班卡</td><td>跨日抵达可用到达摘要。缺时刻或航站楼时保留航段卡。</td></tr>
-          <tr><th scope="row">其他交通</th><td>航班卡同结构，中央为铁路图标</td><td>保留同一出发／抵达、时间和承运信息槽，只显示已有字段。</td></tr>
+          <tr><th scope="row">机票</th><td>航班卡</td><td>同日航班用一张卡。跨日航班按当地日期分为出发卡和抵达卡，两张卡共用航班号。</td></tr>
+          <tr><th scope="row">高铁</th><td>高铁票</td><td>两端站名等大显示。已订票时展示车次、时刻、席别、车厢、座位和票价。</td></tr>
           <tr><th scope="row">途经点</th><td>轻量途经节点</td><td>有可靠坐标时可定位，无坐标时显示文字。</td></tr>
           <tr><th scope="row">住宿</th><td>住宿类别侧图卡</td><td>入住、离店或待安排仍用同一张卡。缺图使用标准占位。</td></tr>
           <tr><th scope="row">地点、活动、区域</th><td>按实际地点类别的侧图卡</td><td>计划、到访和待安排共用布局。缺图占位，缺时间留空。</td></tr>

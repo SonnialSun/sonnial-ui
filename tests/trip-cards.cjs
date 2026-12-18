@@ -19,13 +19,33 @@ const base = process.env.UI_TEST_URL || 'http://127.0.0.1:8000/';
       for (const state of ['计划中','进行中','已完成','待安排']) {
         await section.locator('select').selectOption({label:state});
         const texts = await cards.allInnerTexts();
-        assert.equal(texts.length,5);
+        const pending = state === '待安排';
+        assert.equal(texts.length, pending ? 5 : 6);
+        const flights = section.locator('[data-card-family="flight"]');
+        const train = section.locator('[data-card-family="transport"]');
+        assert.equal(await flights.count(), pending ? 1 : 2);
+        assert.ok(!texts.join('').includes('次日抵达'));
+        assert.deepEqual(await train.locator('.ui-flight-card-endpoint strong').allTextContents(), ['西港南','东湾北']);
+        if (!pending) {
+          const places = section.locator('.ui-flight-card-endpoint strong');
+          assert.deepEqual(await places.allTextContents(), ['西港机场','东湾机场','西港南','东湾北']);
+          const sizes = await places.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).fontSize));
+          assert.equal(new Set(sizes).size, 1);
+          if (width === 1280 || width === 390) assert.equal(sizes[0], '30px');
+          const times = await section.locator('time').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).fontSize));
+          assert.deepEqual(times, Array(4).fill('18px'));
+          assert.match(await train.innerText(), /G81[\s\S]*一等座 · 01 车 · 02A 号[\s\S]*268.50/);
+          assert.deepEqual(await flights.locator('.ui-card-title').allTextContents(), ['航班出发','航班抵达']);
+          assert.deepEqual(await flights.locator('.ui-flight-card-operator strong').allTextContents(), ['QA 208','QA 208']);
+        }
         assert.ok(texts.every(t => t.includes(state)));
-        snapshots.push(await cards.evaluateAll(list => list.map(card => {
+        const content = await cards.evaluateAll(list => list.map(card => {
           const copy = card.cloneNode(true);
           copy.querySelector('.ui-card-subtitle').remove();
           return copy.textContent;
-        })));
+        }));
+        if (!pending) content.splice(0, 2, content[0] + content[1]);
+        snapshots.push(content);
         assert.equal(await section.locator('time').count(),state === '待安排' ? 0 : 4);
         assert.ok(await cards.evaluateAll(list => list.every(c => c.scrollWidth <= c.clientWidth)));
       }
@@ -34,6 +54,11 @@ const base = process.env.UI_TEST_URL || 'http://127.0.0.1:8000/';
       await page.waitForURL('**/timeline.html');
       assert.equal(await page.locator('[data-trip-card-showcase]').count(),0);
       assert.ok(await page.locator('#timeline-demo [data-card-family]').count());
+      const timelineFlights = page.locator('#timeline-demo [data-card-family="flight"]');
+      assert.deepEqual(await timelineFlights.locator('.trip-event-clock').allTextContents(), ['21:20','07:05']);
+      await page.locator('#timeline-scene').selectOption('finished');
+      assert.equal(await timelineFlights.count(),1);
+      assert.equal(await timelineFlights.locator('.ui-flight-card-endpoint strong').count(),2);
       assert.equal(await page.locator('.ui-page-menu [aria-current]').innerText(),'时间轴');
       if (width < 800) await page.locator('.ui-page-menu-select').selectOption({label:'地图'});
       else await page.locator('.ui-page-menu a[href="maps.html"]').click();
