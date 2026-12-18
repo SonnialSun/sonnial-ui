@@ -5,28 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>导航 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css?v=date-jump">
-  <link rel="stylesheet" href="catalog.css?v=content-grid">
-  <script src="catalog.js?v=section-jump" defer></script>
-  <script src="ui-section-jump.js?v=2" defer></script>
+  <link rel="stylesheet" href="catalog.css?v=hierarchy">
+  <script src="catalog.js?v=hierarchy" defer></script>
+  <script src="ui-section-jump.js?v=hierarchy" defer></script>
 </head>
 <body class="shared-ui">
-<div class="ui-page-shell">
-  <div class="ui-page-sidebar">
-    <header class="ui-page-heading">
-      <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
-      <p class="ui-page-subtitle">预览版 0.1</p>
-    </header>
-    <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
-      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html" aria-current="page">导航</a><a class="ui-menu-item" href="structure.html">面板</a><a class="ui-menu-item" href="dialogs.html">对话框</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">组合示例</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">筛选与设置</a><a class="ui-menu-item" href="maps.html">地图</a><a class="ui-menu-item" href="timeline.html">时间轴</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">页面模板</p><div class="ui-menu-links"><a class="ui-menu-item" href="templates.html">全部模板</a></div></div>
-    </nav>
-  </div>
+<div class="ui-page-shell catalog-shell">
+  <nav class="catalog-primary" aria-label="主栏目"></nav>
+  <aside class="ui-page-sidebar">
+    <p class="ui-menu-group-label"></p>
+    <nav class="ui-page-menu" aria-label="组件库导航"></nav>
+  </aside>
   <main class="ui-page-content">
     <header class="ui-page-heading">
       <div class="ui-stack">
-        <h1 class="ui-page-title">导航</h1>
+        <div class="ui-page-heading">
+          <h1 class="ui-page-title">导航</h1>
+          <p class="ui-page-subtitle">了解跨页导航、页内定位和视图切换。</p>
+        </div>
         <div class="ui-section-jump" role="radiogroup" aria-label="跳转到导航分组">
           <label class="ui-choice"><input type="radio" name="section" value="breadcrumbs" checked><span>路径</span></label>
           <label class="ui-choice"><input type="radio" name="section" value="menu-items"><span>菜单</span></label>
@@ -50,6 +46,10 @@
       <h2 class="ui-section-title" id="menu-items">菜单项</h2>
       <div class="ui-section-content ui-stack">
         <p class="ui-body-description ui-reading">菜单项用于切换页面或独立视图，可按主题分组。计数标记放在主标题行末尾，可加提示文字，也可只显示数字。</p>
+        <div class="ui-subsection">
+          <h3 class="ui-subsection-title">响应式分级导航</h3>
+          <p class="ui-subsection-content ui-reading">桌面并列显示栏目、页面列表和正文。手机在栏目页选择菜单项，进入内容页后隐藏底部导航。点主标题左侧的返回箭头回到原菜单。<a href="layout.html#responsive-navigation">查看布局与返回规范</a></p>
+        </div>
         <div class="ui-grid">
           <div class="ui-subsection">
             <h3 class="ui-subsection-title">单行变体</h3>
@@ -74,14 +74,14 @@
     <section class="ui-section">
       <h2 class="ui-section-title" id="section-jump">页内快速跳转</h2>
       <div class="ui-section-content ui-stack">
-        <p class="ui-body-description ui-reading">试试标题下的单选卡。点「菜单」会滚到菜单示例，继续向下阅读时，选中项随当前位置更新。</p>
+        <p class="ui-body-description ui-reading">桌面从左侧菜单选页，手机从栏目页进入内容。页内单选卡只定位当前页面的分组。点「菜单」会滚到菜单示例，继续向下阅读时，选中项随当前位置更新。</p>
         <div class="ui-subsection">
           <h3 class="ui-subsection-title">什么时候使用</h3>
           <p class="ui-subsection-content ui-reading">同一长页有几组经常交叉查阅的内容时，用简短名称概括每组，按正文顺序排列。所有内容保持可见。切换互斥视图用选项卡，改变结果范围用筛选项，跨页用菜单。</p>
         </div>
         <div class="ui-subsection">
           <h3 class="ui-subsection-title">选择与返回</h3>
-          <p class="ui-subsection-content ui-reading">点按或用方向键选择分组，再点当前项可回到组首。主动跳转写入地址，支持分享、前进和后退。手动滚动只更新选中项。</p>
+          <p class="ui-subsection-content ui-reading">点按或用方向键选择分组，再点当前项可回到组首。主动跳转更新可分享的地址。桌面可逐段前进和后退。手机从栏目页进入后，切换分组不增加返回次数。手动滚动只更新选中项。</p>
         </div>
         <div class="ui-subsection">
           <h3 class="ui-subsection-title" id="date-jump">双行日期跳转</h3>

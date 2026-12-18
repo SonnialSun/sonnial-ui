@@ -22,7 +22,10 @@ for (const group of document.querySelectorAll('.ui-section-jump')) {
 
   function jumpToSection(input) {
     const hash = '#' + encodeURIComponent(input.value);
-    if (location.hash !== hash) location.hash = hash;
+    if (!desktop.matches && group.closest('[data-return-to-menu]')) {
+      history.replaceState(history.state, '', hash);
+      document.getElementById(input.value).scrollIntoView({block: 'start'});
+    } else if (location.hash !== hash) location.hash = hash;
     else document.getElementById(input.value).scrollIntoView({block: 'start'});
   }
   for (const input of choices) {

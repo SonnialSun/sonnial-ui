@@ -60,7 +60,10 @@ const base = process.env.UI_TEST_URL || 'http://127.0.0.1:8000/';
       assert.equal(await timelineFlights.count(),1);
       assert.deepEqual(await timelineFlights.locator('.ui-flight-card-endpoint strong').allTextContents(), ['WST','EBA']);
       assert.equal(await page.locator('.ui-page-menu [aria-current]').innerText(),'时间轴');
-      if (width < 800) await page.locator('.ui-page-menu-select').selectOption({label:'地图'});
+      if (width < 800) {
+        await page.getByRole('link',{name:'返回组合示例'}).click();
+        await page.getByRole('link',{name:'地图',exact:true}).click();
+      }
       else await page.locator('.ui-page-menu a[href="maps.html"]').click();
       await page.waitForURL('**/maps.html');
       await page.goto('map-detail.html');

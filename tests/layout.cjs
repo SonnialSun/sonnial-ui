@@ -16,6 +16,11 @@ async function verifyLayout() {
         return {
           shellWidth: shell.width,
           shellLeft: shell.left,
+          rail: rect('.catalog-primary').width,
+          bounds: [rect('.catalog-primary').left, rect('.catalog-primary').top,
+            innerHeight - rect('.catalog-primary').bottom,
+            rect('.ui-page-sidebar').left - rect('.catalog-primary').right],
+          radius: getComputedStyle(document.querySelector('.catalog-primary')).borderRadius,
           sidebar: rect('.ui-page-sidebar').width,
           content: content.width,
           gutter: content.left - rect('.ui-page-sidebar').right,
@@ -24,10 +29,13 @@ async function verifyLayout() {
       });
       const shellWidth = Math.min(width, 1920);
       assert.equal(desktop.shellWidth, shellWidth, `页面框架宽度 @ ${width}px`);
-      assert.equal(desktop.shellLeft, (width - shellWidth) / 2, `框架居中 @ ${width}px`);
-      assert.equal(desktop.sidebar, 224, `侧栏宽度 @ ${width}px`);
-      assert.equal(desktop.gutter, 32, `列间距 @ ${width}px`);
-      assert.equal(desktop.content, shellWidth - 2 * 24 - 224 - 32, `右侧内容宽度 @ ${width}px`);
+      assert.equal(desktop.shellLeft, 0, `框架起点 @ ${width}px`);
+      assert.deepEqual(desktop.bounds,[16,16,16,12]);
+      assert.equal(desktop.radius,'20px');
+      assert.equal(desktop.rail, 60, '一级导航宽度');
+      assert.equal(desktop.sidebar, 192, `侧栏宽度 @ ${width}px`);
+      assert.equal(desktop.gutter, 0, `列间距 @ ${width}px`);
+      assert.equal(desktop.content, shellWidth - 24 - 16 - 60 - 12 - 192, `右侧内容宽度 @ ${width}px`);
       assert.equal(desktop.overflow, false, `页面横向溢出 @ ${width}px`);
     }
     for (const [width, defaultColumns] of [[320, 1], [390, 1], [600, 1], [799, 1],
@@ -63,7 +71,7 @@ async function verifyLayout() {
     }
     for (const width of [1280, 390, 320]) {
       await page.setViewportSize({width, height: 820});
-      await page.goto(base);
+      await page.goto(new URL('index.html',base).href);
       const layout = await page.locator('#colors').evaluate(title => {
         const section = title.closest('section');
         const rect = element => element.getBoundingClientRect();
@@ -205,9 +213,8 @@ async function verifyLayout() {
       const currentPage = page.locator('.ui-page-menu [aria-current="page"]');
       assert.equal(await currentPage.textContent(), '导航');
       if (width < 800) {
-        const dropdown = page.getByRole('combobox', {name: '组件库导航'});
-        assert.equal(await dropdown.inputValue(), new URL('navigation.html', base).href);
-        await dropdown.selectOption({label: '卡片'});
+        await page.getByRole('link', {name:'返回组件标准'}).click();
+        await page.getByRole('navigation', {name: '组件库导航'}).getByRole('link', {name: '卡片'}).click();
         await page.waitForURL(new URL('cards.html', base).href);
       } else {
         await page.getByRole('navigation', {name: '组件库导航'}).getByRole('link', {name: '卡片'}).click();

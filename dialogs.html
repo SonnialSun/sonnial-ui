@@ -5,26 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>对话框 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css?v=map-layout-2">
-  <link rel="stylesheet" href="catalog.css?v=settings-summary-width">
-  <script src="catalog.js?v=trip-links" defer></script>
+  <link rel="stylesheet" href="catalog.css?v=hierarchy">
+  <script src="catalog.js?v=hierarchy" defer></script>
   <script src="ui-dialog.js?v=confirmation" defer></script>
+  <script src="ui-section-jump.js?v=hierarchy" defer></script>
 </head>
 <body class="shared-ui">
-<div class="ui-page-shell">
-  <div class="ui-page-sidebar">
-    <header class="ui-page-heading">
-      <a class="ui-site-name" href="index.html">Sonnial UI 组件库</a>
-      <p class="ui-page-subtitle">预览版 0.1</p>
-    </header>
-    <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
-      <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html">面板</a><a class="ui-menu-item" href="dialogs.html" aria-current="page">对话框</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">组合示例</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">筛选与设置</a><a class="ui-menu-item" href="maps.html">地图</a><a class="ui-menu-item" href="timeline.html">时间轴</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">页面模板</p><div class="ui-menu-links"><a class="ui-menu-item" href="templates.html">全部模板</a></div></div>
-    </nav>
-  </div>
+<div class="ui-page-shell catalog-shell">
+  <nav class="catalog-primary" aria-label="主栏目"></nav>
+  <aside class="ui-page-sidebar">
+    <p class="ui-menu-group-label"></p>
+    <nav class="ui-page-menu" aria-label="组件库导航"></nav>
+  </aside>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">对话框</h1><p class="ui-page-subtitle">打开独立操作，完成确认或设置后返回原页面。</p></header>
+    <header class="ui-page-heading">
+      <div class="ui-stack">
+        <div class="ui-page-heading">
+          <h1 class="ui-page-title">对话框</h1>
+          <p class="ui-page-subtitle">预览确认操作、响应式设置与结果摘要。</p>
+        </div>
+        <div class="ui-section-jump" role="radiogroup" aria-label="跳转到对话框分组">
+          <label class="ui-choice"><input type="radio" name="section" value="confirmation" checked><span>确认</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="dialogs"><span>响应式</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="settings-summary"><span>摘要</span></label>
+        </div>
+      </div>
+    </header>
     <div class="ui-page-body"><div class="ui-flow catalog-content">
     <section class="ui-section">
       <h2 class="ui-section-title" id="confirmation">确认对话框</h2>

@@ -15,7 +15,143 @@ if (location.pathname.endsWith('/structure.html')) {
   window.addEventListener('hashchange', resolveComponentBookmark);
 }
 
+function buildCatalog(shell) {
+  const directory = shell.classList.contains('catalog-directory');
+  const wide = matchMedia('(min-width: 800px)');
+  const groups = [
+    ['设计规范', 'M4 15 15 4l5 5L9 20H4v-5Zm8-8 2 2m-5 1 2 2m-5 1 2 2', [
+      ['index.html','基础样式'], ['layout.html','布局规范']
+    ]],
+    ['组件标准', 'M3 4h7v7H3zM14 14h7v7h-7zM14 7a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0ZM3 21l3.5-7 3.5 7Z', [
+      ['components.html','按钮与表单'], ['navigation.html','导航'], ['structure.html','面板'],
+      ['dialogs.html','对话框'], ['cards.html','卡片'], ['data.html','数据展示'], ['feedback.html','状态与反馈']
+    ]],
+    ['组合示例', 'M2 8 12 3l10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5', [
+      ['examples.html','筛选与设置'], ['maps.html','地图'], ['timeline.html','时间轴']
+    ]],
+    ['页面模板', 'M3 4h18v16H3zM3 9h18M10 9v11', [
+      ['templates.html','全部模板'],
+      ['templates.html?view=record-list','记录列表'],
+      ['templates.html?view=map-timeline-detail','地图详情'],
+      ['templates.html?view=practice-settings','日语练习']
+    ]]
+  ];
+  const file = location.pathname.split('/').pop() || 'index.html';
+  const groupKey = group => group[2][0][0].split('.')[0];
+  const menuURL = group => group === groups[0] ? 'menu.html' : 'menu.html?group=' + groupKey(group);
+  const key = new URLSearchParams(location.search).get('group');
+  const current = directory
+    ? groups.find(group => groupKey(group) === key) || groups[0]
+    : groups.find(([, , pages]) => pages.some(([url]) => url === file));
+  const [name, , pages] = current;
+  const view = new URLSearchParams(location.search).get('view');
+  const selected = pages.find(([url]) => url === file + '?view=' + view) || pages.find(([url]) => url === file);
+  const primary = shell.querySelector('.catalog-primary');
+  for (const group of groups) {
+    const [label, path, items] = group;
+    const link = document.createElement('a');
+    link.href = directory ? menuURL(group) : group === current ? selected[0] : items[0][0];
+    if (group === current) link.setAttribute('aria-current', 'true');
+    link.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>`;
+    link.setAttribute('aria-label', label);
+    link.title = label;
+    primary.append(link);
+  }
+  if (directory) {
+    const openDesktop = () => {
+      if (wide.matches) location.replace(pages[0][0]);
+    };
+    openDesktop();
+    wide.addEventListener('change', openDesktop);
+    const descriptions = [
+      '了解视觉样式、页面布局与信息层级。',
+      '查看组件的样式、交互和使用规范。',
+      '体验筛选、地图和时间轴的组合交互。',
+      '从完整页面了解组件如何协同工作。'
+    ];
+    document.title = name + ' · Sonnial UI';
+    shell.querySelector('h1').textContent = name;
+    shell.querySelector('.ui-page-subtitle').textContent = descriptions[groups.indexOf(current)];
+    const menu = shell.querySelector('.ui-menu-items');
+    for (const [url, label] of pages) {
+      const item = document.createElement('a');
+      item.className = 'ui-menu-item';
+      item.href = url;
+      item.innerHTML = '<span class="ui-menu-item-label"></span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg>';
+      item.firstElementChild.textContent = label;
+      menu.append(item);
+    }
+    return;
+  }
+  shell.querySelector('aside .ui-menu-group-label').textContent = name;
+  const menu = shell.querySelector('aside .ui-page-menu');
+  for (const item of pages) {
+    const link = document.createElement('a');
+    link.className = 'ui-menu-item';
+    link.href = item[0];
+    link.textContent = item[1];
+    if (item === selected) link.setAttribute('aria-current', 'page');
+    menu.append(link);
+  }
+  const title = shell.querySelector('main h1');
+  title.textContent = selected[1];
+  const brand = document.createElement('a');
+  brand.href = 'index.html';
+  brand.className = 'catalog-brand';
+  brand.setAttribute('aria-label', 'Sonnial UI 首页');
+  const symbol = `<svg aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M21 3H10a7 7 0 0 0-6.1 10.4l4.3-4.3A3 3 0 0 1 10.4 8H16z"/>
+    <path d="M3 21h11a7 7 0 0 0 6.1-10.4l-4.3 4.3a3 3 0 0 1-2.2 1.1H8z"/>
+    <path d="M5 15l5.5-5.5H19L13.5 15z"/>
+  </svg>`;
+  brand.innerHTML = symbol;
+  primary.prepend(brand);
+
+  const back = document.createElement('a');
+  back.className = 'catalog-back ui-button ui-icon-button ui-icon-button--bare';
+  back.href = menuURL(current);
+  back.setAttribute('aria-label', '返回' + name);
+  back.innerHTML = '<svg class="ui-icon" aria-hidden="true"><use href="icons.svg#arrow-left"/></svg>';
+  const heading = title.parentElement;
+  heading.prepend(back);
+  const updateHeading = () => heading.classList.toggle('ui-page-heading--with-back', !wide.matches);
+  updateHeading();
+  wide.addEventListener('change', updateHeading);
+
+  // Reuse the previous directory entry so the browser can restore its scroll position.
+  const fromMenu = document.referrer === back.href && history.length > 1;
+  if (fromMenu) shell.dataset.returnToMenu = '';
+  back.addEventListener('click', event => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (fromMenu) history.back();
+    else location.replace(back.href);
+  });
+  const source = selected[0].includes('?view=')
+    ? shell.querySelector('main .results a[href="' + view + '.html"]') : null;
+  if (source) {
+    document.title = selected[1] + ' · Sonnial UI';
+    title.nextElementSibling.textContent = source.closest('li').querySelector('p').textContent;
+    shell.querySelector('.ui-section-jump').replaceWith(source);
+    const frame = document.createElement('iframe');
+    frame.title = selected[1];
+    frame.src = source.href;
+    frame.addEventListener('load', () => {
+      // Leave the embedded example when following its breadcrumb.
+      frame.contentDocument?.querySelectorAll('a[href$=".html"]').forEach(a => a.target = '_top');
+    });
+    shell.querySelector('.ui-page-body').replaceChildren(frame);
+  }
+}
+
+const catalogShell = document.querySelector('.catalog-shell');
+if (catalogShell) buildCatalog(catalogShell);
+
 for (const menu of document.querySelectorAll('.ui-page-menu')) {
+  if (menu.closest('.catalog-shell')) {
+    if (matchMedia('(min-width: 800px)').matches) menu.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+    continue;
+  }
   const links = [...menu.querySelectorAll('a[href]')];
   if (!links.length) continue;
 
