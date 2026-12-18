@@ -270,6 +270,8 @@ async function verifyLayout() {
             const headingElement = card.querySelector('.ui-card-title');
             const heading = rect(headingElement);
             const description = card.querySelector('.ui-body-description');
+            const firstAction = card.querySelector('.ui-card-locate');
+            const glyph = firstAction.querySelector('.ui-icon');
             return [
               Math.abs(image.height - rect(card.querySelector('.ui-card-media-layout')).height) < 0.5 &&
                 (!widthIsWide(cardBox) || Math.abs(image.width - image.height) < 0.5),
@@ -288,6 +290,8 @@ async function verifyLayout() {
               rect(footer).top - rect(description).bottom,
               rect(footer).height,
               cardBox.bottom - rect(footer).bottom - border,
+              Math.abs(rect(glyph).left - heading.left) < 0.2,
+              Math.abs(heading.left - rect(firstAction).left - 4) < 0.2,
               card.querySelector('.ui-card-locate').textContent.trim(),
             ];
           }),
@@ -298,7 +302,7 @@ async function verifyLayout() {
       assert.deepEqual(geometry.gaps, [4, 4], `卡片间距 @ ${width}px`);
       assert.deepEqual(geometry.border, ['1px', geometry.border[2], geometry.border[2]], `选中边框 @ ${width}px`);
       assert.equal(geometry.selectedBackground, 'rgb(255, 255, 255)', `独立卡片选中背景 @ ${width}px`);
-      assert.deepEqual(geometry.mediaCards, Array.from({length: 4}, () => [true, true, true, true, true, '4px', '4px', 12, 12, 12, 152, 8, 24, 12, '定位']),
+      assert.deepEqual(geometry.mediaCards, Array.from({length: 4}, () => [true, true, true, true, true, '4px', '4px', 12, 12, 12, 152, 8, 24, 12, true, true, '定位']),
         `图片卡片布局及图文按钮间距 @ ${width}px`);
       assert.equal(geometry.overflow, false, `卡片页横向溢出 @ ${width}px`);
       await card.press('Enter');

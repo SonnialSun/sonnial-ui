@@ -633,13 +633,17 @@
   }
   .ui-card-details.ui-button--text { margin-block: 0; }
   .ui-card-details[aria-expanded="true"] .ui-icon { rotate: 90deg; }
-  .ui-card-footer, .ui-card-actions {
+  .ui-card-footer, .ui-card-actions, .ui-inline-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     column-gap: var(--ui-space-3);
   }
   .ui-card-footer { align-items: end; }
+  /* Align the first action's visible content with the adjacent text column. */
+  .ui-inline-actions, .ui-card-media-layout .ui-card-actions {
+    margin-inline-start: calc(-1 * var(--ui-inline-button-padding-inline));
+  }
   .ui-card-actions .ui-button { white-space: nowrap; }
   .ui-card--summary .ui-definition {
     row-gap: var(--ui-card-copy-gap);
