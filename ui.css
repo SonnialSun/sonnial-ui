@@ -43,9 +43,7 @@
     --ui-inline-button-height: var(--ui-space-6);
     --ui-inline-button-line: var(--ui-card-copy-line);
     --ui-inline-button-padding-block: 2px;
-    --ui-inline-button-padding-inline: var(--ui-space-1);
-    /* Use an integer optical allowance for icon-leading action groups. */
-    --ui-inline-actions-icon-offset: 2px;
+    --ui-inline-button-padding-inline: 0px;
     --ui-compact-text-gap: var(--ui-space-1);
     --ui-card-title-gap: var(--ui-compact-text-gap);
     --ui-card-copy-gap: var(--ui-space-1);
@@ -709,14 +707,6 @@
     gap: var(--ui-space-3);
   }
   .ui-card--with-footer > .ui-card-footer { margin-block-start: auto; }
-  /* Align visible content, including the leading glyph's optical whitespace. */
-  .ui-inline-actions, .ui-card-media-layout .ui-card-actions {
-    margin-inline-start: calc(-1 * (var(--ui-inline-button-padding-inline) + var(--ui-inline-actions-optical-inset, 0px)));
-  }
-  .ui-inline-actions[data-leading-icon],
-  .ui-card-media-layout .ui-card-actions:has(> .ui-card-locate:first-child) {
-    --ui-inline-actions-optical-inset: var(--ui-inline-actions-icon-offset);
-  }
   .ui-card-actions .ui-button { white-space: nowrap; }
   .ui-card--summary .ui-definition {
     row-gap: var(--ui-card-copy-gap);
@@ -814,7 +804,7 @@
   .ui-button--text {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     vertical-align: middle;
     min-height: var(--ui-inline-button-height);
     min-width: var(--ui-inline-button-height);
@@ -822,6 +812,10 @@
     font-size: var(--ui-type-body);
     line-height: var(--ui-inline-button-line);
     border-radius: var(--ui-radius-label);
+  }
+  .ui-button--text[aria-pressed="true"] {
+    border-block-end: 1px solid var(--ui-text);
+    padding-block-end: calc(var(--ui-inline-button-padding-block) - 1px);
   }
   .ui-button:is(.ui-button--text, .ui-icon-button--bare):is(:focus-visible, [aria-pressed="true"]) { color: var(--ui-text); }
   @media (hover: hover) {

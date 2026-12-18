@@ -12,6 +12,7 @@
 | 输入框、下拉框、筛选项和选项控件 | `ui.css` | 原生控件保留标签、键盘操作和错误反馈。产品负责查询、选中状态和数据。 |
 | 标签、计数、表格容器和普通说明 | `ui.css` | 使用约定类和状态，产品负责数值、语义和表格内容。表格容器自行滚动。 |
 | 普通面板及内部分区、卡片容器和图片布局 | `ui.css` | 按布局规范处理标题、水平留白和网格。卡片提供真实的链接或按钮时，由产品绑定动作。 |
+| 行内无底色按钮 | `ui-button ui-button--text`，图文加 `ui-button--with-icon` | 左右内边距 0，使用标准图标框与正文对齐；选中使用 `aria-pressed="true"` 及 1 px 底边。操作组使用 `ui-inline-actions`，保留正常间距。 |
 | 可伸展面板 | `ui.css`、`ui-panel.js` | 触发器有 `aria-controls` 和初始 `aria-expanded`，面板正文标记 `ui-panel-body`。验证按钮与正文显隐同步。 |
 | 居中及响应式对话框 | `ui.css`、`ui-dialog.js` | 触发器用 `data-ui-dialog` 指向原生 `dialog`。验证打开、关闭、Escape、初始焦点与返回入口。产品也可保留自己的原生打开机制。 |
 
