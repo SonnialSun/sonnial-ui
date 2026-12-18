@@ -22,8 +22,9 @@ const viewport = root.querySelector('[data-viewport]');
 const tools = root.querySelector('[data-tools]');
 const caption = root.querySelector('[data-caption]');
 const status = root.querySelector('[data-map-status]');
-const list = root.querySelector('[data-list]');
-const detail = root.querySelector('[data-detail]');
+const drawer = document.querySelector('#place-detail');
+const drawerImage = drawer.querySelector('[data-detail-image]');
+const drawerPlaceholder = drawer.querySelector('[data-detail-placeholder]');
 const timelineRoot = root.querySelector('#map-timeline');
 const results = root.querySelector('[data-results]');
 const photoCredit = root.querySelector('[data-photo-credit]');
@@ -34,7 +35,7 @@ const pins = new Map();
 const isAdjacent = () => root.dataset.mapLayout === 'adjacent';
 const scene = isAdjacent() ? examples.trip : examples.places;
 const filters = {category:'',region:''};
-let scope = 'day', selected = null, popup, returnCard, timelineController, activeDay = 0;
+let scope = 'day', selected = null, popup, drawerTrigger, drawerItem, locateAfterClose = false, timelineController, activeDay = 0;
 let camera = {zoom:1, x:50, y:50};
 const visibleItems = () => scene.items.filter(item => (!filters.category || item.category === filters.category) && (!filters.region || item.region === filters.region));
 const mapItems = () => isAdjacent() && scope === 'day' ? visibleItems().filter(item => item.day === activeDay) : visibleItems();
@@ -89,7 +90,7 @@ function openPopup(id) {
   removePopup();
   const pin = pins.get(id);
   if (!pin || pin.hidden) return;
-  popup = openReviewMapPopup({canvas:viewport,pin,item:findItem(id),safeBounds,panBy:(x,y) => {
+  popup = openReviewMapPopup({canvas:viewport,pin,item:findItem(id),detailAction:createPlaceDetailButton(findItem(id)),safeBounds,panBy:(x,y) => {
     const {scaleX,scaleY} = updateMap(); camera.x -= x/scaleX; camera.y -= y/scaleY; updateMap();
   }});
 }
@@ -125,24 +126,57 @@ function renderMap() {
 function textElement(tag, className, text) {
   const element = document.createElement(tag); element.className = className; element.textContent = text; return element;
 }
-function showDetail(item, card) {
-  returnCard = card; select(item.id); removePopup();
-  const heading = detail.querySelector('#detail-title');
-  heading.textContent = item.name;
-  detail.querySelector('[data-detail-subtitle]').textContent = item.localName;
-  detail.querySelector('[data-detail-image]').src = item.image;
-  detail.querySelector('[data-detail-description]').textContent = item.description;
-  list.hidden = true; detail.hidden = false;
-  root.querySelector('.map-shell-content').setAttribute('aria-labelledby','detail-title');
-  root.querySelector('.map-shell-content').scrollTop = 0;
-  heading.focus({preventScroll:true});
-  if (!wide.matches) heading.scrollIntoView({block:'start',behavior:'instant'});
+function createPlaceDetailButton(item, stretched = false) {
+  const button = textElement('button','ui-button ui-button--text ui-button--with-icon ui-button--icon-after ui-card-details','');
+  button.type = 'button';
+  if (stretched) button.classList.add('ui-card-action');
+  button.setAttribute('aria-label','查看地点详情：'+item.name);
+  button.setAttribute('aria-haspopup','dialog');
+  button.setAttribute('aria-controls',drawer.id);
+  button.innerHTML = '<span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg>';
+  button.addEventListener('click',()=>showDetail(item,button));
+  return button;
 }
-function showList(restoreFocus = false) {
-  list.hidden = false; detail.hidden = true;
-  root.querySelector('.map-shell-content').setAttribute('aria-labelledby','results-title');
-  if (restoreFocus) returnCard?.focus();
+function showDetail(item, trigger) {
+  drawerTrigger = trigger;
+  drawerItem = item;
+  locateAfterClose = false;
+  drawer.querySelector('#place-detail-title').textContent = item.name;
+  drawer.querySelector('[data-detail-subtitle]').textContent = item.localName;
+  drawer.querySelector('[data-detail-region]').textContent = item.region;
+  drawer.querySelector('[data-detail-description]').textContent = item.description;
+  drawerImage.hidden = !item.image;
+  drawerPlaceholder.hidden = Boolean(item.image);
+  if (item.image) drawerImage.src = item.image;
+  else drawerImage.removeAttribute('src');
+  openUiDialog(drawer);
+  drawer.querySelector('.ui-dialog-body').scrollTop = 0;
 }
+drawerImage.addEventListener('error',()=>{
+  drawerImage.hidden = true;
+  drawerPlaceholder.hidden = false;
+});
+drawer.querySelector('[data-drawer-parent]').addEventListener('click',event=>{
+  event.preventDefault();
+  drawer.close();
+});
+drawer.querySelector('[data-drawer-locate]').addEventListener('click',()=>{
+  locateAfterClose = true;
+  drawer.close();
+});
+drawer.addEventListener('close',()=>{
+  if (locateAfterClose) {
+    if (isAdjacent() && drawerItem.day !== activeDay) timelineController.selectDay(String(drawerItem.day),{move:false});
+    select(drawerItem.id);
+    locateSelected();
+  } else if (drawerTrigger?.isConnected) drawerTrigger.focus({preventScroll:true});
+});
+drawer.addEventListener('click',event=>{
+  if (event.target !== drawer) return;
+  const bounds = drawer.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) drawer.close();
+});
 function renderTimeline() {
   const items = visibleItems();
   const dates = ['2027-04-09','2027-04-10','2027-04-11'];
@@ -153,7 +187,7 @@ function renderTimeline() {
     days,
     renderEvent(item,{select}) {
       return createTripCard({family:'media', category:item.category, title:item.name, subtitle:item.localName,
-        detail:'合成记录', image:item.image, imageAlt:item.imageAlt}, {onLocate:select});
+        detail:'合成记录', image:item.image, imageAlt:item.imageAlt}, {onLocate:select,detailAction:createPlaceDetailButton(item)});
     },
     onDateChange(id) {
       activeDay = Number(id); selected = null; resetCamera(); status.textContent = '合成底图'; renderMap();
@@ -168,7 +202,7 @@ function renderTimeline() {
 }
 function renderContent() {
   if (isAdjacent()) renderTimeline();
-  else {showList(); renderList();}
+  else renderList();
 }
 function renderList() {
   results.replaceChildren();
@@ -176,13 +210,15 @@ function renderList() {
   root.querySelector('[data-count]').textContent = `共 ${items.length} 条记录`;
   if (!items.length) results.append(textElement('p','ui-body-description','没有符合筛选条件的地点。'));
   for (const item of items) {
-    const card = textElement('button','ui-card ui-card--compact-media',''); card.type = 'button'; card.dataset.item = item.id;
+    const card = textElement('article','ui-card ui-card--compact-media ui-card--actionable',''); card.dataset.item = item.id;
     const image = document.createElement('img'); image.className = 'ui-card-image'; image.src = item.image; image.alt = '';
     const body = textElement('span','ui-card-body',''); const header = textElement('span','ui-card-header','');
     header.append(textElement('strong','ui-card-title',item.name),textElement('span','ui-card-subtitle',item.localName));
     const tag = textElement('span','ui-label',item.category); tag.dataset.tone = 'strong';
-    body.append(header,tag); card.append(image,body);
-    card.addEventListener('click',() => showDetail(item,card)); results.append(card);
+    const heading = textElement('div','ui-card-heading','');
+    heading.append(header,createPlaceDetailButton(item,true));
+    body.append(heading,tag); card.append(image,body);
+    results.append(card);
   }
 }
 function renderFilters() {
@@ -209,8 +245,6 @@ function respondToWidth() {
   if (wide.matches) {filterBody.hidden = false; filterToggle.setAttribute('aria-expanded','true');}
   removePopup(); resetCamera(); updateMap();
 }
-root.querySelector('[data-back]')?.addEventListener('click',() => {removePopup(); showList(true);});
-root.querySelector('[data-locate]')?.addEventListener('click',locateSelected);
 root.querySelectorAll('[data-scope]').forEach(button => button.addEventListener('click',() => switchScope(button.dataset.scope)));
 tools.addEventListener('click',event => {
   const action = event.target.closest('[data-zoom]')?.dataset.zoom;

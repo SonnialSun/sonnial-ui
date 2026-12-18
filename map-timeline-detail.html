@@ -8,13 +8,14 @@
   <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css">
   <link rel="stylesheet" href="assets/map-timeline/timeline.css">
   <link rel="stylesheet" href="assets/map-timeline/trip-cards.css?v=tickets-2">
-  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=map-layout-3">
+  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=place-drawer-1">
   <script defer src="ui-panel.js"></script>
+  <script defer src="ui-dialog.js"></script>
   <script defer src="assets/map-timeline/trips-map-source.js"></script>
-  <script defer src="assets/map-timeline/ui-map-review.js"></script>
+  <script defer src="assets/map-timeline/ui-map-review.js?v=place-drawer-1"></script>
   <script defer src="assets/map-timeline/ui-timeline-candidate.js"></script>
-  <script defer src="assets/map-timeline/ui-trip-cards.js?v=tickets-2"></script>
-  <script defer src="assets/map-timeline/map-shell.js?v=map-layout-3"></script>
+  <script defer src="assets/map-timeline/ui-trip-cards.js?v=place-drawer-1"></script>
+  <script defer src="assets/map-timeline/map-shell.js?v=place-drawer-1"></script>
 </head>
 <body class="shared-ui">
   <main class="map-shell" data-map-layout="adjacent" aria-label="地图详情模板">
@@ -64,5 +65,34 @@
       </div>
     </section>
   </main>
+  <dialog class="ui-dialog ui-dialog--responsive map-place-drawer" id="place-detail" aria-labelledby="place-detail-title">
+    <header class="ui-dialog-header">
+      <div class="ui-page-heading">
+        <nav class="ui-breadcrumbs" aria-label="地点详情面包屑">
+          <ol><li><a href="map-timeline-detail.html" data-drawer-parent>山湖三日行</a></li><li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg><span aria-current="page">地点详情</span></li></ol>
+        </nav>
+        <h2 class="ui-dialog-title" id="place-detail-title" tabindex="-1" autofocus></h2>
+        <p class="ui-page-subtitle" data-detail-subtitle></p>
+      </div>
+      <form method="dialog"><button type="submit" class="ui-button ui-icon-button ui-icon-button--bare" aria-label="关闭地点详情"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button></form>
+    </header>
+    <div class="ui-dialog-body ui-flow">
+      <div class="ui-section">
+        <img class="map-detail-photo" alt="公开自然示意照片" data-detail-image hidden>
+        <div class="map-detail-photo ui-card-image-placeholder" data-detail-placeholder hidden>暂无照片</div>
+      </div>
+      <section class="ui-section">
+        <h3 class="ui-section-title">位置</h3>
+        <div class="ui-section-content ui-stack">
+          <div data-detail-region></div>
+          <div class="ui-inline-actions" data-leading-icon="location"><button type="button" class="ui-button ui-button--text ui-button--with-icon" data-drawer-locate><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#location"/></svg><span>定位</span></button></div>
+        </div>
+      </section>
+      <section class="ui-section">
+        <h3 class="ui-section-title">地点资料</h3>
+        <p class="ui-section-content ui-body-description" data-detail-description></p>
+      </section>
+    </div>
+  </dialog>
 </body>
 </html>

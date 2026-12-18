@@ -16,7 +16,14 @@ body { margin: 0; background: var(--ui-canvas); }
 .map-shell-caption > *:not(:empty) { background: var(--ui-highlight); border-radius: var(--ui-radius-control); padding: var(--ui-space-1) var(--ui-space-2); margin: 0; }
 .map-shell-caption > :empty { display: none; }
 .map-shell-content [data-results] .ui-card { inline-size: 100%; }
-.map-detail-photo { display: block; width: 100%; max-height: 240px; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--ui-radius-control); }
+.map-place-drawer [hidden] { display: none !important; }
+.map-detail-photo { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--ui-radius-control); }
+.map-detail-photo.ui-card-image-placeholder { display: grid; }
+.map-place-drawer .ui-dialog-header { align-items: start; }
+body:has(.map-place-drawer[open]) { overflow: hidden; }
+.map-shell-content [data-results] .ui-card-header { min-width: 0; }
+.map-shell-content [data-results] .ui-card-heading { align-items: start; }
+.map-shell-content [data-results] .ui-card-title { overflow-wrap: anywhere; }
 .map-shell-timeline, #map-timeline { min-inline-size: 0; }
 .map-shell-timeline .timeline-date-strip { padding-inline: var(--ui-space-3); }
 .map-shell-timeline .timeline-panel-body {

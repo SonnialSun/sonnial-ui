@@ -57,6 +57,24 @@ async function openTemplate(page,name,url) {
   await template.waitForURL(new URL(url,base).href);
   return template;
 }
+async function checkDrawer(page,width,trigger,title,placeholder=false) {
+  await trigger.click();
+  const drawer = page.getByRole('dialog',{name:title});
+  await drawer.waitFor();
+  const bounds = await drawer.boundingBox();
+  assert(Math.abs(bounds.x+bounds.width-(width-16))<2 || width<800);
+  if(width>=800) {
+    assert(Math.abs(bounds.y-16)<2);
+    assert(Math.abs(bounds.height-768)<2);
+  } else {
+    assert(Math.abs(bounds.x-(width-bounds.width)/2)<2);
+    assert(bounds.width<=width-30);
+  }
+  assert.equal(await drawer.locator('[data-detail-placeholder]').isVisible(),placeholder);
+  if(!placeholder) await drawer.locator('img').evaluate(image=>image.decode());
+  assert.equal(await drawer.locator('#place-detail-title').evaluate(el=>getComputedStyle(el).outlineStyle),'none');
+  return drawer;
+}
 async function checkSplit(page,width) {
   const frame = page.locator('[data-viewport]');
   const cards = page.locator('[data-results] button');
@@ -65,7 +83,7 @@ async function checkSplit(page,width) {
   await checkHeader(page,['地点类别','所在区域'],'地图详情');
   const rhythm = await page.evaluate(()=>{
     const box=selector=>document.querySelector(selector).getBoundingClientRect();
-    return [box('[data-count]').top-box('#results-title').bottom,box('[data-results] button').top-box('[data-count]').bottom];
+    return [box('[data-count]').top-box('#results-title').bottom,box('[data-results] .ui-card').top-box('[data-count]').bottom];
   });
   assert.deepEqual(rhythm,[12,8]);
   assert.equal(await page.locator('[data-timeline]').count(),0);
@@ -87,16 +105,20 @@ async function checkSplit(page,width) {
   const tools = await page.locator('[data-tools]').boundingBox();
   assert(popup.y>=tools.y+tools.height-1);
   if(width>=1100) {assert(popup.x>=layout.left[2]); assert(popup.x+popup.width<=layout.content[0]);}
+  const popupDetails = frame.getByRole('button',{name:'查看地点详情：松林观察台'});
+  const popupDrawer = await checkDrawer(page,width,popupDetails,'松林观察台');
+  await popupDrawer.getByRole('button',{name:'关闭地点详情'}).click();
+  assert(await popupDetails.evaluate(el=>document.activeElement===el));
   await close.press('Escape');
   assert(await pin.evaluate(el=>document.activeElement===el));
   await page.getByRole('button',{name:'放大地图'}).click();
   await page.getByRole('button',{name:'恢复地图范围'}).click();
-  await cards.first().click();
-  assert.equal(await page.locator('#detail-title').innerText(),'松林观察台');
-  await page.getByRole('button',{name:'定位',exact:true}).click();
-  await close.waitFor(); await close.press('Escape');
-  await page.getByRole('button',{name:'返回列表'}).click();
+  const drawer = await checkDrawer(page,width,cards.first(),'松林观察台');
+  await page.keyboard.press('Escape');
   assert(await cards.first().evaluate(el=>document.activeElement===el));
+  await checkDrawer(page,width,cards.first(),'松林观察台');
+  await drawer.getByRole('button',{name:'定位',exact:true}).click();
+  await close.waitFor(); await close.press('Escape');
   const categories = page.getByRole('group',{name:'地点类别'});
   const regions = page.getByRole('group',{name:'所在区域'});
   await categories.getByRole('button',{name:'休息区'}).click();
@@ -137,6 +159,18 @@ async function checkAdjacent(page,width) {
   await dateButtons.nth(1).click();
   assert.equal(await dateButtons.nth(1).getAttribute('aria-pressed'),'true');
   assert.equal(await frame.getByRole('button',{name:/山谷入口/}).count(),1);
+  const detail = page.getByRole('button',{name:'查看地点详情：山谷入口'});
+  await detail.scrollIntoViewIfNeeded();
+  const oldScroll = await scroller.evaluate(el=>el.scrollTop);
+  const drawer = await checkDrawer(page,width,detail,'山谷入口');
+  await drawer.getByRole('button',{name:'关闭地点详情'}).click();
+  assert(await detail.evaluate(el=>document.activeElement===el));
+  assert.equal(await scroller.evaluate(el=>el.scrollTop),oldScroll);
+  assert.equal(await dateButtons.nth(1).getAttribute('aria-pressed'),'true');
+  const emptyPhoto = page.getByRole('button',{name:'查看地点详情：东岸旅馆'});
+  await checkDrawer(page,width,emptyPhoto,'东岸旅馆',true);
+  await page.keyboard.press('Escape');
+  assert(await emptyPhoto.evaluate(el=>document.activeElement===el));
   const locate = page.getByRole('button',{name:'在地图定位山谷入口'});
   await locate.click();
   const close = frame.getByRole('button',{name:'关闭地点信息'});

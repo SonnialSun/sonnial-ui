@@ -50,7 +50,7 @@ function activateReviewRoutes(root, status) {
   }
 }
 
-function openReviewMapPopup({canvas,pin,item,panBy,safeBounds}) {
+function openReviewMapPopup({canvas,pin,item,panBy,safeBounds,detailAction}) {
   canvas.querySelector('.review-popup')?.remove();
   const popup = document.createElement('article');
   popup.className = 'review-popup';
@@ -69,7 +69,12 @@ function openReviewMapPopup({canvas,pin,item,panBy,safeBounds}) {
   const title = document.createElement('h3');
   title.className = 'ui-card-title';
   title.textContent = item.name;
-  copy.append(title);
+  if (detailAction) {
+    const heading = document.createElement('div');
+    heading.className = 'ui-card-heading';
+    heading.append(title,detailAction);
+    copy.append(heading);
+  } else copy.append(title);
   if (item.localName) {
     const subtitle = document.createElement('p');
     subtitle.className = 'ui-body-description';

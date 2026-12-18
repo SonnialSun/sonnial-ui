@@ -60,7 +60,7 @@ function flightEventRoute(route, ticket) {
   route.append(airport, tripCardIcon(tripCardPlane), clock);
 }
 
-function createTripCard(data, {onLocate} = {}) {
+function createTripCard(data, {onLocate, detailAction} = {}) {
   const flight = data.family === 'flight';
   const transport = data.family === 'transport';
   const routeCard = flight || transport;
@@ -78,6 +78,7 @@ function createTripCard(data, {onLocate} = {}) {
   const subtitle = [data.state, data.subtitle].filter(Boolean).join(' · ');
   if (subtitle) titles.append(tripCardElement('p','ui-card-subtitle',subtitle));
   heading.append(titles);
+  if (!routeCard && detailAction) heading.append(detailAction);
   let locate;
   if (onLocate) {
     locate = tripCardElement('button','ui-button ui-button--text ui-button--with-icon ' + (flight ? 'ui-flight-card-action' : 'ui-card-locate'));
