@@ -88,6 +88,7 @@ function openPopup(id) {
   popup = openReviewMapPopup({canvas:viewport,pin,item:findItem(id),detailAction:createPlaceDetailButton(findItem(id)),safeBounds,panBy:(x,y) => {
     const {scaleX,scaleY} = updateMap(); camera.x -= x/scaleX; camera.y -= y/scaleY; updateMap();
   }});
+  if (!wide.matches) viewport.scrollIntoView({block:'nearest',behavior:'instant'});
 }
 function locateSelected() {
   if (selected == null) return;

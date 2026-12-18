@@ -38,7 +38,8 @@
   z-index: 120;
   isolation: isolate;
   display: grid;
-  grid-template-rows: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--ui-space-2);
   inline-size: min(224px, calc(100% - 24px), var(--review-popup-max, 100%));
   max-block-size: var(--review-popup-max-height, none);
   background: var(--ui-white);
@@ -59,9 +60,6 @@
   border-block-end: var(--review-tip-length) solid var(--ui-white);
 }
 .review-popup-content {
-  display: grid;
-  align-content: start;
-  gap: var(--ui-space-2);
   min-block-size: 0;
   min-inline-size: 0;
   overflow: auto;
@@ -81,8 +79,9 @@
 }
 .review-popup-media img { display: block; block-size: 100%; inline-size: 100%; object-fit: cover; min-block-size: 0; }
 .review-popup-copy :is(h3,p) { margin: 0; overflow-wrap: anywhere; }
-.review-popup .ui-icon-button { position: absolute; inset: 0 0 auto auto; }
-/* Keep the bare close glyph legible on light and dark photo regions. */
-.review-popup-close-contrast { stroke: var(--ui-white); stroke-width: 4; }
+.review-popup-copy { gap: var(--ui-gap-subsection-content); }
+.review-popup-copy .ui-card-heading { align-items: center; }
+.review-popup-copy .ui-icon-button { flex: none; }
+.review-popup-actions { justify-content: end; }
 .review-map-detail-status { position: absolute; inset: auto auto 12px 12px; z-index: 10; background: var(--ui-white); padding: 4px 8px; border-radius: 8px; }
 .review-map-detail-status:empty { display: none; }

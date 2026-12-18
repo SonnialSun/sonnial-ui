@@ -71,28 +71,35 @@ function openReviewMapPopup({canvas,pin,item,panBy,safeBounds,detailAction}) {
   } else placeholder();
   const copy = document.createElement('div');
   copy.className = 'ui-card-body review-popup-copy';
+  const heading = document.createElement('div');
+  heading.className = 'ui-card-heading';
+  const labels = document.createElement('div');
+  labels.className = 'ui-card-header';
   const title = document.createElement('h3');
   title.className = 'ui-card-title';
   title.textContent = item.name;
-  if (detailAction) {
-    const heading = document.createElement('div');
-    heading.className = 'ui-card-heading';
-    heading.append(title,detailAction);
-    copy.append(heading);
-  } else copy.append(title);
+  labels.append(title);
   if (item.localName) {
     const subtitle = document.createElement('p');
     subtitle.className = 'ui-card-subtitle';
     subtitle.textContent = item.localName;
-    copy.append(subtitle);
+    labels.append(subtitle);
   }
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'ui-button ui-icon-button ui-icon-button--bare';
   close.setAttribute('aria-label','关闭地点信息');
-  close.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="review-popup-close-contrast" d="m6 6 12 12M18 6 6 18"/><path d="m6 6 12 12M18 6 6 18"/></svg>';
-  content.append(media,copy);
-  popup.append(content,close);
+  close.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+  heading.append(labels,close);
+  copy.append(heading);
+  if (detailAction) {
+    const actions = document.createElement('div');
+    actions.className = 'ui-card-actions review-popup-actions';
+    actions.append(detailAction);
+    copy.append(actions);
+  }
+  content.append(media);
+  popup.append(content,copy);
   canvas.append(popup);
 
   const dismiss = () => {

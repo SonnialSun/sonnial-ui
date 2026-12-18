@@ -14,6 +14,8 @@ async function checkPopup(page, container, pin, withPhoto) {
     const box = card.getBoundingClientRect();
     const anchor = marker.getBoundingClientRect();
     const photo = image.getBoundingClientRect();
+    const closeBox = close.getBoundingClientRect();
+    const visiblePhotoBottom = Math.min(photo.bottom,card.querySelector(".review-popup-content").getBoundingClientRect().bottom);
     const style = getComputedStyle(card);
     const tip = getComputedStyle(card,'::after');
     const probe = document.createElement('article');
@@ -33,6 +35,8 @@ async function checkPopup(page, container, pin, withPhoto) {
       expectedInset:parseFloat(padding)+parseFloat(style.borderTopWidth),
       ratio:photo.width/photo.height,
       hasPhoto: Boolean(image.querySelector('img')) === expectedPhoto,
+      closeClearance: closeBox.top-visiblePhotoBottom,
+      closeHit: close.contains(document.elementFromPoint(closeBox.left+closeBox.width/2,closeBox.top+closeBox.height/2)),
       placeholder: image.classList.contains('ui-card-image-placeholder'),
       close: {bare:close.classList.contains('ui-icon-button--bare'),background:getComputedStyle(close).backgroundColor,shadow:getComputedStyle(close).boxShadow},
       pinVisible: marker.contains(document.elementFromPoint(expectedX,anchor.top+anchor.height/2)),
@@ -49,6 +53,7 @@ async function checkPopup(page, container, pin, withPhoto) {
   assert(geometry.photoInsets.every(inset=>Math.abs(inset-geometry.expectedInset)<1.1),JSON.stringify(geometry));
   assert(Math.abs(geometry.ratio-16/9)<0.025,JSON.stringify(geometry));
   assert(geometry.hasPhoto && geometry.placeholder===!withPhoto);
+  assert(geometry.closeClearance>=0 && geometry.closeHit,JSON.stringify(geometry));
   assert.deepEqual(geometry.close,{bare:true,background:'rgba(0, 0, 0, 0)',shadow:'none'});
   assert(geometry.insideMap && geometry.noHorizontalOverflow,JSON.stringify(geometry));
   const toolbar = page.locator('#map-sample .map-toolbar:visible, [data-tools]:visible');
