@@ -1,67 +1,75 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>地图详情 · Sonnial UI</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地图详情模板 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css?v=inline-text-button-5">
   <link rel="stylesheet" href="assets/map-timeline/trips-map-source.css">
   <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css">
-  <link rel="stylesheet" href="assets/map-timeline/map-page.css">
-  <script src="assets/map-timeline/trips-map-source.js" defer></script>
-  <script src="assets/map-timeline/ui-map-review.js" defer></script>
-  <script src="assets/map-timeline/map-page.js" defer></script>
-  <script src="assets/map-timeline/map-detail-examples.js" defer></script>
+  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=map-detail-1">
+  <script defer src="ui-panel.js"></script>
+  <script defer src="assets/map-timeline/trips-map-source.js"></script>
+  <script defer src="assets/map-timeline/ui-map-review.js"></script>
+  <script defer src="assets/map-timeline/map-shell.js?v=map-detail-1"></script>
 </head>
-<body class="shared-ui map-page-body">
-  <main id="map-page" class="map-page" data-view="map">
-    <header class="map-page-nav ui-panel">
-      <div class="ui-page-heading ui-page-heading--with-back">
+<body class="shared-ui">
+  <main class="map-shell" aria-label="地图详情模板">
+    <aside class="ui-panel map-shell-context" aria-labelledby="page-title">
+      <header class="ui-page-heading ui-page-heading--with-back">
         <a class="ui-button ui-icon-button ui-icon-button--bare" href="templates.html" aria-label="返回页面模板"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#arrow-left"/></svg></a>
-        <h1 class="ui-page-title">地图详情</h1>
-        <p class="ui-page-subtitle">Sonnial UI · 页面模板</p>
-      </div>
-      <nav class="ui-stack" aria-label="主导航" data-main-nav>
-        <button type="button" class="ui-menu-item" aria-current="page" data-scene="trip">完成行程</button>
-        <button type="button" class="ui-menu-item" data-scene="city">城市探索</button>
+        <h1 class="ui-page-title" id="page-title">地点浏览</h1>
+        <p class="ui-page-subtitle" id="page-subtitle">查看位置与资料。</p>
+      </header>
+      <nav class="ui-menu-items" aria-label="示例内容">
+        <button class="ui-menu-item" type="button" data-scene="places" aria-current="page">地点浏览</button>
+        <button class="ui-menu-item" type="button" data-scene="monitoring">生态监测</button>
       </nav>
-    </header>
-
-    <div class="map-page-switch" role="group" aria-label="地图与列表视图">
-      <button type="button" class="ui-button" data-show-view="map" aria-controls="map-section" aria-pressed="true">地图</button>
-      <button type="button" class="ui-button" data-show-view="list" aria-controls="content-section" aria-pressed="false">列表</button>
-    </div>
-
-    <section class="map-page-content" id="content-section" aria-labelledby="content-title">
-      <div class="ui-stack" data-list>
-        <header class="ui-page-heading">
-          <h2 class="ui-page-title" tabindex="-1" id="content-title" data-list-heading></h2>
-          <p class="ui-page-subtitle" data-scene-description></p>
-        </header>
-        <ul class="map-page-results" data-results></ul>
-      </div>
-      <section class="ui-stack" data-detail hidden aria-labelledby="detail-title">
-        <div><button type="button" class="ui-button" data-back>返回列表</button></div>
-        <header class="ui-page-heading">
-          <h2 class="ui-page-title" tabindex="-1" id="detail-title" data-detail-heading></h2>
-          <p class="ui-page-subtitle" data-detail-subtitle></p>
-        </header>
-        <div class="ui-stack" data-detail-body></div>
-        <div><button type="button" class="ui-button" data-locate>在地图定位</button></div>
+      <section class="ui-panel map-shell-filters" aria-labelledby="filter-title">
+        <div class="ui-panel-header">
+          <h2 class="ui-panel-title" id="filter-title">类别筛选</h2>
+          <button type="button" class="ui-button ui-icon-button ui-icon-button--bare ui-panel-toggle" aria-label="类别筛选" aria-expanded="true" aria-controls="filter-body"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></button>
+        </div>
+        <div class="ui-panel-body" id="filter-body">
+          <div class="ui-filter-options" role="group" aria-label="类别筛选" data-filters></div>
+        </div>
       </section>
-    </section>
-
-    <section class="map-page-map" id="map-section" aria-labelledby="map-title">
-      <div class="map-page-map-toolbar" role="group" aria-label="地图工具栏" data-map-toolbar>
-        <h2 class="ui-subsection-title" id="map-title" tabindex="-1">地图</h2>
-        <button type="button" class="ui-button ui-icon-button" data-zoom="in" aria-label="放大地图">＋</button>
-        <button type="button" class="ui-button ui-icon-button" data-zoom="out" aria-label="缩小地图">−</button>
-        <button type="button" class="ui-button" data-zoom="reset" aria-label="恢复地图范围">复位</button>
+    </aside>
+    <section class="map-shell-map" aria-label="地图">
+      <div class="map-shell-viewport" role="region" aria-label="合成地图画布" data-viewport></div>
+      <div class="map-shell-tools" role="group" aria-label="地图工具栏" data-tools>
+        <button class="ui-button ui-icon-button" type="button" data-zoom="in" aria-label="放大地图">＋</button>
+        <button class="ui-button ui-icon-button" type="button" data-zoom="out" aria-label="缩小地图"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#minus"/></svg></button>
+        <button class="ui-button ui-button--with-icon" type="button" data-zoom="reset" aria-label="恢复地图范围"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#refresh"/></svg><span>复位</span></button>
       </div>
-      <div class="map-page-drawing" role="region" aria-label="合成地图画布" data-map-viewport></div>
-      <div class="map-page-map-footer">
+      <div class="map-shell-caption" data-caption>
+        <div data-legend></div>
         <p class="ui-body-description" role="status" data-map-status>合成底图</p>
-        <button type="button" class="ui-button" data-view-selected hidden>查看详情</button>
+      </div>
+    </section>
+    <section class="ui-panel map-shell-content" aria-labelledby="results-title">
+      <div class="ui-flow" data-list>
+        <section class="ui-section">
+          <h2 class="ui-section-title" id="results-title" tabindex="-1">地点列表</h2>
+          <div class="ui-section-content ui-stack">
+            <p class="ui-body-description" role="status" data-count></p>
+            <div class="ui-stack" data-results></div>
+            <p class="ui-body-description">示意照片来自 Unsplash · <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Mary Brennan</a>、<a href="https://unsplash.com/photos/a-view-of-a-mountain-with-trees-in-the-foreground-Wk53M_jU_0w">Ali Kazal</a>、<a href="https://unsplash.com/photos/majestic-mountains-loom-above-a-dense-forest-HBsmzKuGyuI">Andrei R. Popescu</a>、<a href="https://unsplash.com/photos/landscape-photography-of-trees-reflection-on-water-aYQ6ijVfE-k">Pietro De Grandi</a> · <a href="https://unsplash.com/license">授权说明</a>。</p>
+          </div>
+        </section>
+      </div>
+      <div class="ui-flow" data-detail hidden>
+        <header class="ui-page-heading ui-stack">
+          <div><button type="button" class="ui-button ui-button--text ui-button--with-icon" data-back><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#arrow-left"/></svg><span>返回列表</span></button></div>
+          <div><h2 class="ui-page-title" id="detail-title" tabindex="-1"></h2><p class="ui-page-subtitle" data-detail-subtitle></p></div>
+        </header>
+        <section class="ui-section">
+          <h3 class="ui-section-title">资料</h3>
+          <div class="ui-section-content ui-stack">
+            <img class="map-detail-photo" alt="公开自然示意照片" data-detail-image>
+            <p class="ui-reading" data-detail-description></p>
+            <div class="ui-inline-actions" data-leading-icon="location"><button type="button" class="ui-button ui-button--text ui-button--with-icon" data-locate><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#location"/></svg><span>定位</span></button></div>
+          </div>
+        </section>
       </div>
     </section>
   </main>
