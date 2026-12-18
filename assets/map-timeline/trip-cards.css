@@ -30,31 +30,17 @@
   color: var(--ui-muted);
   line-height: calc(var(--ui-type-section) * 1.6);
 }
-@container (width < 264px) {
-  .ui-flight-card-route { --ticket-place-size: 28px; }
-}
-@container (width < 248px) {
-  .ui-flight-card-route { --ticket-place-size: 26px; }
-}
-@container (width < 232px) {
-  .ui-flight-card-route { --ticket-place-size: 24px; }
-}
-@container (width < 216px) {
-  .ui-flight-card-route { --ticket-place-size: 22px; }
-}
-@container (width < 200px) {
-  .ui-flight-card-route { --ticket-place-size: 20px; }
-}
-@container (width < 184px) {
-  .ui-flight-card-route { --ticket-place-size: var(--ui-type-section); }
-}
 @container (width < 224px) {
+  .ui-flight-card-route { --ticket-place-size: 24px; }
   [data-card-family] .ui-flight-card-heading .ui-card-header { display: contents; }
   [data-card-family] .ui-flight-card-heading .ui-card-subtitle { grid-area: 2 / 1 / auto / -1; }
   .ui-flight-card-heading { row-gap: var(--ui-card-title-gap); }
   .trip-flight-event { grid-template-columns: minmax(0, 1fr) auto; }
   .trip-flight-event > .ui-icon { display: none; }
   .trip-flight-event .ui-flight-card-endpoint > div { line-height: 1.6; }
+}
+@container (width < 176px) {
+  .ui-flight-card-route { --ticket-place-size: 22px; }
 }
 @container (width < 160px) {
   .ui-flight-card-route { grid-template-columns: minmax(0, 1fr); }

@@ -78,7 +78,7 @@
     <div class="ui-subsection">
       <h3 class="ui-subsection-title" id="flight-cards">航班卡片</h3>
       <div class="ui-subsection-content ui-stack">
-        <p class="ui-body-description ui-reading">按出发、抵达和承运信息组织航班摘要，航段入口提供补充信息。</p>
+        <p class="ui-body-description ui-reading">用大字突出机场代码，机场名称和航站楼辅助识别。</p>
         <div class="ui-card-grid">
           <article class="ui-card ui-flight-card">
             <div class="ui-flight-card-heading">
@@ -89,9 +89,9 @@
               </button>
             </div>
             <div class="ui-flight-card-route">
-              <div class="ui-flight-card-endpoint"><span>出发</span><strong>上海浦东</strong><time class="trip-event-clock">18:35</time><div>PVG · T2 · 北京时间</div></div>
+              <div class="ui-flight-card-endpoint"><span>出发</span><strong>PVG</strong><time class="trip-event-clock">18:35</time><div>上海浦东 T2 · 北京时间</div></div>
               <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
-              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>东京羽田</strong><time class="trip-event-clock">22:30</time><div>HND · T3 · 日本时间</div></div>
+              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>HND</strong><time class="trip-event-clock">22:30</time><div>东京羽田 T3 · 日本时间</div></div>
             </div>
             <div class="ui-flight-card-operator"><span class="ui-flight-card-brand">示例航空</span><strong>QA 208</strong></div>
           </article>
@@ -104,9 +104,9 @@
               </button>
             </div>
             <div class="ui-flight-card-route">
-              <div class="ui-flight-card-endpoint"><span>出发</span><strong>东京羽田</strong><time class="trip-event-clock">13:10</time><div>HND · T3 · 日本时间</div></div>
+              <div class="ui-flight-card-endpoint"><span>出发</span><strong>HND</strong><time class="trip-event-clock">13:10</time><div>东京羽田 T3 · 日本时间</div></div>
               <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
-              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>上海浦东</strong><time class="trip-event-clock">15:30</time><div>PVG · T2 · 北京时间</div></div>
+              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>PVG</strong><time class="trip-event-clock">15:30</time><div>上海浦东 T2 · 北京时间</div></div>
             </div>
             <div class="ui-flight-card-operator"><span class="ui-flight-card-brand">示例航空</span><strong>QA 209</strong></div>
           </article>
@@ -377,7 +377,7 @@
         <thead><tr><th scope="col">事件类别</th><th scope="col">卡片类型</th><th scope="col">状态变体</th></tr></thead>
         <tbody>
           <tr><th scope="row">机票</th><td>航班卡</td><td>同日航班用一张卡。跨日航班按当地日期分为出发卡和抵达卡，两张卡共用航班号。</td></tr>
-          <tr><th scope="row">高铁</th><td>高铁票</td><td>两端站名等大显示。已订票时展示车次、时刻、席别、车厢、座位和票价。</td></tr>
+          <tr><th scope="row">高铁</th><td>高铁票</td><td>用大字突出两端站名。已订票时展示车次、时刻、席别、车厢、座位和票价。</td></tr>
           <tr><th scope="row">途经点</th><td>轻量途经节点</td><td>有可靠坐标时可定位，无坐标时显示文字。</td></tr>
           <tr><th scope="row">住宿</th><td>住宿类别侧图卡</td><td>入住、离店或待安排仍用同一张卡。缺图使用标准占位。</td></tr>
           <tr><th scope="row">地点、活动、区域</th><td>按实际地点类别的侧图卡</td><td>计划、到访和待安排共用布局。缺图占位，缺时间留空。</td></tr>

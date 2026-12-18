@@ -30,10 +30,11 @@ function ticketTime(point) {
   return time;
 }
 
-function tripCardEndpoint(label, point) {
-  const column = ticketColumn(label, point?.name || point?.code || '待安排');
+function tripCardEndpoint(label, point, flight) {
+  const airportCode = flight && point?.code;
+  const column = ticketColumn(label, airportCode || point?.name || '待安排');
   if (point?.time) column.append(ticketTime(point));
-  const note = [point?.name && point.code, point?.terminal, point?.date, point?.zone].filter(Boolean);
+  const note = [airportCode && point.name, point?.terminal, point?.date, point?.zone].filter(Boolean);
   if (note.length) column.append(tripCardElement('div', '', note.join(' · ')));
   return column;
 }
@@ -51,8 +52,8 @@ function flightEventRoute(route, ticket) {
   const departing = ticket.leg === 'departure';
   const point = departing ? ticket.departure : ticket.arrival;
   const actual = ticket.state === '已完成' || (departing && ticket.state === '进行中');
-  const airport = ticketColumn(departing ? '出发机场' : '抵达机场', point.name || point.code,
-    [point.name && point.code, point.terminal].filter(Boolean).join(' · '));
+  const airport = ticketColumn(departing ? '出发机场' : '抵达机场', point.code || point.name,
+    [point.code && point.name, point.terminal].filter(Boolean).join(' · '));
   const clock = ticketColumn((actual ? '实际' : '预计') + (departing ? '起飞' : '抵达'), null, point.date);
   if (point.time) clock.querySelector('span').after(ticketTime(point));
   route.classList.add('trip-flight-event');
@@ -98,8 +99,8 @@ function createTripCard(data, {onLocate} = {}) {
     if (flight && data.leg) {
       flightEventRoute(route, data);
     } else {
-      route.append(tripCardEndpoint('出发', data.departure), tripCardIcon(routeIcon),
-        tripCardEndpoint('抵达', data.arrival));
+      route.append(tripCardEndpoint('出发', data.departure, flight), tripCardIcon(routeIcon),
+        tripCardEndpoint('抵达', data.arrival, flight));
     }
     article.append(route);
     if (transport && data.seat) {

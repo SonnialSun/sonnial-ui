@@ -27,7 +27,8 @@ if (tripCardShowcase) {
     }
     if (state === '待安排') {
       return hostTripCard(example, state, {
-        departure: {name: example.departure.name}, arrival: {name: example.arrival.name},
+        departure: {name: example.departure.name, code: example.departure.code},
+        arrival: {name: example.arrival.name, code: example.arrival.code},
         operator: undefined, number: undefined, detail: '班次与时刻待定',
       });
     }
