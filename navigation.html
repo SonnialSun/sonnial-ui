@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>导航 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=map-layout-2">
+  <link rel="stylesheet" href="ui.css?v=section-jump">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
-  <script src="catalog.js?v=trip-links" defer></script>
+  <script src="catalog.js?v=section-jump" defer></script>
+  <script src="ui-section-jump.js?v=1" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell">
@@ -23,7 +24,17 @@
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">导航</h1><p class="ui-page-subtitle">用菜单切换页面，用选项卡切换页内视图。</p></header>
+    <header class="ui-page-heading">
+      <div class="ui-stack">
+        <h1 class="ui-page-title">导航</h1>
+        <div class="ui-section-jump" role="radiogroup" aria-label="跳转到导航分组">
+          <label class="ui-choice"><input type="radio" name="section" value="breadcrumbs" checked><span>路径</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="menu-items"><span>菜单</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="section-jump"><span>跳转</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="tabs"><span>视图</span></label>
+        </div>
+      </div>
+    </header>
     <div class="ui-page-body"><div class="ui-flow catalog-content">
     <section class="ui-section">
       <h2 class="ui-section-title" id="breadcrumbs">面包屑</h2>
@@ -58,6 +69,25 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+    <section class="ui-section">
+      <h2 class="ui-section-title" id="section-jump">页内快速跳转</h2>
+      <div class="ui-section-content ui-stack">
+        <p class="ui-body-description ui-reading">试试标题下的单选卡。点「菜单」会滚到菜单示例，继续向下阅读时，选中项随当前位置更新。</p>
+        <div class="ui-subsection">
+          <h3 class="ui-subsection-title">什么时候使用</h3>
+          <p class="ui-subsection-content ui-reading">同一长页有几组经常交叉查阅的内容时，用简短名称概括每组，按正文顺序排列。所有内容保持可见。切换互斥视图用选项卡，改变结果范围用筛选项，跨页用菜单。</p>
+        </div>
+        <div class="ui-subsection">
+          <h3 class="ui-subsection-title">选择与返回</h3>
+          <p class="ui-subsection-content ui-reading">点按或用方向键选择分组，再点当前项可回到组首。主动跳转写入地址，支持分享、前进和后退。手动滚动只更新选中项。</p>
+        </div>
+        <div class="ui-subsection">
+          <h3 class="ui-subsection-title">局部跳转</h3>
+          <p class="ui-subsection-content ui-reading">时间轴的日期条只定位行程列表，并联动地图。方向键移动焦点，按回车或空格确认日期，页面地址保持不变。</p>
+        </div>
+        <div class="ui-inline-actions"><a class="ui-button ui-button--text" href="cards.html#trip-cards">查看卡片分组</a><a class="ui-button ui-button--text" href="timeline.html">查看时间轴</a></div>
       </div>
     </section>
     <section class="ui-section">

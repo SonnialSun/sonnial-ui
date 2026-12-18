@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>地图 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=map-layout-2">
+  <link rel="stylesheet" href="ui.css?v=section-jump">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
-  <script src="catalog.js?v=trip-links" defer></script>
+  <script src="catalog.js?v=section-jump" defer></script>
   <link rel="stylesheet" href="assets/map-timeline/trips-map-source.css">
   <link rel="stylesheet" href="assets/map-timeline/trips-map.css">
   <script src="assets/map-timeline/trips-map-source.js" defer></script>
   <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css">
   <script src="assets/map-timeline/ui-map-review.js" defer></script>
   <script src="assets/map-timeline/map-example.js" defer></script>
+  <script src="ui-section-jump.js?v=1" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell">
@@ -30,13 +31,21 @@
   </div>
   <main class="ui-page-content">
     <header class="ui-page-heading">
-      <h1 class="ui-page-title">地图</h1>
-      <p class="ui-page-subtitle">在浅色与复杂底图上体验路线、标记和小窗。示例使用合成地点。</p>
+      <div class="ui-stack">
+        <h1 class="ui-page-title">地图</h1>
+        <div class="ui-section-jump" role="radiogroup" aria-label="跳转到地图分组">
+          <label class="ui-choice"><input type="radio" name="section" value="map-scenes" checked><span>场景</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="map-tools"><span>工具</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="map-pins"><span>标记</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="map-routes"><span>路线</span></label>
+        </div>
+      </div>
     </header>
     <div class="ui-page-body"><div class="catalog-content ui-flow">
-      <section class="ui-section">
-        <h2 class="ui-section-title">整张地图</h2>
+      <section id="map-scenes" class="ui-section">
+        <h2 class="ui-section-title">地图场景</h2>
         <div class="ui-section-content ui-stack">
+          <p class="ui-body-description">选择行程场景和底图条件，观察标记、路线与小窗。地点均为合成示例。</p>
           <div class="ui-grid">
             <label class="ui-field">查看场景<select class="ui-control" id="scene">
               <option value="finished">已完成行程</option><option value="planning">计划行程</option>
@@ -53,15 +62,15 @@
           <div id="map-sample" class="trip-overview trip-map-stage"></div>
         </div>
       </section>
-      <section class="ui-section">
-        <h2 class="ui-section-title">地图上的按钮</h2>
+      <section id="map-tools" class="ui-section">
+        <h2 class="ui-section-title">地图工具</h2>
         <div class="ui-section-content ui-stack">
           <p>行程详情把范围、底图切换、缩放和手机最大化放在地图内。进行中另有「实际到访／计划路线」。窄屏在地图工具栏内横滑查看后面的按钮。</p>
           <div class="ui-stack" id="toolbar-comparison"></div>
           <p class="ui-body-description">复位属于历史覆盖地图或地区图的相应分支。路线图例是说明。未在上述行程工具栏发现独立的图例开关。</p>
         </div>
       </section>
-      <section class="ui-section">
+      <section id="map-pins" class="ui-section">
         <h2 class="ui-section-title">标记与小弹窗</h2>
         <div class="ui-section-content ui-stack">
           <p>行程点位用图标区分类型。点击地图上的标记观察选中与小窗，点关闭后焦点回原标记。地点详情里的单点标记为禁用。</p>
@@ -69,6 +78,7 @@
           <p class="ui-body-description">同坐标保持叠放。此次源码未见通用点位聚合。示例提供边缘和重叠输入，SDK 的实际避让仍需另验。</p>
         </div>
       </section>
+      <div class="ui-section ui-flow" id="map-routes" role="group" aria-label="路线">
       <section class="ui-section">
         <h2 class="ui-section-title">地图连线</h2>
         <div class="ui-section-content ui-stack">
@@ -84,6 +94,7 @@
           <p class="ui-body-description">抽象底图无真实距离。在已核正式往返地图中未观察到比例尺。场景选择和演示条件仅供本页验收。</p>
         </div>
       </section>
+      </div>
 
     </div></div>
   </main>

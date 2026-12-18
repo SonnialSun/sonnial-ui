@@ -14,10 +14,10 @@ const {chromium} = require('playwright');
       for (const index of [1,2,3,0]) {
         await options.nth(index).click();
         await page.waitForURL('**/cards.html#'+ids[index],{timeout:3000});
-        await page.waitForFunction(i => document.querySelectorAll('.card-sections input')[i].checked, index,{timeout:2000});
+        await page.waitForFunction(i => document.querySelectorAll('.ui-section-jump input')[i].checked, index,{timeout:2000});
         const layout = await page.locator('#'+ids[index]).evaluate(section => {
           const top = section.getBoundingClientRect().top;
-          return [top - document.querySelector('.card-sections').getBoundingClientRect().bottom,
+          return [top - document.querySelector('.ui-section-jump').getBoundingClientRect().bottom,
             section.querySelector('.ui-section-content').getBoundingClientRect().top - section.querySelector('h2').getBoundingClientRect().bottom,
             document.documentElement.scrollWidth <= innerWidth];
         });
@@ -28,11 +28,11 @@ const {chromium} = require('playwright');
       await options.first().press('ArrowRight');
       await page.waitForURL('**/cards.html#cards',{timeout:3000});
       await page.goBack();
-      await page.waitForFunction(() => document.querySelector('.card-sections input').checked,null,{timeout:3000});
+      await page.waitForFunction(() => document.querySelector('.ui-section-jump input').checked,null,{timeout:3000});
       await page.goto('cards.html#flight-cards');
-      await page.waitForFunction(() => document.querySelector('.card-sections input:checked').value === 'trip-cards',null,{timeout:3000});
+      await page.waitForFunction(() => document.querySelector('.ui-section-jump input:checked').value === 'trip-cards',null,{timeout:3000});
       await page.locator('#side-cards').evaluate(el=>el.scrollIntoView());
-      await page.waitForFunction(() => document.querySelector('.card-sections input:checked').value === 'cards',null,{timeout:3000});
+      await page.waitForFunction(() => document.querySelector('.ui-section-jump input:checked').value === 'cards',null,{timeout:3000});
     }
   } finally { await browser.close(); }
 })().catch(error=>{ console.error(error); process.exitCode=1; });

@@ -170,6 +170,32 @@
     display: grid;
     gap: var(--ui-space-1);
   }
+  /* Page section jumps keep every destination in the reading order. */
+  .ui-section-jump { display: flex; gap: var(--ui-space-3); flex-wrap: wrap; }
+  .ui-page-content:has(.ui-section-jump) > .ui-page-body { scroll-padding-block-start: var(--ui-gap-section); }
+  @media (width < 800px) {
+    .ui-page-heading:has(.ui-section-jump) {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--ui-canvas);
+      box-shadow: 0 var(--ui-space-2) var(--ui-canvas);
+    }
+    .ui-section-jump { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--ui-space-2); }
+    .ui-page-content:has(.ui-section-jump) > .ui-page-body [id] {
+      scroll-margin-block-start: calc(var(--jump-heading-height, 96px) + var(--ui-space-4));
+    }
+  }
+
+  /* Leave room to align the last heading with the other jump targets. */
+  .ui-section-jump-end {
+    min-block-size: calc(var(--jump-scroll-height) - var(--ui-gap-section));
+  }
+  @media (width < 800px) {
+    .ui-section-jump-end {
+      min-block-size: calc(100dvh - var(--jump-heading-height) - var(--ui-space-4));
+    }
+  }
   .ui-page-heading--with-back {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;

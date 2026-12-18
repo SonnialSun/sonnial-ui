@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>基础样式 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=map-layout-2">
+  <link rel="stylesheet" href="ui.css?v=section-jump">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
-  <script src="catalog.js?v=trip-links" defer></script>
+  <script src="catalog.js?v=section-jump" defer></script>
+  <script src="ui-section-jump.js?v=1" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell">
@@ -23,7 +24,17 @@
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">基础样式</h1><p class="ui-page-subtitle">查看页面共用的颜色、排版、材质与图标。</p></header>
+    <header class="ui-page-heading">
+      <div class="ui-stack">
+        <h1 class="ui-page-title">基础样式</h1>
+        <div class="ui-section-jump" role="radiogroup" aria-label="跳转到基础样式分组">
+          <label class="ui-choice"><input type="radio" name="section" value="colors" checked><span>颜色</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="type"><span>排版</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="materials"><span>材质</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="icons"><span>图标</span></label>
+        </div>
+      </div>
+    </header>
     <div class="ui-page-body">
     <div class="ui-flow catalog-content" id="tokens">
       <section class="ui-section" aria-labelledby="colors">

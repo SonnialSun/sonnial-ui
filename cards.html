@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卡片 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=map-layout-2">
-  <link rel="stylesheet" href="catalog.css?v=card-groups">
+  <link rel="stylesheet" href="ui.css?v=section-jump">
+  <link rel="stylesheet" href="catalog.css?v=section-jump">
   <script src="ui-card-stack.js?v=kana-demos" defer></script>
-  <script src="catalog.js?v=card-groups-2" defer></script>
+  <script src="catalog.js?v=section-jump" defer></script>
   <link rel="stylesheet" href="assets/map-timeline/trip-cards.css?v=tickets-2">
   <script src="assets/map-timeline/ui-trip-cards.js?v=tickets-2" defer></script>
   <script src="assets/map-timeline/trip-card-fixtures.js?v=tickets-2" defer></script>
   <script src="assets/map-timeline/trip-card-gallery.js?v=tickets-2" defer></script>
+  <script src="ui-section-jump.js?v=1" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell">
@@ -31,7 +32,7 @@
     <header class="ui-page-heading">
       <div class="ui-stack">
         <h1 class="ui-page-title">卡片</h1>
-        <div class="row card-sections" role="radiogroup" aria-label="跳转到卡片分类">
+        <div class="ui-section-jump" role="radiogroup" aria-label="跳转到卡片分类">
           <label class="ui-choice"><input type="radio" name="card-section" value="text-cards" checked><span>基础</span></label>
           <label class="ui-choice"><input type="radio" name="card-section" value="cards"><span>图片</span></label>
           <label class="ui-choice"><input type="radio" name="card-section" value="trip-cards"><span>行程</span></label>

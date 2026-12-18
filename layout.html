@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=map-layout-2">
+  <link rel="stylesheet" href="ui.css?v=section-jump">
   <link rel="stylesheet" href="catalog.css?v=content-grid">
-  <script src="catalog.js?v=trip-links" defer></script>
+  <script src="catalog.js?v=section-jump" defer></script>
+  <script src="ui-section-jump.js?v=1" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell">
@@ -24,11 +25,19 @@
   </div>
   <main class="ui-page-content">
     <header class="ui-page-heading">
-      <h1 class="ui-page-title">布局规范</h1>
-      <p class="ui-page-subtitle">页面结构、信息层级、间距与内容容器的默认规则。</p>
+      <div class="ui-stack">
+        <h1 class="ui-page-title">布局规范</h1>
+        <div class="ui-section-jump" role="radiogroup" aria-label="跳转到布局规范分组">
+          <label class="ui-choice"><input type="radio" name="section" value="page-structure" checked><span>结构</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="text-layout"><span>层级</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="content-layout"><span>容器</span></label>
+          <label class="ui-choice"><input type="radio" name="section" value="patterns"><span>场景</span></label>
+        </div>
+      </div>
     </header>
     <div class="ui-page-body">
     <div class="catalog-content ui-flow">
+      <div class="ui-section ui-flow" id="page-structure" role="group" aria-label="结构">
       <section class="ui-section">
         <h2 class="ui-section-title">页面结构</h2>
         <ul class="layout-rules ui-section-content ui-reading">
@@ -46,6 +55,20 @@
           <li>模板入口使用面板标题、正文辅助说明和图文导航操作，在新标签页打开独立示例。操作呈现为既有的无底色图文样式，底层保留链接语义。无底色图文按钮可与正文混排，最小高宽 24 px，文字行高 20 px，上下内边距 2 px、左右 4 px，图文间距 4 px，按内容自适应宽度。侧图卡普通文字行之间使用 4 px，文字区到操作栏使用 8 px，操作栏随内容自然确定高度。与正文对齐的无底色按钮组使用 <code>ui-inline-actions</code>，起始侧补偿按钮水平内边距 4 px，以及首个图标内部的可见图形留白。图标在前统一额外补偿 2 px（总计 6 px）；文字在前补偿 4 px。视觉校正采用整数像素，使首个可见图标或文字和正文共用视觉对齐线。</li>
         </ul>
       </section>
+      <section class="ui-section">
+        <h2 class="ui-section-title" id="menu-item-spec">菜单分组与菜单项</h2>
+        <p class="ui-section-content ui-reading">目录导航与菜单示例复用同一菜单行。分组标题使用辅助文字。菜单行共用至少 44 px 的操作区、12 px 水平内边距和深色选中材质。双行在主标题下增加辅助文字，可在前面加序号。计数放在主标题行末尾，提示文字沿用行文字色，数字沿用警示橙红色，也可只显示数字圆点。</p>
+      </section>
+      <section class="ui-section">
+        <h2 class="ui-section-title" id="jump-layout">页内快速跳转</h2>
+        <ul class="layout-rules ui-section-content ui-reading">
+          <li>先归并相近内容，再选取少量常用分组。标题下用一组标准单选卡，选项和正文顺序一致。短页可直接阅读。</li>
+          <li>桌面标题与跳转栏常驻，正文独立滚动。手机上标题与跳转栏一起吸顶，单选卡等宽，间距 8 px，触控高度至少 44 px。优先使用一行能读完的短名称。</li>
+          <li>跳转后正文标题与跳转栏在桌面留 32 px、手机留 16 px。最后一组也要能对齐。保留子标题的直接链接，滚动时同步高亮所属分组。</li>
+        </ul>
+      </section>
+      </div>
+      <div class="ui-section ui-flow" id="text-layout" role="group" aria-label="层级">
       <section class="ui-section">
         <h2 class="ui-section-title" id="heading-rhythm">标题与间距</h2>
         <div class="ui-flow ui-section-content">
@@ -101,6 +124,17 @@
         </div>
       </section>
       <section class="ui-section">
+        <h2 class="ui-section-title">对齐与窄屏</h2>
+        <ul class="layout-rules ui-section-content ui-reading">
+          <li>主标题、内容标题、分隔线和容器外缘共用左边界。面板内由面板提供一次内边距。</li>
+          <li>卡片标题用 18 px，副标题用 13 px 辅助文字色，正文用 14 px。卡片标题、副标题和正文的行高依次为 24、18、20 px。标题与副标题留 4 px，标题组与正文、相邻正文行之间留 4 px，文字组到标签或操作区留 8 px。选中时以 1 px 正文深色替换原边框。</li>
+          <li>表单标签和控件用公共字段 <code>ui-field</code> 纵向排列，两者间距为 4 px，再组织字段之间的间距。图文按钮的图标与文字留 4 px，按钮组可换行；长标题和正文要自然换行。</li>
+          <li>桌面、常见手机和 320 px 窄屏都应能阅读内容和操作菜单；整页保持无横向溢出。</li>
+        </ul>
+      </section>
+      </div>
+      <div class="ui-section ui-flow" id="content-layout" role="group" aria-label="容器">
+      <section class="ui-section">
         <h2 class="ui-section-title" id="filter-panel">内容容器</h2>
         <ul class="layout-rules ui-section-content ui-reading">
           <li>页面标题与内容分组标题可直接放在底色上。筛选、设置或需要持续可见的一组内容可放在面板中。</li>
@@ -134,6 +168,8 @@
           </div>
         </div>
       </section>
+      </div>
+      <div class="ui-section ui-flow" id="patterns" role="group" aria-label="场景">
       <section class="ui-section">
         <h2 class="ui-section-title" id="card-layout">卡片布局</h2>
         <ul class="layout-rules ui-section-content ui-reading">
@@ -141,6 +177,13 @@
           <li>各列等宽，行列间距统一为 12 px。手机单列占满页面左右留白之间的宽度。需要通栏呈现的筛选或成组内容用面板。</li>
           <li>大图卡可加 <code>ui-card-cover-grid--waterfall</code>，在手机端采用双列瀑布流。堆叠卡片组用 <code>ui-card-grid--stacked</code>，在桌面和手机上都保持单列。横向和纵向只决定翻动方向。</li>
           <li>列表标题下需要记录计数时用 <code>ui-section-content ui-result-list</code>，一级标题底线至计数 12 px、计数到第一张卡片 8 px、卡片之间 12 px，计数使用标准正文辅助说明。</li>
+        </ul>
+      </section>
+      <section class="ui-section">
+        <h2 class="ui-section-title" id="dialog-layout">对话框</h2>
+        <ul class="layout-rules ui-section-content ui-reading">
+          <li>简短的确认用居中对话框。长设置用响应式对话框，桌面从右侧打开，手机居中。</li>
+          <li>标题行距离对话框内侧顶边 16 px，标题和正文共用 24 px 左边距。标题到正文、正文到操作按钮各留 12 px，底部留 16 px。标题栏和操作区以留白分隔。打开后焦点进入对话框，底层页面暂停交互，关闭后焦点回到入口。确认和取消放在底部操作区。</li>
         </ul>
       </section>
       <section class="ui-section">
@@ -160,26 +203,7 @@
           </div>
         </div>
       </section>
-      <section class="ui-section">
-        <h2 class="ui-section-title" id="dialog-layout">对话框</h2>
-        <ul class="layout-rules ui-section-content ui-reading">
-          <li>简短的确认用居中对话框。长设置用响应式对话框，桌面从右侧打开，手机居中。</li>
-          <li>标题行距离对话框内侧顶边 16 px，标题和正文共用 24 px 左边距。标题到正文、正文到操作按钮各留 12 px，底部留 16 px。标题栏和操作区以留白分隔。打开后焦点进入对话框，底层页面暂停交互，关闭后焦点回到入口。确认和取消放在底部操作区。</li>
-        </ul>
-      </section>
-      <section class="ui-section">
-        <h2 class="ui-section-title" id="menu-item-spec">菜单分组与菜单项</h2>
-        <p class="ui-section-content ui-reading">目录导航与菜单示例复用同一菜单行。分组标题使用辅助文字。菜单行共用至少 44 px 的操作区、12 px 水平内边距和深色选中材质。双行在主标题下增加辅助文字，可在前面加序号。计数放在主标题行末尾，提示文字沿用行文字色，数字沿用警示橙红色，也可只显示数字圆点。</p>
-      </section>
-      <section class="ui-section">
-        <h2 class="ui-section-title">对齐与窄屏</h2>
-        <ul class="layout-rules ui-section-content ui-reading">
-          <li>主标题、内容标题、分隔线和容器外缘共用左边界。面板内由面板提供一次内边距。</li>
-          <li>卡片标题用 18 px，副标题用 13 px 辅助文字色，正文用 14 px。卡片标题、副标题和正文的行高依次为 24、18、20 px。标题与副标题留 4 px，标题组与正文、相邻正文行之间留 4 px，文字组到标签或操作区留 8 px。选中时以 1 px 正文深色替换原边框。</li>
-          <li>表单标签和控件用公共字段 <code>ui-field</code> 纵向排列，两者间距为 4 px，再组织字段之间的间距。图文按钮的图标与文字留 4 px，按钮组可换行；长标题和正文要自然换行。</li>
-          <li>桌面、常见手机和 320 px 窄屏都应能阅读内容和操作菜单；整页保持无横向溢出。</li>
-        </ul>
-      </section>
+      </div>
     </div>
     </div>
   </main>

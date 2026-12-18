@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 色彩、字体、间距、标题与阅读宽度 | `ui.css` | 使用 `shared-ui` 与标准标题类，测量桌面和窄屏的文字、间距和溢出。 |
 | 图标、普通按钮、图文按钮和图标按钮 | `ui.css`，使用图标时加 `icons.svg` | 用原生按钮或链接，图标按钮提供可访问名称。验证默认、悬停、聚焦、按下和禁用状态。 |
+| 页内快速跳转 | `ui.css`、`ui-section-jump.js` | 使用标准单选卡和稳定分组 ID，见下方接入示例。 |
 | 输入框、下拉框、筛选项和选项控件 | `ui.css` | 原生控件保留标签、键盘操作和错误反馈。产品负责查询、选中状态和数据。 |
 | 标签、计数、表格容器和普通说明 | `ui.css` | 使用约定类和状态，产品负责数值、语义和表格内容。表格容器自行滚动。 |
 | 普通面板及内部分区、卡片容器和图片布局 | `ui.css` | 按布局规范处理标题、水平留白和网格。卡片提供真实的链接或按钮时，由产品绑定动作。 |
@@ -36,3 +37,37 @@
 `sh scripts/package-candidate.sh <Git 提交或标签> <输出目录>` 将产品文件打成 ZIP，文件名包含完整提交号，旁边生成 SHA-256 校验文件。目录样例和产品数据不进包。
 
 候选阶段先跑 `tests/layout.cjs` 和 `tests/materials.cjs`，再在三个真实产品的隔离环境里检查桌面、手机和键盘操作。生产升级前检查各产品的支持浏览器，并在 iPhone Safari 对触控与原生弹窗做实测。记录产品版本、组件来源提交和验收结果。正式发布后，产品通过修改锁定的版本来升级，GitHub Pages 继续提供实时预览。
+
+## 页内快速跳转
+
+适用于使用标准页面框架、各组按顺序连续展示的长页。先确定用户需要在什么内容之间往返。若分组太多，先合并相近主题，或拆成主菜单中的独立页面。互斥视图用选项卡，查找结果用筛选项。时间轴等带独立滚动区和业务联动的控件，保留自己的局部定位逻辑。
+
+在页面中加载 `ui.css` 和带 `defer` 的 `ui-section-jump.js`。下面的结构放入 `ui-page-shell`。每个选项的 `value` 对应正文分组或组首标题的唯一 ID，按阅读顺序排列，同组共用独立的 radio 名称。多个连续章节可合并在同一个带 ID 的 `ui-section ui-flow` 容器中。保留原有子标题 ID 以兼容收藏链接。
+
+```html
+<main class="ui-page-content">
+  <header class="ui-page-heading">
+    <div class="ui-stack">
+      <h1 class="ui-page-title">阅读资料</h1>
+      <div class="ui-section-jump" role="radiogroup" aria-label="跳转到资料分组">
+        <label class="ui-choice"><input type="radio" name="reading-jump" value="articles" checked><span>文章</span></label>
+        <label class="ui-choice"><input type="radio" name="reading-jump" value="notes"><span>笔记</span></label>
+      </div>
+    </div>
+  </header>
+  <div class="ui-page-body">
+    <div class="ui-flow">
+      <section class="ui-section" id="articles">
+        <h2 class="ui-section-title">文章</h2>
+        <div class="ui-section-content">文章列表</div>
+      </section>
+      <section class="ui-section" id="notes">
+        <h2 class="ui-section-title">笔记</h2>
+        <div class="ui-section-content">笔记列表</div>
+      </section>
+    </div>
+  </div>
+</main>
+```
+
+验收时核对键盘方向键、重复点选、滚动高亮、深链接和浏览器前进后退。跳转时更新地址，单纯滚动不新增历史记录。手机按钮等宽，触控高度至少 44 px。到达首组与末组时，标题都应完整可见。可运行 `tests/section-jump.cjs` 和 `tests/card-sections.cjs` 复验。
