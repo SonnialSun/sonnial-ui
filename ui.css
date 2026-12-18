@@ -548,12 +548,11 @@
     padding: var(--ui-space-3);
   }
   .ui-card-media-layout {
-    /* Reserve space for the text and the standard 44 px action row. */
+    /* Keep the text rhythm fixed; the actions row follows its intrinsic height. */
     --ui-card-media-text-height: calc(var(--ui-card-title-line) + var(--ui-card-title-gap) + var(--ui-card-subtitle-line) + 2 * (var(--ui-card-copy-line) + var(--ui-card-copy-gap)));
-    block-size: calc(var(--ui-card-media-text-height) + var(--ui-gap-subsection-content) + var(--ui-control-height));
     display: grid;
     grid-template-columns: min(38%, 120px) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: var(--ui-card-media-text-height) auto;
     column-gap: var(--ui-space-3);
     row-gap: var(--ui-gap-subsection-content);
   }
@@ -579,7 +578,7 @@
     aspect-ratio: auto;
     object-position: center;
   }
-  .ui-card-media-layout > .ui-card-footer { grid-column: 2; min-block-size: var(--ui-control-height); }
+  .ui-card-media-layout > .ui-card-footer { grid-column: 2; }
   @container (width < 416px) {
     .ui-card-media-layout:not(:has(.ui-card-details[aria-expanded="true"]))
       :is(.ui-card-title, .ui-card-subtitle, .ui-card-media-copy > p:not([id])) {
@@ -598,7 +597,7 @@
   }
   @container (min-width: 416px) {
     .ui-card-media-layout {
-      grid-template-columns: calc(var(--ui-card-media-text-height) + var(--ui-gap-subsection-content) + var(--ui-control-height)) minmax(0, 1fr);
+      grid-template-columns: calc(var(--ui-card-media-text-height) + var(--ui-gap-subsection-content) + var(--ui-inline-button-height)) minmax(0, 1fr);
     }
   }
   .ui-card-image {
