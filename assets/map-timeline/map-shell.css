@@ -60,7 +60,7 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
   .map-shell-timeline .timeline-panel-body { max-block-size: none; min-block-size: 0; }
 }
 
-/* The split template adds a non-modal detail column without covering its result list. */
+/* An independent detail panel shares the map plane with the existing content slots. */
 @media (min-width: 1100px) {
   .map-shell[data-map-layout=split] {
     --detail-width: 0px;
@@ -72,6 +72,15 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
   }
   .map-shell[data-map-layout=split] .map-shell-map { grid-column: 1 / -1; }
   .map-shell[data-map-layout=split] .map-shell-content { grid-column: 4; }
+  .map-shell[data-map-layout=adjacent] {
+    --detail-width: 0px;
+    --map-right-inset: var(--detail-width);
+    grid-template-columns: var(--context-width) var(--content-width) minmax(0,1fr) var(--detail-width);
+  }
+  .map-shell[data-map-layout=adjacent]:has(> .map-shell-detail:not([hidden])) {
+    --detail-width: clamp(280px, 25vw, 440px);
+  }
+  .map-shell[data-map-layout=adjacent] .map-shell-map { grid-column: 1 / -1; }
   .map-shell-detail {
     grid-column: 3;
     grid-row: 1;
@@ -88,15 +97,30 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
     background: var(--ui-glass-sidebar);
     backdrop-filter: blur(14px);
   }
+  .map-shell[data-map-layout=adjacent] .map-shell-detail {
+    grid-column: 4;
+    border-inline-start: 1px solid var(--ui-line);
+    border-inline-end: none;
+  }
   .map-shell-detail .ui-dialog-header {
     align-items: start;
     padding: var(--ui-space-6) var(--ui-space-6) var(--ui-space-3);
   }
   .map-shell-detail .ui-dialog-title { font-size: 22px; }
-  .map-shell[data-map-layout=split] [data-place-detail][aria-expanded="true"] .ui-icon { rotate: none; }
+  .map-shell [data-place-detail][aria-expanded="true"] .ui-icon { rotate: none; }
   .map-shell-detail .ui-dialog-body { min-width: 0; overscroll-behavior: contain; }
 }
 @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
-  .map-shell[data-map-layout=split] { transition: grid-template-columns 220ms ease; }
-  .map-shell[data-map-layout=split] :is(.map-shell-tools, .map-shell-caption) { transition: inset-inline-end 220ms ease; }
+  .map-shell:has(> .map-shell-detail) { transition: grid-template-columns 220ms ease; }
+  .map-shell:has(> .map-shell-detail) :is(.map-shell-tools, .map-shell-caption) { transition: inset-inline-end 220ms ease; }
+}
+
+/* A separate location panel does not expand the text inside its timeline card. */
+@container (width < 416px) {
+  .map-shell-timeline .ui-card-media-layout:has([data-place-detail][aria-expanded="true"])
+    :is(.ui-card-title, .ui-card-subtitle, .ui-card-media-copy > p:not([id])) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

@@ -23,7 +23,8 @@ const tools = root.querySelector('[data-tools]');
 const caption = root.querySelector('[data-caption]');
 const status = root.querySelector('[data-map-status]');
 const drawer = document.querySelector('#place-detail');
-const detailColumn = root.querySelector('#place-detail-column');
+const compareDrawer = root.dataset.mapLayout === 'adjacent' && new URLSearchParams(location.search).get('detail') === 'drawer';
+const detailColumn = compareDrawer ? null : root.querySelector('#place-detail-column');
 const detailHeader = drawer.querySelector('.ui-dialog-header');
 const detailBody = drawer.querySelector('.ui-dialog-body');
 const detailTitle = drawer.querySelector('#place-detail-title');
@@ -57,7 +58,10 @@ function safeBounds(box) {
   if (wide.matches) {
     if (leftPanel.width) left = leftPanel.right - box.left + 12;
     if (rightPanel.width) {
-      if (isAdjacent()) left = Math.max(left, rightPanel.right - box.left + 12);
+      if (isAdjacent()) {
+        left = Math.max(left, rightPanel.right - box.left + 12);
+        right = tools.getBoundingClientRect().right - box.left;
+      }
       else right = Math.min(rightPanel.left - box.left - 12, tools.getBoundingClientRect().right - box.left);
     }
   }
@@ -141,7 +145,7 @@ function createPlaceDetailButton(item, stretched = false) {
   button.setAttribute('aria-label','查看地点详情：'+item.name);
   button.dataset.placeDetail = item.id;
   configureDetailButton(button);
-  button.innerHTML = '<span>详情</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg>';
+  button.innerHTML = '<span>'+(isAdjacent() ? '地点' : '详情')+'</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg>';
   button.addEventListener('click',()=>showDetail(item,button));
   return button;
 }
@@ -160,6 +164,9 @@ function syncDetailButtons() {
   root.querySelectorAll('[data-place-detail]').forEach(configureDetailButton);
 }
 function showDetail(item, trigger) {
+  if (usesDetailColumn() && isAdjacent() && item.day !== activeDay) {
+    timelineController.selectDay(String(item.day),{move:false});
+  }
   drawerTrigger = trigger;
   drawerItem = item;
   locateAfterClose = false;
@@ -190,7 +197,7 @@ function closeDetailColumn(restoreFocus = true) {
   updateMap();
   if (restoreFocus) {
     const trigger = drawerTrigger?.isConnected ? drawerTrigger :
-      results?.querySelector('[data-place-detail="'+drawerItem.id+'"]');
+      root.querySelector('[data-place-detail="'+drawerItem.id+'"]');
     trigger?.focus({preventScroll:true});
   }
 }
@@ -276,9 +283,13 @@ function renderTimeline() {
         detail:'合成记录', image:item.image, imageAlt:item.imageAlt}, {onLocate:select,detailAction:createPlaceDetailButton(item)});
     },
     onDateChange(id) {
+      if (columnOpen() && drawerItem.day !== Number(id)) closeDetailColumn(false);
       activeDay = Number(id); selected = null; resetCamera(); status.textContent = '合成底图'; renderMap();
     },
     onEventSelect(item) {
+      if (columnOpen() && drawerItem.id !== item.id) {
+        showDetail(item,timelineRoot.querySelector('[data-place-detail="'+item.id+'"]'));
+      }
       if (item.day !== activeDay) timelineController.selectDay(String(item.day),{move:false});
       select(item.placeId); locateSelected();
     }
@@ -328,6 +339,7 @@ function switchScope(value) {
   scope = value; selected = null; resetCamera(); status.textContent = '合成底图';
   for (const button of root.querySelectorAll('[data-scope]')) button.setAttribute('aria-pressed',String(button.dataset.scope === value));
   timelineController.selectEvent(null); renderMap();
+  if (columnOpen()) select(drawerItem.id);
 }
 function respondToWidth() {
   if (wide.matches) {filterBody.hidden = false; filterToggle.setAttribute('aria-expanded','true');}

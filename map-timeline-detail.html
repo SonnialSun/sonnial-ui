@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css">
   <link rel="stylesheet" href="assets/map-timeline/timeline.css?v=date-jump">
   <link rel="stylesheet" href="assets/map-timeline/trip-cards.css?v=tickets-2">
-  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=place-drawer-1">
+  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=adjacent-place-panel">
   <script defer src="ui-panel.js"></script>
   <script defer src="ui-dialog.js"></script>
   <script defer src="assets/map-timeline/trips-map-source.js"></script>
@@ -16,7 +16,7 @@
   <script defer src="ui-date-jump.js?v=1"></script>
   <script defer src="assets/map-timeline/ui-timeline-candidate.js?v=date-jump"></script>
   <script defer src="assets/map-timeline/ui-trip-cards.js?v=place-drawer-1"></script>
-  <script defer src="assets/map-timeline/map-shell.js?v=date-jump"></script>
+  <script defer src="assets/map-timeline/map-shell.js?v=adjacent-place-panel"></script>
 </head>
 <body class="shared-ui">
   <main class="map-shell" data-map-layout="adjacent" aria-label="地图详情模板">
@@ -65,13 +65,11 @@
         <p class="ui-body-description" data-photo-credit>示意照片来自 Unsplash · <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Mary Brennan</a>、<a href="https://unsplash.com/photos/a-view-of-a-mountain-with-trees-in-the-foreground-Wk53M_jU_0w">Ali Kazal</a>、<a href="https://unsplash.com/photos/majestic-mountains-loom-above-a-dense-forest-HBsmzKuGyuI">Andrei R. Popescu</a>、<a href="https://unsplash.com/photos/landscape-photography-of-trees-reflection-on-water-aYQ6ijVfE-k">Pietro De Grandi</a> · <a href="https://unsplash.com/license">授权说明</a>。</p>
       </div>
     </section>
+    <section class="ui-panel map-shell-detail" id="place-detail-column" aria-labelledby="place-detail-title" hidden></section>
   </main>
   <dialog class="ui-dialog ui-dialog--responsive map-place-drawer" id="place-detail" aria-labelledby="place-detail-title">
     <header class="ui-dialog-header">
       <div class="ui-page-heading">
-        <nav class="ui-breadcrumbs" aria-label="地点详情面包屑">
-          <ol><li><a href="map-timeline-detail.html" data-drawer-parent>山湖三日行</a></li><li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg><span aria-current="page">地点详情</span></li></ol>
-        </nav>
         <h2 class="ui-dialog-title" id="place-detail-title" tabindex="-1" autofocus></h2>
         <p class="ui-page-subtitle" data-detail-subtitle></p>
       </div>
