@@ -43,7 +43,8 @@ function createTripCard(data, {onLocate} = {}) {
   const heading = tripCardElement('div', routeCard ? 'ui-flight-card-heading' : 'ui-card-heading');
   const titles = tripCardElement('div', 'ui-card-header');
   titles.append(tripCardElement('h4', 'ui-card-title', data.title));
-  if (data.subtitle) titles.append(tripCardElement('p','ui-card-subtitle',data.subtitle));
+  const subtitle = [data.state, data.subtitle].filter(Boolean).join(' · ');
+  if (subtitle) titles.append(tripCardElement('p','ui-card-subtitle',subtitle));
   heading.append(titles);
   let locate;
   if (onLocate) {

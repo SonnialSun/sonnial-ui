@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>时间轴 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css?v=inline-text-button-5">
-  <link rel="stylesheet" href="catalog.css?v=content-grid">
-  <script src="catalog.js?v=mobile-page-dropdown" defer></script>
+  <link rel="stylesheet" href="catalog.css?v=trip-links">
+  <script src="catalog.js?v=trip-links" defer></script>
   <link rel="stylesheet" href="assets/map-timeline/trips-map-source.css">
   <link rel="stylesheet" href="assets/map-timeline/trips-map.css">
   <link rel="stylesheet" href="assets/map-timeline/timeline.css">
@@ -17,9 +17,8 @@
   <script src="assets/map-timeline/schedule-date-offline.js" defer></script>
   <script src="assets/map-timeline/ui-timeline-candidate.js" defer></script>
   <link rel="stylesheet" href="assets/map-timeline/trip-cards.css">
-  <script src="assets/map-timeline/ui-trip-cards.js" defer></script>
+  <script src="assets/map-timeline/ui-trip-cards.js?v=states" defer></script>
   <script src="assets/map-timeline/trip-card-fixtures.js" defer></script>
-  <script src="assets/map-timeline/trip-card-gallery.js" defer></script>
   <script src="assets/map-timeline/timeline-examples.js" defer></script>
 </head>
 <body class="shared-ui">
@@ -32,38 +31,16 @@
     <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
       <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
       <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html">面板</a><a class="ui-menu-item" href="dialogs.html">对话框</a><a class="ui-menu-item" href="cards.html">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html" aria-current="page">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">组合示例</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">筛选与设置</a><a class="ui-menu-item" href="maps.html">地图</a><a class="ui-menu-item" href="timeline.html" aria-current="page">时间轴</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">页面模板</p><div class="ui-menu-links"><a class="ui-menu-item" href="templates.html">全部模板</a></div></div>
     </nav>
   </div>
   <main class="ui-page-content">
     <header class="ui-page-heading">
       <h1 class="ui-page-title">时间轴</h1>
-      <p class="ui-page-subtitle">按日期浏览行程事件与卡片，再定位地图上的地点。示例使用合成数据。</p>
+      <p class="ui-page-subtitle catalog-jumps">切换日期，选择<a href="cards.html#trip-event-cards">行程事件卡片</a>定位地图上的地点。示例使用合成数据。</p>
     </header>
     <div class="ui-page-body"><div class="ui-flow catalog-content">
-<section class="ui-section" id="trip-event-cards" data-trip-card-showcase>
-  <h2 class="ui-section-title">行程事件卡片与状态</h2>
-  <div class="ui-section-content ui-stack">
-    <label class="ui-field trip-card-state-picker">卡片状态<select class="ui-control">
-      <option>计划中</option><option>进行中</option><option>已完成</option><option>待安排</option>
-    </select></label>
-    <div class="ui-table-scroll">
-      <table class="ui-table">
-        <thead><tr><th scope="col">事件类别</th><th scope="col">既有卡片</th><th scope="col">状态变体</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">机票</th><td>航班卡</td><td>跨日抵达可用到达摘要。缺时刻或航站楼时保留航段卡。</td></tr>
-          <tr><th scope="row">其他交通</th><td>航班卡同结构，中央为铁路图标</td><td>保留同一出发／抵达、时间和承运信息槽，只显示已有字段。</td></tr>
-          <tr><th scope="row">途经点</th><td>既有轻量途经节点</td><td>有可靠坐标时可定位，无坐标时显示文字。</td></tr>
-          <tr><th scope="row">住宿</th><td>住宿类别侧图卡</td><td>入住、离店或待安排仍用同一张卡。缺图使用标准占位。</td></tr>
-          <tr><th scope="row">地点、活动、区域</th><td>按实际地点类别的侧图卡</td><td>计划、到访和待安排共用布局。缺图占位，缺时间留空。</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="ui-card-grid" data-trip-card-grid></div>
-
-    <p class="ui-body-description">山林示意照片来自 <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Unsplash · Mary Brennan</a>。</p>
-  </div>
-</section>
       <section class="ui-section">
         <h2 class="ui-section-title">日期切换与地图联动</h2>
         <div class="ui-section-content ui-stack">
@@ -86,13 +63,7 @@
           </div>
         </div>
       </section>
-<section class="ui-section">
-  <h2 class="ui-section-title">继续查看</h2>
-  <div class="ui-section-content ui-stack">
 
-    <div class="ui-menu-links"><a class="ui-button" href="maps.html">地图</a> <a class="ui-button" href="map-detail.html">地图详情模板</a> </div>
-  </div>
-</section>
     </div></div>
   </main>
 </div>

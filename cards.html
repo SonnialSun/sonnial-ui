@@ -5,9 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卡片 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css?v=inline-text-button-5">
-  <link rel="stylesheet" href="catalog.css?v=content-grid">
+  <link rel="stylesheet" href="catalog.css?v=trip-links">
   <script src="ui-card-stack.js?v=kana-demos" defer></script>
-  <script src="catalog.js?v=kana-demos" defer></script>
+  <script src="catalog.js?v=trip-links" defer></script>
+  <link rel="stylesheet" href="assets/map-timeline/trip-cards.css">
+  <script src="assets/map-timeline/ui-trip-cards.js?v=states" defer></script>
+  <script src="assets/map-timeline/trip-card-fixtures.js?v=states" defer></script>
+  <script src="assets/map-timeline/trip-card-gallery.js?v=states" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell">
@@ -19,11 +23,12 @@
     <nav class="ui-page-menu ui-page-menu--grouped" aria-label="组件库导航">
       <div class="ui-menu-group"><p class="ui-menu-group-label">设计规范</p><div class="ui-menu-links"><a class="ui-menu-item" href="index.html">基础样式</a><a class="ui-menu-item" href="layout.html">布局规范</a></div></div>
       <div class="ui-menu-group"><p class="ui-menu-group-label">标准组件</p><div class="ui-menu-links"><a class="ui-menu-item" href="components.html">按钮与表单</a><a class="ui-menu-item" href="navigation.html">导航</a><a class="ui-menu-item" href="structure.html">面板</a><a class="ui-menu-item" href="dialogs.html">对话框</a><a class="ui-menu-item" href="cards.html" aria-current="page">卡片</a><a class="ui-menu-item" href="data.html">数据展示</a><a class="ui-menu-item" href="feedback.html">状态与反馈</a></div></div>
-      <div class="ui-menu-group"><p class="ui-menu-group-label">实践</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">组合示例</a><a class="ui-menu-item" href="templates.html">页面模板</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">组合示例</p><div class="ui-menu-links"><a class="ui-menu-item" href="examples.html">筛选与设置</a><a class="ui-menu-item" href="maps.html">地图</a><a class="ui-menu-item" href="timeline.html">时间轴</a></div></div>
+      <div class="ui-menu-group"><p class="ui-menu-group-label">页面模板</p><div class="ui-menu-links"><a class="ui-menu-item" href="templates.html">全部模板</a></div></div>
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">卡片</h1><p class="ui-page-subtitle">按内容选择卡片样式，再按浏览方式选择列表、宫格或堆叠。</p></header>
+    <header class="ui-page-heading"><h1 class="ui-page-title">卡片</h1><p class="ui-page-subtitle catalog-jumps"><a href="#text-cards">基础卡片</a> · <a href="#structured-cards">结构化卡片</a> · <a href="#cards">图片卡片</a> · <a href="#trip-event-cards">行程事件卡片</a> · <a href="#stacked-cards">堆叠与翻页</a></p></header>
     <div class="ui-page-body"><div class="catalog-content ui-flow">
 <section class="ui-section">
   <h2 class="ui-section-title" id="text-cards">基础卡片与交互</h2>
@@ -357,6 +362,29 @@
     <p class="ui-body-description" id="photo-credits"><a href="https://unsplash.com/t/nature">Unsplash 自然照片</a> · <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Mary Brennan</a>、<a href="https://unsplash.com/photos/a-view-of-a-mountain-with-trees-in-the-foreground-Wk53M_jU_0w">Ali Kazal</a>、<a href="https://unsplash.com/photos/majestic-mountains-loom-above-a-dense-forest-HBsmzKuGyuI">Andrei R. Popescu</a>、<a href="https://unsplash.com/photos/landscape-photography-of-trees-reflection-on-water-aYQ6ijVfE-k">Pietro De Grandi</a> · <a href="https://unsplash.com/license">授权说明</a></p>
   </div>
 </div>
+  </div>
+</section>
+<section class="ui-section" id="trip-event-cards" data-trip-card-showcase>
+  <h2 class="ui-section-title">行程事件卡片与状态</h2>
+  <div class="ui-section-content ui-stack">
+    <p class="ui-body-description catalog-jumps">切换状态，对比预计时间、实际进度与完成记录。<a href="timeline.html">查看时间轴示例</a></p>
+    <label class="ui-field trip-card-state-picker">卡片状态<select class="ui-control">
+      <option>计划中</option><option>进行中</option><option>已完成</option><option>待安排</option>
+    </select></label>
+    <div class="ui-card-grid" data-trip-card-grid></div>
+    <div class="ui-table-scroll">
+      <table class="ui-table">
+        <thead><tr><th scope="col">事件类别</th><th scope="col">卡片类型</th><th scope="col">状态变体</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">机票</th><td>航班卡</td><td>跨日抵达可用到达摘要。缺时刻或航站楼时保留航段卡。</td></tr>
+          <tr><th scope="row">其他交通</th><td>航班卡同结构，中央为铁路图标</td><td>保留同一出发／抵达、时间和承运信息槽，只显示已有字段。</td></tr>
+          <tr><th scope="row">途经点</th><td>轻量途经节点</td><td>有可靠坐标时可定位，无坐标时显示文字。</td></tr>
+          <tr><th scope="row">住宿</th><td>住宿类别侧图卡</td><td>入住、离店或待安排仍用同一张卡。缺图使用标准占位。</td></tr>
+          <tr><th scope="row">地点、活动、区域</th><td>按实际地点类别的侧图卡</td><td>计划、到访和待安排共用布局。缺图占位，缺时间留空。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ui-body-description">山林示意照片来自 <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Unsplash · Mary Brennan</a>。</p>
   </div>
 </section>
 <section class="ui-section">

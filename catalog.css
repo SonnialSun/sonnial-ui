@@ -90,3 +90,15 @@ summary { cursor: pointer; }
 .catalog-settings-summary > .ui-settings-summary {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+
+.catalog-jumps a { color: inherit; text-underline-offset: 0.2em; white-space: nowrap; }
+.catalog-jumps a:hover { color: var(--ui-text); }
+.ui-page-body:has([data-trip-card-grid]) { scroll-padding-block-start: var(--ui-gap-section); }
+[data-trip-card-grid] { align-items: start; }
+/* Leave enough room for both route endpoints beside the desktop sidebar. */
+@media (800px <= width < 1200px) {
+  [data-trip-card-grid] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (800px <= width < 900px) {
+  [data-trip-card-grid] { grid-template-columns: minmax(0, 1fr); }
+}

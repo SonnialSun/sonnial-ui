@@ -45,15 +45,15 @@ async function verifyLayout() {
           items: items.length,
           gap: style.columnGap,
           overflow: grid.scrollWidth > grid.clientWidth,
-          layout: grid.classList.contains('ui-card-cover-grid--waterfall') ? 'waterfall' :
+          layout: grid.hasAttribute('data-trip-card-grid') ? 'trip' : grid.classList.contains('ui-card-cover-grid--waterfall') ? 'waterfall' :
             grid.querySelector('[data-stack-demo]') ? 'stack' : 'default',
         };
       }));
-      assert.equal(grids.length, 8, '所有卡片集合使用公共网格');
+      assert.equal(grids.length, 9, '所有卡片集合使用公共网格');
       assert.equal(grids.filter(grid => grid.layout === 'waterfall').length, 1);
       assert.equal(grids.filter(grid => grid.layout === 'stack').length, 1);
       for (const grid of grids) {
-        const columns = {default: defaultColumns, waterfall: width < 800 ? 2 : defaultColumns, stack: 1};
+        const columns = {trip: width < 900 ? 1 : width < 1200 ? 2 : 3, default: defaultColumns, waterfall: width < 800 ? 2 : defaultColumns, stack: 1};
         const expectedColumns = columns[grid.layout];
         assert.equal(grid.columns, expectedColumns, '卡片网格列数 @ ' + width + 'px');
         assert.equal(grid.firstRow, Math.min(expectedColumns, grid.items), '同一行卡片数量 @ ' + width + 'px');
@@ -214,7 +214,7 @@ async function verifyLayout() {
         await page.waitForURL(new URL('cards.html', base).href);
       }
       assert.deepEqual(await page.locator('main .ui-section > h2').allTextContents(),
-        ['基础卡片与交互', '结构化卡片', '图片卡片', '堆叠与翻页']);
+        ['基础卡片与交互', '结构化卡片', '图片卡片', '行程事件卡片与状态', '堆叠与翻页']);
       const route = page.locator('#demo-flight-route');
       const returnRoute = page.locator('#demo-return-route');
       assert.equal(await route.isHidden(), true);
@@ -260,7 +260,7 @@ async function verifyLayout() {
           gaps: [rect(subtitle).top - rect(title).bottom, rect(copy).top - rect(subtitle).bottom],
           border: [selection.borderTopWidth, selection.borderTopColor, selection.color],
           selectedBackground: selection.backgroundColor,
-          mediaCards: [...document.querySelectorAll('.ui-card--media')].map(card => {
+          mediaCards: [...document.querySelectorAll('.ui-card--media:not([data-card-family])')].map(card => {
             const image = rect(card.querySelector('.ui-card-image'));
             const cardBox = rect(card);
             const footer = card.querySelector('.ui-card-footer');

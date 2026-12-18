@@ -1,3 +1,11 @@
+if (location.pathname.endsWith('/timeline.html')) {
+  const resolveTripCards = () => {
+    if (location.hash === '#trip-event-cards') location.replace('cards.html#trip-event-cards');
+  };
+  resolveTripCards();
+  window.addEventListener('hashchange', resolveTripCards);
+}
+
 if (location.pathname.endsWith('/structure.html')) {
   const resolveComponentBookmark = () => {
     if (location.hash === '#menu-items') location.replace('navigation.html#menu-items');
@@ -42,6 +50,10 @@ for (const menu of document.querySelectorAll('.ui-page-menu')) {
   select.addEventListener('change', () => location.assign(select.value));
   window.addEventListener('pageshow', syncSelection);
   window.addEventListener('hashchange', syncSelection);
+  const active = menu.querySelector('[aria-current="page"]');
+  if (active && matchMedia('(min-width: 800px)').matches) {
+    active.scrollIntoView({block: 'nearest'});
+  }
   menu.prepend(select);
   menu.classList.add('ui-page-menu--has-dropdown');
 }
