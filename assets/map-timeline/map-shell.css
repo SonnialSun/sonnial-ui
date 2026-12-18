@@ -22,14 +22,14 @@ body { margin: 0; background: var(--ui-canvas); }
 body:has(.map-place-drawer[open]) { overflow: hidden; }
 .map-shell-detail .ui-dialog-title:focus { outline: none; }
 .map-shell-timeline, #map-timeline { min-inline-size: 0; }
-.map-shell-timeline .timeline-date-strip { padding-inline: var(--ui-space-3); }
 .map-shell-timeline .timeline-panel-body {
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior-y: contain;
   scrollbar-width: none;
   scrollbar-gutter: auto;
-  padding-inline: var(--ui-space-3);
+  padding-inline-start: var(--timeline-rail-gutter);
+  padding-inline-end: var(--ui-space-3);
   padding-block-end: var(--ui-space-4);
 }
 .map-shell-timeline .timeline-panel-body::-webkit-scrollbar { display: none; }
@@ -98,3 +98,7 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
     white-space: nowrap;
   }
 }
+
+/* The timeline already reserves a rail gutter, so the panel uses one shared
+   compact horizontal inset rather than repeating wide page padding. */
+.map-shell-content:has(> [data-timeline]:not([hidden])) { padding-inline: var(--ui-space-3); }

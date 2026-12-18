@@ -11,6 +11,11 @@ async function waitHints(page, expected) {
       (getComputedStyle(frame.querySelector('[data-direction="'+direction+'"]')).visibility==='visible' &&
         getComputedStyle(frame.querySelector('[data-direction="'+direction+'"]')).display!=='none')===value[index]);
   },expected);
+  const slot = await page.locator('.ui-date-jump-frame').evaluate(frame=>{
+    const rect=frame.getBoundingClientRect();
+    return frame.querySelector('.ui-date-jump').getBoundingClientRect().left-rect.left;
+  });
+  assert(Math.abs(slot-(expected[0]?16:0))<0.5,JSON.stringify({slot,expected}));
 }
 
 async function verifyDates(page) {
@@ -52,10 +57,11 @@ async function verifyRail(page) {
     const centers=nodes.map(node=>{
       const r=node.getBoundingClientRect(), style=getComputedStyle(node,'::before');
       const isDay=node.classList.contains('timeline-day-node');
-      const heading=isDay?node.parentElement.querySelector('h3').getBoundingClientRect():null;
+      const header=isDay?node.parentElement.getBoundingClientRect():null;
       return {x:r.left+parseFloat(style.left)+parseFloat(style.width)/2,
         y:r.top+parseFloat(style.top)+parseFloat(style.height)/2,day:node.closest('.timeline-day').id,
-        isDay,headingCenter:heading?heading.top+heading.height/2:null,diameter:parseFloat(style.width)};
+        isDay,headerCenter:header?header.top+header.height/2:null,headerHeight:header?header.height:null,
+        width:parseFloat(style.width),height:parseFloat(style.height),border:style.borderTopWidth,borderColor:style.borderTopColor,radius:style.borderRadius};
 
     });
     const left=body.getBoundingClientRect().left+body.clientLeft+parseFloat(getComputedStyle(body).paddingLeft);
@@ -68,14 +74,22 @@ async function verifyRail(page) {
       const t=time.getBoundingClientRect(), card=slot.getBoundingClientRect();
       return {time:t.left,slot:card.left,gap:card.top-t.bottom,empty:!time.textContent};
     });
+    const strip=body.parentElement.querySelector('.ui-date-jump');
+    const frame=strip.parentElement, hint=frame.querySelector('[data-direction="left"]');
+    const leftHint=hint.hasAttribute('data-visible');
+    const dateLeading=leftHint ? hint.getBoundingClientRect().left : strip.getBoundingClientRect().left+parseFloat(getComputedStyle(strip).paddingLeft);
+    const leftSlot=strip.getBoundingClientRect().left-frame.getBoundingClientRect().left;
     return {rail:{x:rect.left+rect.width/2,top:rect.top,bottom:rect.bottom,width:rect.width},
-      centers,hidden:rail.hidden,extra:body.querySelectorAll('.timeline-rail').length,left,headers,rows};
+      centers,hidden:rail.hidden,extra:body.querySelectorAll('.timeline-rail').length,left,headers,rows,dateLeading,leftHint,leftSlot,bodyLeft:body.getBoundingClientRect().left};
   });
   assert.equal(report.extra,1);
   assert(report.centers.length>1);
   assert(!report.hidden);
   assert.equal(report.rail.width,1);
-  assert(report.rail.x + report.rail.width/2 < report.left);
+  assert(Math.abs(report.left-report.rail.x-12)<0.5,JSON.stringify(report.rail));
+  assert(report.dateLeading < report.rail.x,JSON.stringify({date:report.dateLeading,rail:report.rail.x}));
+  assert(Math.abs(report.leftSlot-(report.leftHint?16:0))<0.5,JSON.stringify(report.leftSlot));
+  assert(Math.abs(report.rail.x-report.bodyLeft-8)<0.5,JSON.stringify(report.rail));
   for(const header of report.headers) {
     assert(Math.abs(header.title-report.left)<0.5,JSON.stringify(header));
     assert(Math.abs(header.range-report.left)<0.5,JSON.stringify(header));
@@ -89,8 +103,17 @@ async function verifyRail(page) {
   }
   assert.equal(report.centers.filter(c=>c.isDay).length,report.headers.length);
   for(const c of report.centers) {
-    assert.equal(c.diameter,c.isDay?8:6);
-    if(c.isDay) assert(Math.abs(c.y-c.headingCenter)<1,JSON.stringify(c));
+    assert.equal(c.width,c.isDay?6:8);
+    assert.equal(c.border,'1px');
+    assert.equal(c.borderColor,'rgb(255, 255, 255)');
+    if(c.isDay) {
+      assert(Math.abs(c.height-c.headerHeight)<0.5,JSON.stringify(c));
+      assert(Math.abs(c.y-c.headerCenter)<1,JSON.stringify(c));
+      assert.equal(c.radius,'999px');
+    } else {
+      assert.equal(c.height,8);
+      assert.equal(c.radius,'50%');
+    }
     assert(Math.abs(c.x-report.rail.x)<1);
     assert(c.y>=report.rail.top-1 && c.y<=report.rail.bottom+1);
   }

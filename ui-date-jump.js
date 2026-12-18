@@ -38,10 +38,18 @@ function mountUiDateJump(strip, body, days, onChange) {
       + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
     const frameStyle = getComputedStyle(frame);
     const available = frame.clientWidth - parseFloat(frameStyle.paddingLeft) - parseFloat(frameStyle.paddingRight);
-    frame.toggleAttribute('data-overflow', width > available + 1);
+    const overflowing = width > available + 1;
+    frame.toggleAttribute('data-overflow', overflowing);
+    const showLeft = overflowing && strip.scrollLeft > 1;
+    if (showLeft !== left.hasAttribute('data-visible')) {
+      const before = strip.getBoundingClientRect().left;
+      const scroll = strip.scrollLeft;
+      left.toggleAttribute('data-visible', showLeft);
+      // Keep the visible dates in place when the left hint first takes space.
+      if (showLeft) strip.scrollLeft = scroll + strip.getBoundingClientRect().left - before;
+    }
     const max = strip.scrollWidth - strip.clientWidth;
-    left.toggleAttribute('data-visible', max > 1 && strip.scrollLeft > 1);
-    right.toggleAttribute('data-visible', max > 1 && strip.scrollLeft < max - 1);
+    right.toggleAttribute('data-visible', overflowing && max > 1 && strip.scrollLeft < max - 1);
   }
   const weekday = new Intl.DateTimeFormat('en', {weekday:'short',timeZone:'UTC'});
 

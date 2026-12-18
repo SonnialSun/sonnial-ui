@@ -202,10 +202,13 @@
     align-items: center;
     min-inline-size: 0;
   }
-  .ui-date-jump-frame[data-overflow] { grid-template-columns: 16px minmax(0,1fr) 16px; }
+  .ui-date-jump-frame[data-overflow] { grid-template-columns: minmax(0,1fr) 16px; }
+  .ui-date-jump-frame[data-overflow]:has(.ui-date-overflow-hint[data-direction="left"][data-visible]) {
+    grid-template-columns: 16px minmax(0,1fr) 16px;
+  }
   .ui-date-overflow-hint { display: none; color: var(--ui-muted); }
-  .ui-date-jump-frame[data-overflow] .ui-date-overflow-hint { display: flex; align-items: center; visibility: hidden; }
-  .ui-date-jump-frame[data-overflow] .ui-date-overflow-hint[data-visible] { visibility: visible; }
+  .ui-date-jump-frame[data-overflow] .ui-date-overflow-hint[data-direction="right"] { display: flex; align-items: center; visibility: hidden; }
+  .ui-date-jump-frame[data-overflow] .ui-date-overflow-hint[data-visible] { display: flex; align-items: center; visibility: visible; }
   .ui-date-overflow-hint .ui-icon { inline-size: 16px; block-size: 16px; }
   .ui-date-jump {
     min-inline-size: 0;

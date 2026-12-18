@@ -96,7 +96,7 @@ async function checkStandardTemplate(page,width) {
   assert.equal(await cards.count(),9);
   assert.equal(await scroller.evaluate(el=>el.scrollHeight>el.clientHeight),true);
   const scrollStyle = await scroller.evaluate(el=>{const s=getComputedStyle(el);return {left:s.paddingInlineStart,right:s.paddingInlineEnd,width:el.offsetWidth-el.clientWidth,bar:s.scrollbarWidth};});
-  assert.deepEqual(scrollStyle,{left:'12px',right:'12px',width:0,bar:'none'});
+  assert.deepEqual(scrollStyle,{left:'20px',right:'12px',width:0,bar:'none'});
   await scroller.evaluate(el=>el.scrollTop=150);
   assert(await scroller.evaluate(el=>el.scrollTop>0));
   await scroller.evaluate(el=>el.scrollTop=0);

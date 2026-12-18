@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=timeline-calendar">
+  <link rel="stylesheet" href="ui.css?v=timeline-compact-rail">
   <link rel="stylesheet" href="catalog.css?v=directory">
   <script src="catalog.js?v=directory" defer></script>
   <script src="ui-section-jump.js?v=timeline-split" defer></script>
@@ -128,7 +128,7 @@
           <p>数字日期统一使用 <time class="ui-date-value" datetime="2027-04-09">2027-04-09</time>（YYYY-MM-DD），月日简写为 04-09。日期范围使用完整起止日期，例如 <time class="ui-date-value" datetime="2027-04-09">2027-04-09</time> 至 <time class="ui-date-value" datetime="2027-04-11">2027-04-11</time>。月份精度使用 YYYY-MM 或“2027 年 4 月”。</p>
           <p>时刻使用 24 小时制 HH:mm，如 <time datetime="09:00">09:00</time>；同日时间范围使用 <time datetime="09:00">09:00</time> – <time datetime="16:00">16:00</time>。跨日各自标明完整日期与时刻，时区由产品在需要时明确标注。</p>
           <p>日历式日期切换显示当月日数和英文星期缩写（9、Fri），数字和星期之间不加额外间距，完整日期保留在可访问名称中。纵向日期分组使用完整日期、中文天序和起止时间；部分时刻已知时标明“已知时间”，缺少时刻时使用明确的待安排或未知文本。</p>
-          <p>纵向时间轴左侧预留 12 px 连线空间；每日日期、起止时间、事件时刻与卡片的左边缘一致。事件时刻统一位于卡片正上方，间隔 4 px；缺少事件时刻时省略该行。日期标题使用 8 px 圆点、事件使用 6 px 圆点，节点中心共用连续轨道。没有事件的日期仍保留日期节点。</p>
+          <p>纵向时间轴的轨道中心位于内容容器起点右侧 8 px，距离卡片左边缘 12 px；顶部日期选择栏从轨道左侧开始，左箭头只在出现时占据空间；地图时间轴浮层水平内边距 12 px。每日日期、起止时间、事件时刻与卡片的左边缘一致。事件时刻统一位于卡片正上方，间隔 4 px；缺少事件时刻时省略该行。日期使用深色胶囊（4 px 内部宽度，整体高度与日期文字组一致），事件使用 6 px 深色圆点，两种节点均带有 1 px 白色外圈，中心共用连续轨道。没有事件的日期仍保留日期胶囊。</p>
         </div>
         <h2 class="ui-section-title">对齐与窄屏</h2>
         <ul class="layout-rules ui-section-content ui-reading">

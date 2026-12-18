@@ -7,7 +7,7 @@
   scroll-padding-block: var(--ui-space-1);
 }
 .timeline-days, .timeline-events { display: grid; gap: var(--ui-space-3); }
-.timeline-days { position: relative; align-content: start; gap: var(--ui-space-4); --timeline-rail-gutter: var(--ui-space-3); }
+.timeline-days { position: relative; align-content: start; gap: var(--ui-space-4); --timeline-axis-inset: var(--ui-space-2); --timeline-axis-gap: var(--ui-space-3); --timeline-rail-gutter: calc(var(--timeline-axis-inset) + var(--timeline-axis-gap)); }
 .timeline-rail { position: absolute; width: 1px; background: var(--ui-line); transform: translateX(-50%); pointer-events: none; }
 .timeline-rail[hidden] { display: none; }
 .timeline-events { margin: 0; padding: 0; list-style: none; }
@@ -23,17 +23,17 @@
 .timeline-event { position: relative; display: grid; grid-template-columns: minmax(0,1fr); gap: var(--ui-space-1); }
 .timeline-event-time { font-size: var(--ui-type-secondary); line-height: var(--ui-card-copy-line); color: var(--ui-muted); }
 .timeline-event-time:empty { display: none; }
-.timeline-day-node, .timeline-event-node { position: absolute; inset-block: 0; inset-inline-start: calc(-1 * var(--timeline-rail-gutter)); inline-size: 10px; }
+.timeline-day-node, .timeline-event-node { position: absolute; inset-block: 0; inset-inline-start: calc(-1 * (var(--timeline-axis-gap) + 5px)); inline-size: 10px; }
 .timeline-day-node::before, .timeline-event-node::before {
   content: ""; position: absolute;
-  border-radius: 50%; background: var(--ui-text); z-index: 1;
+  box-sizing: border-box; border: 1px solid var(--ui-white); border-radius: 50%; background: var(--ui-text); z-index: 1;
 }
 .timeline-day-node::before {
-  inset: calc(var(--ui-type-section) * 0.7 - 4px) auto auto 1px;
-  inline-size: 8px; block-size: 8px;
+  inset: 0 auto 0 2px;
+  inline-size: 6px; border-radius: 999px;
 }
 .timeline-event-node::before {
-  inset: 7px auto auto 2px; inline-size: 6px; block-size: 6px;
+  inset: 6px auto auto 1px; inline-size: 8px; block-size: 8px;
 }
 .timeline-event:has(.timeline-event-time:empty) .timeline-event-node::before { inset-block-start: var(--ui-space-4); }
 .timeline-event-body { min-inline-size: 0; }
