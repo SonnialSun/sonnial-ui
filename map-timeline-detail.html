@@ -5,20 +5,20 @@
   <title>地图详情 · Sonnial UI</title>
   <link rel="canonical" href="map-timeline-detail.html">
   <script>if (new URL(location.href).searchParams.get("detail") === "drawer") history.replaceState(null, "", "map-timeline-detail.html");</script>
-  <link rel="stylesheet" href="ui.css?v=ui14-inline">
+  <link rel="stylesheet" href="ui.css?v=timeline-calendar">
   <link rel="stylesheet" href="assets/map-timeline/trips-map-source.css">
   <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css?v=ui11-map-preview">
-  <link rel="stylesheet" href="assets/map-timeline/timeline.css?v=date-jump">
+  <link rel="stylesheet" href="assets/map-timeline/timeline.css?v=timeline-calendar">
   <link rel="stylesheet" href="assets/map-timeline/trip-cards.css?v=tickets-2">
-  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=single-map-template">
+  <link rel="stylesheet" href="assets/map-timeline/map-shell.css?v=timeline-calendar">
   <script defer src="ui-panel.js"></script>
   <script defer src="ui-dialog.js"></script>
   <script defer src="assets/map-timeline/trips-map-source.js?v=map-icons-1"></script>
   <script defer src="assets/map-timeline/ui-map-review.js?v=ui11-map-preview"></script>
-  <script defer src="ui-date-jump.js?v=1"></script>
-  <script defer src="assets/map-timeline/ui-timeline-candidate.js?v=date-jump"></script>
+  <script defer src="ui-date-jump.js?v=timeline-calendar"></script>
+  <script defer src="assets/map-timeline/ui-timeline-candidate.js?v=timeline-calendar"></script>
   <script defer src="assets/map-timeline/ui-trip-cards.js?v=place-drawer-1"></script>
-  <script defer src="assets/map-timeline/map-shell.js?v=ui11-map-preview"></script>
+  <script defer src="assets/map-timeline/map-shell.js?v=timeline-calendar"></script>
   <script src="template-navigation.js" defer></script>
 </head>
 <body class="shared-ui" data-template-page>
@@ -29,7 +29,7 @@
           <ol><li><a href="index.html">组件库</a></li><li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg><a href="templates.html">页面模板</a></li><li><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg><span aria-current="page">行程详情</span></li></ol>
         </nav>
         <h1 class="ui-page-title" id="page-title">山湖三日行</h1>
-        <p class="ui-page-subtitle" id="page-subtitle">已完成 · 2027/04/09 – 04/11 · 示例行程</p>
+        <p class="ui-page-subtitle" id="page-subtitle">已完成 · <time class="ui-date-value" datetime="2027-04-09">2027-04-09</time> 至 <time class="ui-date-value" datetime="2027-04-11">2027-04-11</time> · 示例行程</p>
       </header>
       <section class="ui-panel map-shell-filters" aria-labelledby="filter-title">
         <div class="ui-panel-header">

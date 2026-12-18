@@ -24,6 +24,7 @@ body:has(.map-place-drawer[open]) { overflow: hidden; }
 .map-shell-timeline, #map-timeline { min-inline-size: 0; }
 .map-shell-timeline .timeline-date-strip { padding-inline: var(--ui-space-3); }
 .map-shell-timeline .timeline-panel-body {
+  --timeline-content-inset: calc(10px + var(--ui-space-2));
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior-y: contain;

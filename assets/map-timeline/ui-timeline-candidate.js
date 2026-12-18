@@ -4,6 +4,12 @@ function mountTimeline(root, {days = [], undated, emptyText, renderEvent, onDate
   let selectedDay = days[0]?.id ?? null;
   let dateJump;
   const sections = new Map();
+  const chineseDigits = '零一二三四五六七八九';
+  function ordinal(number) {
+    if (number < 10) return chineseDigits[number];
+    if (number < 100) return (number < 20 ? '' : chineseDigits[Math.floor(number/10)]) + '十' + (number % 10 ? chineseDigits[number % 10] : '');
+    return String(number);
+  }
   const events = new Map();
   const body = document.createElement('div');
   body.className = 'timeline-panel-body timeline-days';
@@ -40,7 +46,20 @@ function mountTimeline(root, {days = [], undated, emptyText, renderEvent, onDate
     return p;
   }
 
-  function dateSection(group) {
+  function clockText(group) {
+    const valid = value => typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+    const eventClocks = group.events.map(event=>[event.time,event.startTime,event.endTime].filter(valid));
+    const known = eventClocks.flat().sort();
+    const start = valid(group.startTime) ? group.startTime : known[0];
+    const end = valid(group.endTime) ? group.endTime : known.at(-1);
+    if (!start || !end) return group.timePlaceholder || '时间未定';
+    // A partial or single timestamp must not imply a complete itinerary window.
+    const partial = !(valid(group.startTime) && valid(group.endTime)) && eventClocks.some(clocks=>!clocks.length);
+    if (start === end) return (partial ? '已知时间 ' : '') + start + '（单个时间点）';
+    return (partial ? '已知时间 ' : '') + start + ' – ' + end;
+  }
+
+  function dateSection(group, index) {
     const section = document.createElement('section');
     section.className = 'timeline-day';
     section.id = prefix + '-' + group.id;
@@ -55,7 +74,17 @@ function mountTimeline(root, {days = [], undated, emptyText, renderEvent, onDate
       title.append(time);
       if (group.title) title.append(' · '+group.title);
     } else title.textContent = group.title;
-    section.append(title);
+    if (group.date) {
+      section.dataset.dated = '';
+      title.append(' · 第' + ordinal(index+1) + '天');
+      const header = document.createElement('header');
+      header.className = 'timeline-day-header';
+      const range = document.createElement('p');
+      range.className = 'ui-body-description timeline-day-range';
+      range.textContent = clockText(group);
+      header.append(title, range);
+      section.append(header);
+    } else section.append(title);
     if (!group.date && group.dateStatus) section.append(createScheduleDate(group.dateStatus));
     sections.set(group.id, section);
 
@@ -91,13 +120,40 @@ function mountTimeline(root, {days = [], undated, emptyText, renderEvent, onDate
   }
 
   if (days.length) root.append(strip);
-  body.append(...days.map(dateSection));
+  const rail = document.createElement('span');
+  rail.className = 'timeline-rail';
+  rail.setAttribute('aria-hidden','true');
+  body.append(rail, ...days.map(dateSection));
   if (undated) body.append(dateSection(undated));
   if (!days.length && !undated) body.append(placeholder(emptyText));
   root.append(body);
+  // A single continuous rail connects actual dated event centers regardless of
+  // day headings, empty groups, or card heights. Undated events remain separate.
+  function updateRail() {
+    if (!body.isConnected) return;
+    const dated = [...body.querySelectorAll('[data-dated] .timeline-event-node')];
+    const nodes = dated.length ? dated : [...body.querySelectorAll('.timeline-event-node')];
+    rail.hidden = nodes.length < 2;
+    if (nodes.length < 2) return;
+    const bodyRect = body.getBoundingClientRect();
+    function center(node) {
+      const box = node.getBoundingClientRect();
+      const dot = getComputedStyle(node,'::before');
+      return {x:box.left + parseFloat(dot.left) + parseFloat(dot.width)/2 - bodyRect.left - body.clientLeft,
+        y:box.top + parseFloat(dot.top) + parseFloat(dot.height)/2 - bodyRect.top - body.clientTop + body.scrollTop};
+    }
+    const first = center(nodes[0]), last = center(nodes.at(-1));
+    rail.style.left = first.x + 'px';
+    rail.style.top = first.y + 'px';
+    rail.style.height = Math.max(0,last.y-first.y) + 'px';
+  }
+  const railObserver = new ResizeObserver(updateRail);
+  railObserver.observe(body);
+  for (const section of sections.values()) railObserver.observe(section);
+  updateRail();
   if (days.length) {
     body.classList.add('ui-date-list');
     dateJump = mountUiDateJump(strip, body, days.map(day => ({...day, section:sections.get(day.id)})), changeDay);
   }
-  return {selectDay, selectEvent, get day() {return selectedDay;}, destroy() {dateJump?.destroy();}};
+  return {selectDay, selectEvent, get day() {return selectedDay;}, destroy() {dateJump?.destroy(); railObserver.disconnect();}};
 }

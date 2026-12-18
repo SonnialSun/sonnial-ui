@@ -195,21 +195,35 @@
     }
   }
   /* Date variant scrolls horizontally without moving the surrounding page. */
+  .ui-date-value { white-space: nowrap; }
+  .ui-date-jump-frame {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    align-items: center;
+    min-inline-size: 0;
+  }
+  .ui-date-jump-frame[data-overflow] { grid-template-columns: 16px minmax(0,1fr) 16px; }
+  .ui-date-overflow-hint { display: none; color: var(--ui-muted); }
+  .ui-date-jump-frame[data-overflow] .ui-date-overflow-hint { display: flex; align-items: center; visibility: hidden; }
+  .ui-date-jump-frame[data-overflow] .ui-date-overflow-hint[data-visible] { visibility: visible; }
+  .ui-date-overflow-hint .ui-icon { inline-size: 16px; block-size: 16px; }
   .ui-date-jump {
     min-inline-size: 0;
     display: flex;
     overflow-x: auto;
-    scrollbar-width: thin;
+    scrollbar-width: none;
     gap: var(--ui-space-2);
     padding: var(--ui-space-1) var(--ui-space-1) var(--ui-space-2);
   }
-  .ui-date-jump > .ui-choice { flex: none; min-inline-size: 4.25rem; }
+  .ui-date-jump::-webkit-scrollbar { display: none; }
+  .ui-date-jump > .ui-choice { flex: none; min-inline-size: 3rem; }
   .ui-date-jump .ui-choice > span {
     gap: var(--ui-space-1);
     padding: var(--ui-space-2);
     line-height: 1.25;
     white-space: nowrap;
   }
+  .ui-date-jump-day { font-size: var(--ui-type-section); font-weight: 650; font-variant-numeric: tabular-nums; }
   .ui-date-jump .ui-choice-caption { font-weight: 400; line-height: 1.25; }
   .ui-date-list > :last-child { margin-block-end: var(--ui-date-tail, 0px); }
   .ui-page-heading--with-back {

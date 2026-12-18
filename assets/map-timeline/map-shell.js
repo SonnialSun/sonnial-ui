@@ -99,7 +99,7 @@ function locateSelected() {
 function renderMap() {
   removePopup(); pins.clear();
   const items = mapItems();
-  const range = scope === 'day' ? dates[activeDay].slice(5).replace('-', '/') : '全行程';
+  const range = scope === 'day' ? dates[activeDay] : '全行程';
   status.textContent = range + ' · ' + items.length + ' 个地点';
   const path = items.map((item,index) => `${index ? 'L' : 'M'}${item.point.join(' ')}`).join(' ');
   const routes = !filters.category && items.length > 1 ? [{endpoints:true,evidence:'recorded',path}] : [];
@@ -258,8 +258,11 @@ function renderTimeline() {
   const items = visibleItems();
   timelineController?.destroy();
   timelineRoot.replaceChildren();
-  const days = dates.map((date,index) => ({id:String(index), date, shortLabel:date.slice(5).replace('-','/'), dayLabel:`第 ${index+1} 天`,
-    events:items.filter(item => item.day === index).map(item => ({...item,placeId:item.id})), placeholder:'当天暂无记录'}));
+  const days = dates.map((date,index) => {
+    const times = tripItems.filter(item=>item.day===index).map(item=>item.time).filter(Boolean).sort();
+    return {id:String(index), date, startTime:times[0], endTime:times.at(-1),
+      events:items.filter(item => item.day === index).map(item => ({...item,placeId:item.id})), placeholder:'当天暂无记录'};
+  });
   timelineController = mountTimeline(timelineRoot,{
     days,
     renderEvent(item,{select}) {

@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>时间轴 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=ui14-inline">
+  <link rel="stylesheet" href="ui.css?v=timeline-calendar">
   <link rel="stylesheet" href="catalog.css?v=directory">
   <script src="catalog.js?v=directory" defer></script>
-  <link rel="stylesheet" href="assets/map-timeline/timeline.css?v=date-jump">
+  <link rel="stylesheet" href="assets/map-timeline/timeline.css?v=timeline-calendar">
   <script src="assets/map-timeline/schedule-date-offline.js" defer></script>
-  <script defer src="ui-date-jump.js?v=1"></script>
-  <script src="assets/map-timeline/ui-timeline-candidate.js?v=date-jump" defer></script>
+  <script defer src="ui-date-jump.js?v=timeline-calendar"></script>
+  <script src="assets/map-timeline/ui-timeline-candidate.js?v=timeline-calendar" defer></script>
   <link rel="stylesheet" href="assets/map-timeline/trip-cards.css?v=tickets-2">
   <script src="assets/map-timeline/ui-trip-cards.js?v=place-drawer-1" defer></script>
   <script src="assets/map-timeline/trip-card-fixtures.js?v=tickets-2" defer></script>
-  <script src="assets/map-timeline/timeline-examples.js?v=split" defer></script>
+  <script src="assets/map-timeline/timeline-examples.js?v=timeline-calendar" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell catalog-shell">
@@ -26,7 +26,7 @@
   <main class="ui-page-content">
     <header class="ui-page-heading">
       <h1 class="ui-page-title">时间轴</h1>
-      <p class="ui-page-subtitle catalog-jumps">按日期排列事件，使用双行日期单选卡定位分组。</p>
+      <p class="ui-page-subtitle catalog-jumps">按日期排列事件，使用日历式日期单选卡定位分组。</p>
     </header>
     <div class="ui-page-body"><div class="ui-flow catalog-content">
       <section class="ui-section">
@@ -37,7 +37,7 @@
             <option value="finished">完成行程</option><option value="pending">日期未定的计划</option>
             <option value="empty">没有任何记录</option>
           </select></label>
-          <p class="ui-body-description">点按日期或用方向键跳转。滚动列表时，选中日期跟随当前分组。</p>
+          <p class="ui-body-description">日期按钮显示当月日数与星期，左右箭头提示未显示日期。点按日期或用方向键跳转，滚动列表时选中日期跟随当前分组。</p>
           <div id="timeline-demo" class="ui-stack timeline-standalone"></div>
           <div class="ui-inline-actions">
             <a class="ui-button ui-button--text" href="cards.html#trip-event-cards">查看行程事件卡片</a>

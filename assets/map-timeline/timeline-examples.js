@@ -39,7 +39,7 @@ const hostStories = {
     ...hostTripCard(lodgingExample,'已完成'),
     id:'stay-finished', title:'北岸住宿', detail:'离店已记录',placeId:'north-lodging'
   }, {
-    id:'passing-stop', presentation:'waypoint', title:'途经西港站', time:'09:05'
+    id:'passing-stop', presentation:'waypoint', title:'途经东湾站', time:'12:05'
   }, {
     ...hostTripCard(placeExample,'已完成'),
     id:'visit-return', title:'再次到访海湾公园', time:'10:00', placeId:'bay-park'
@@ -49,17 +49,20 @@ const hostStories = {
 function fixtureDays(kind) {
   const dates = kind === 'planning' ? localDates.slice(0,4) : localDates;
   const events = hostStories[kind];
-  return dates.map((date,index) => ({
-    id:'day-'+date, date, dayLabel:'第 '+(index+1)+' 天',
-    shortLabel:date.slice(5).replace('-','/'),
-    edgeLabel: index === 0 ? '起始' : index === dates.length - 1 ? '结束' : '',
-    events: kind === 'planning' && index === 1 ? [events[1]] :
+  return dates.map((date,index) => {
+    const entries = kind === 'planning' && index === 1 ? [events[1]] :
       index === 0 ? (kind === 'finished' ? [events[0],events[3]] : [events[0]]) :
       index === 2 && kind === 'planning' ? events.slice(2) :
       index === 2 && kind === 'finished' ? [events[4]] :
-      index === 1 ? events.slice(1,kind === 'finished' ? 3 : undefined) : [],
-    placeholder:kind === 'planning' ? '待安排' : kind === 'active' ? '当天暂无记录' : '没有记录'
-  }));
+      index === 1 ? events.slice(1,kind === 'finished' ? 3 : undefined) : [];
+    return {id:'day-'+date, date, timePlaceholder:kind === 'planning' ? '时间待安排' : '时间未知',
+      // Transport endpoints contribute only when they belong to this date.
+      events:entries.map(event=>{
+        const clocks = [event.departure,event.arrival].filter(point=>point?.date===date && point.time).map(point=>point.time).sort();
+        return {...event,startTime:clocks[0],endTime:clocks.at(-1)};
+      }),
+      placeholder:kind === 'planning' ? '待安排' : kind === 'active' ? '当天暂无记录' : '没有记录'};
+  });
 }
 
 let controller;

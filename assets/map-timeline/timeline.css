@@ -7,9 +7,13 @@
   scroll-padding-block: var(--ui-space-1);
 }
 .timeline-days, .timeline-events { display: grid; gap: var(--ui-space-3); }
-.timeline-days { align-content: start; gap: var(--ui-space-4); }
+.timeline-days { position: relative; align-content: start; gap: var(--ui-space-4); --timeline-content-inset: calc(3.1rem + 10px + 2 * var(--ui-space-2)); }
+.timeline-rail { position: absolute; width: 1px; background: var(--ui-line); transform: translateX(-50%); pointer-events: none; }
+.timeline-rail[hidden] { display: none; }
 .timeline-events { margin: 0; padding: 0; list-style: none; }
 .timeline-day { display: grid; gap: var(--ui-space-3); min-inline-size: 0; }
+.timeline-day-header { display: grid; gap: var(--ui-compact-text-gap); padding-inline-start: var(--timeline-content-inset); }
+.timeline-day-range { margin: 0; }
 .timeline-day-heading {
   margin: 0;
   font-size: var(--ui-type-section);
@@ -21,15 +25,11 @@
 .timeline-event-node { align-self: stretch; position: relative; }
 .timeline-event-node::before {
   content: ""; position: absolute; inset: 10px auto auto 2px; inline-size: 6px; block-size: 6px;
-  border-radius: 50%; background: var(--ui-text);
-}
-.timeline-event:not(:last-child) .timeline-event-node::after {
-  content: ""; position: absolute; inset: 18px auto calc(-1 * var(--ui-space-3) - 6px) 4px;
-  inline-size: 1px; background: var(--ui-line);
+  border-radius: 50%; background: var(--ui-text); z-index: 1;
 }
 .timeline-event-body { min-inline-size: 0; }
 .timeline-placeholder { margin: 0; }
-.timeline-placeholder { padding-inline-start: 4.6rem; }
+.timeline-placeholder { padding-inline-start: var(--timeline-content-inset); }
 .legacy-date-strip > button { min-inline-size: 54px; }
 #legacy-plan, #legacy-finished { min-inline-size: 0; }
 .legacy-day h4 { margin: 0; }

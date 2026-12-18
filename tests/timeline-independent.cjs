@@ -35,7 +35,7 @@ async function verify(engine,width) {
     assert.equal(await page.locator('.catalog-shell, iframe').count(),0);
     await tap(dates.nth(1));
     const status = page.locator('[data-map-status]');
-    assert.match(await status.textContent(),/04\/10 · 3 个地点/);
+    assert.match(await status.textContent(),/2027-04-10 · 3 个地点/);
     await snap('linked');
     await tap(page.locator('[data-scope=all]'));
     await tap(page.locator('.ui-map-pin[aria-label$="东湾公园"]'));

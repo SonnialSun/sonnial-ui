@@ -3,8 +3,48 @@ function mountUiDateJump(strip, body, days, onChange) {
   const inputs = [];
   const sections = days.map(day => day.section);
   let current = 0;
-  strip.classList.add('ui-date-jump');
+  // The frame reserves space for directional hints without covering the dates.
+  const frame = strip;
+  frame.classList.add('ui-date-jump-frame');
+  strip = document.createElement('div');
+  strip.className = 'ui-date-jump';
   strip.setAttribute('role', 'radiogroup');
+  strip.setAttribute('aria-label', frame.getAttribute('aria-label') || '选择日期');
+  frame.removeAttribute('aria-label');
+
+  function overflowHint(direction) {
+    const hint = document.createElement('span');
+    hint.className = 'ui-date-overflow-hint';
+    hint.dataset.direction = direction;
+    hint.setAttribute('aria-hidden', 'true');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('class','ui-icon');
+    const use = document.createElementNS('http://www.w3.org/2000/svg','use');
+    use.setAttribute('href','icons.svg?v=map-icons-1#chevron-'+direction);
+    svg.append(use);
+    hint.append(svg);
+    return hint;
+  }
+  const left = overflowHint('left');
+  const right = overflowHint('right');
+  frame.append(left, strip, right);
+
+  function updateHints() {
+    // Measure the natural content width, which is independent of hint slots.
+    const style = getComputedStyle(strip);
+    const gap = parseFloat(style.columnGap);
+    const width = [...strip.children].reduce((sum, child) => sum + child.getBoundingClientRect().width, 0)
+      + Math.max(0, strip.children.length - 1) * gap
+      + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const frameStyle = getComputedStyle(frame);
+    const available = frame.clientWidth - parseFloat(frameStyle.paddingLeft) - parseFloat(frameStyle.paddingRight);
+    frame.toggleAttribute('data-overflow', width > available + 1);
+    const max = strip.scrollWidth - strip.clientWidth;
+    left.toggleAttribute('data-visible', max > 1 && strip.scrollLeft > 1);
+    right.toggleAttribute('data-visible', max > 1 && strip.scrollLeft < max - 1);
+  }
+  const weekday = new Intl.DateTimeFormat('en', {weekday:'short',timeZone:'UTC'});
+
 
   function reveal(input) {
     const box = input.parentElement.getBoundingClientRect();
@@ -23,6 +63,7 @@ function mountUiDateJump(strip, body, days, onChange) {
     current = index;
     inputs[index].checked = true;
     reveal(inputs[index]);
+    updateHints();
     if (move) body.scrollTop += sections[index].getBoundingClientRect().top - topInset();
     if (notify) onChange(days[index].id);
   }
@@ -38,10 +79,13 @@ function mountUiDateJump(strip, body, days, onChange) {
     const face = document.createElement('span');
     const date = document.createElement('time');
     date.dateTime = day.date;
-    date.textContent = day.shortLabel;
+    date.textContent = String(Number(day.date.slice(8,10)));
+    date.className = 'ui-date-jump-day';
+    const weekdayLabel = weekday.format(new Date(day.date + 'T00:00:00Z'));
+    input.setAttribute('aria-label', day.date + ' ' + weekdayLabel);
     const note = document.createElement('span');
     note.className = 'ui-choice-caption';
-    note.textContent = [day.dayLabel, day.edgeLabel].filter(Boolean).join(' · ');
+    note.textContent = weekdayLabel;
     face.append(date, note);
     label.append(input, face);
     strip.append(label);
@@ -75,16 +119,19 @@ function mountUiDateJump(strip, body, days, onChange) {
     const height = body.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
     const used = end.getBoundingClientRect().bottom - last.getBoundingClientRect().top;
     body.style.setProperty('--ui-date-tail', Math.max(0, Math.ceil(height - used)) + 'px');
-    reveal(inputs[current]);
+    updateHints();
   }
   const observer = new ResizeObserver(() => requestAnimationFrame(sizeTail));
   observer.observe(body);
+  observer.observe(frame);
   observer.observe(strip);
+  strip.addEventListener('scroll', updateHints, {passive:true});
   sizeTail();
   select(0, {move:false, notify:false});
   body.addEventListener('scroll', syncFromScroll, {passive:true});
   return {select, destroy() {
     observer.disconnect();
     body.removeEventListener('scroll', syncFromScroll);
+    strip.removeEventListener('scroll', updateHints);
   }};
 }
