@@ -52,51 +52,6 @@ summary { cursor: pointer; }
 .layout-rules > li + li { margin-block-start: var(--ui-space-2); }
 .shared-ui [hidden] { display: none !important; }
 
-.practice-page {
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
-  padding-block: clamp(12px, 3dvh, 32px) max(8px, env(safe-area-inset-bottom));
-  gap: var(--ui-space-3);
-  overflow-x: clip;
-}
-.practice-heading { display: flex; align-items: start; justify-content: space-between; gap: var(--ui-space-3); }
-.practice-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ui-space-2); }
-.practice-modes .ui-choice > span { padding-inline: var(--ui-space-1); }
-.practice-page .ui-settings-summary { grid-template-columns: 1.4fr 1fr; }
-.practice-deck, .practice-deck .ui-card-deck, .practice-deck .ui-card-stack { display: flex; flex: 1; flex-direction: column; }
-.practice-card {
-  flex: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  justify-items: center;
-  text-align: center;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-  gap: var(--ui-space-3);
-  min-height: 230px;
-  padding: 16px 12px 80px;
-  color: var(--ui-text);
-  font: inherit;
-  cursor: pointer;
-}
-.practice-glyph { font-size: clamp(72px, min(25vw, 18dvh), 132px); line-height: 1.25; }
-.practice-card[data-length="word"] .practice-glyph { font-size: clamp(28px, 9vw, 60px); }
-.practice-card[data-length="phrase"] .practice-glyph { font-size: clamp(22px, 6.4vw, 42px); }
-#practice-audio-status:empty, #practice-options [hidden] { display: none; }
-#practice-options .ui-choice-grid, #practice-global .ui-choice-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-#practice-options #deck-method { grid-template-columns: repeat(3,minmax(0,1fr)); }
-#deck-method .ui-choice > span { padding-inline: 4px; }
-#deck-method .ui-choice-caption { white-space: pre-line; }
-:is(.practice-page, #practice-options, #practice-global) .ui-choice > input { z-index: 1; }
-#practice-options .ui-choice-mark, #practice-global .ui-choice-mark { display: grid; place-items: center; min-height: 26px; }
-.practice-play[data-playing] { background: var(--ui-selected); color: var(--ui-selected-text); }
-@media (height < 680px) {
-  .practice-page { gap: var(--ui-space-2); }
-  .practice-page .ui-settings-trigger { padding-block: var(--ui-space-1); }
-}
-.practice-play { position: absolute; inset-inline-start: 50%; bottom: var(--ui-space-6); translate: -50% 0; }
 .stack-demo-panel { display: grid; min-height: 160px; place-items: center; }
 
 .glass-sidebar { background: var(--ui-glass-sidebar); }

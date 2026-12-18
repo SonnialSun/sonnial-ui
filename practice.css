@@ -1,0 +1,153 @@
+html { color-scheme: light; background: var(--ui-canvas, #fff); }
+body { margin: 0; background: var(--ui-canvas); }
+[hidden] { display: none !important; }
+.kana-practice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-3);
+  width: min(100%, 752px);
+  height: 100dvh;
+  margin-inline: auto;
+  padding: clamp(14px, 4dvh, 44px) clamp(14px, 5vw, 44px) var(--ui-space-3);
+}
+.kana-header { position: relative; padding-inline-end: calc(var(--ui-control-height) + var(--ui-space-2)); }
+.global-settings-launch { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
+.practice-sections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-2);
+}
+.practice-sections .ui-choice > span {
+  padding-inline: var(--ui-space-1);
+  text-align: center;
+}
+#settingsSummary { max-inline-size: 360px; }
+:is(#practiceSettings, #globalSettings) .ui-dialog-body { align-content: start; }
+.kana-choice > span { padding: var(--ui-space-1); }
+
+.kana-practice p, .kana-practice fieldset, .kana-practice legend { margin: 0; }
+.kana-practice fieldset { min-width: 0; border: 0; padding: 0; }
+.kana-field { display: grid; gap: var(--ui-space-2); }
+.kana-field legend { padding: 0; margin-block-end: var(--ui-space-2); }
+.kana-choice .ui-choice-mark { display: grid; place-items: center; min-block-size: 24px; }
+.kana-choice .ui-choice-mark .ui-icon { inline-size: 24px; block-size: 24px; }
+.voice-credits { overflow-wrap: anywhere; }
+.voice-credits a { color: inherit; text-underline-offset: 2px; }
+.volume-row { display: flex; justify-content: space-between; gap: var(--ui-space-2); }
+.kana-dialogue-status { margin-block-start: var(--ui-space-2); }
+.kana-resources ul { margin: 0; padding-inline-start: var(--ui-space-4); }
+.kana-resources a { color: inherit; overflow-wrap: anywhere; text-underline-offset: 2px; }
+.kana-card-area { position: relative; display: flex; flex: 1; flex-direction: column; gap: var(--ui-space-2); min-width: 0; }
+.deck-stack {
+  position: relative;
+  container-type: size;
+  flex: 1;
+  min-block-size: 240px;
+}
+.study-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) clamp(64px, 22cqh, 108px) var(--ui-control-height);
+  width: 100%;
+  height: 100%;
+  padding: clamp(9px, 4cqh, 28px) clamp(10px, 4vw, 32px);
+  text-align: center;
+}
+.glyphs { display: grid; align-content: center; }
+.study-card > :is(.glyphs, .study-prompt) { grid-area: 1 / 1; }
+.glyphs { gap: var(--ui-space-1); }
+.tile { display: block; }
+.glyph, .study-prompt {
+  font-family: "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans CJK JP", sans-serif;
+  font-weight: 550;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.glyph { font-size: min(clamp(78px, 23vw, var(--ui-type-display)), 31cqh); }
+.glyphs[data-compound] .glyph { font-size: min(clamp(62px, 17vw, var(--ui-type-display)), 27cqh); }
+.glyphs[data-word] .glyph { font-size: min(clamp(33px, 11vw, 92px), 24cqh); }
+.glyphs .tile + .tile .glyph { font-size: min(clamp(26px, 7vw, 48px), 10cqh); }
+.glyph mark { color: inherit; background: var(--ui-stack-middle); }
+.study-prompt { align-self: center; text-wrap: balance; }
+.shared-ui .study-card:focus { outline: none; }
+.study-card:focus-visible .speaker { box-shadow: var(--ui-shadow-hover); }
+.study-card[data-content="words"] .study-prompt { font-size: min(clamp(30px, 9vw, 100px), 24cqh); }
+.study-card[data-content="phrases"] .study-prompt { font-size: min(clamp(23px, 7vw, 62px), 16cqh); }
+.answer {
+  grid-area: 2 / 1;
+  display: grid;
+  align-content: safe center;
+  min-inline-size: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  gap: var(--ui-space-1);
+}
+.romaji {
+  font-size: min(clamp(19px, 7cqh, 32px), 9cqh);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.speaker { grid-area: 3 / 1; justify-self: center; }
+.study-card[data-listening] .speaker { grid-area: 1 / 1; align-self: center; }
+.study-card[data-listening] .speaker .ui-icon { inline-size: clamp(30px, 14cqh, 66px); block-size: auto; }
+.kana-dialogue-action {
+  position: absolute;
+  inset-block-end: var(--ui-space-2);
+  inset-inline-end: var(--ui-space-2);
+}
+.kana-status {
+  position: absolute;
+  z-index: 3;
+  inset: var(--ui-space-2) var(--ui-space-4) auto;
+  background: var(--ui-surface);
+  text-align: center;
+  pointer-events: none;
+}
+.kana-status:empty { display: none; }
+.kana-dialogue-status:not(:empty) { padding-block-start: var(--ui-space-2); }
+.touch-guide { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  html, body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .kana-practice {
+    block-size: 100dvh;
+    min-block-size: 0;
+    padding-block-start: clamp(12px, 3dvh, 24px);
+  }
+  .kana-card-area { min-block-size: 0; }
+  .deck-stack { flex: 1; min-block-size: 0; block-size: auto; }
+  .deck-stack, .deck-stack .answer { touch-action: pinch-zoom; }
+  .kana-practice .ui-dialog-body { overscroll-behavior: contain; }
+  .touch-guide { display: inline; }
+  .keyboard-guide { display: none; }
+}
+@media (max-height: 480px) {
+  .kana-practice { padding-block: var(--ui-space-2); gap: var(--ui-space-2); }
+}
+@media (max-height: 480px) and (hover: none) and (pointer: coarse) {
+  .kana-header .ui-page-title { font-size: var(--ui-type-section); }
+  .ui-settings-trigger.ui-panel { padding-block: var(--ui-space-1); }
+  .study-card { grid-template-rows: minmax(0, 1fr) clamp(36px, 26cqh, 64px) var(--ui-control-height); }
+}
+
+.study-card { color: var(--ui-text); font: inherit; cursor: pointer; }
+.study-card > :is(.study-prompt, .answer, .glyphs) { text-align: center; min-width: 0; }
+.study-card[data-playing] .speaker { background: var(--ui-selected); color: var(--ui-selected-text); }
+.kana-practice .ui-choice > input { z-index: 1; }
+.kana-choice .ui-choice-caption { text-wrap: balance; }
+#scopeChoices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 800px) {
+  #scopeChoices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+#modeChoices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kana-header .ui-page-subtitle { text-wrap: balance; }
+@container (height < 330px) {
+  .study-card { grid-template-rows: minmax(0,1fr) 30cqh var(--ui-control-height); }
+  .study-card[data-content="phrases"] .study-prompt { font-size: min(6vw, 8cqh); }
+  .study-card[data-content="words"] .study-prompt { font-size: min(7vw, 10cqh); }
+  .glyph { font-size: 26cqh; }
+  .glyphs[data-compound] .glyph { font-size: 22cqh; }
+  .answer { gap: 2px; }
+}

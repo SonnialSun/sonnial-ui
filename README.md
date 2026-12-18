@@ -64,7 +64,7 @@
 
 「标准组件」分为按钮与表单、导航、面板、对话框、卡片、数据展示、状态与反馈。标题层级与间距示例集中在「布局规范」。卡片页按基础、图片、行程和堆叠组织。此次对照健康项目的标准组件页补入表格、摘要卡片、日期分组、记录行、搜索清除、页内选项卡、说明浮层、提示、计数和加载／空／错误状态。结构化检验、检查结论、报告原始标记和医疗语义需在产品迁移时接入相应数据契约。桌面端在新标签打开模板，手机端在当前标签打开并可逐级返回目录。
 
-日语练习模板保留独立练习页面，练习设置与全局设置复用 ui.css 和 ui-dialog.js 的响应式对话框。练习方式和练习范围采用图文单选卡，摘要入口显示当前选择。练习卡占满页头和翻页控件之间的可用高度。发音开始时设置 data-playing，结束、出错或切换题目时清除。
+日语练习模板的菜单和内容来自[日语游戏正式版](https://sonnialsun.github.io/kana-practice/)，以本地快照提供。更新后可运行 `python3 tests/practice-source.py /path/to/game/index.html` 核对菜单、题库、学习资料与备用录音。原版内嵌音频拆分到 `assets/practice/`，按需播放，来源和授权说明保留在全局设置中。练习设置与全局设置复用 ui.css 和 ui-dialog.js 的响应式对话框。练习方式和练习范围采用图文单选卡，摘要入口显示当前选择。练习卡占满页头和翻页控件之间的可用高度。发音开始时设置 data-playing，结束、出错或切换题目时清除。
 
 面板使用 `ui-panel` 和 `ui-panel-header`。可伸展面板在标题栏右端放置 `ui-panel-toggle`，通过 `aria-controls` 指向带 `ui-panel-body` 的正文，并加载 `ui-panel.js`。面板内可按二级标题分区，短信息也可放进浅灰色的 ui-panel-region。筛选面板使用 `ui-filter-fields`、`ui-filter-options` 与 `ui-filter-search`，让选项组和图标搜索框共用控件起始线。筛选项使用 `ui-filter-option`，可加到 `ui-choice` 或带 `aria-pressed` 的 `ui-button`。
 
