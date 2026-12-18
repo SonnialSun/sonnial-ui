@@ -214,7 +214,7 @@ async function verifyLayout() {
         await page.waitForURL(new URL('cards.html', base).href);
       }
       assert.deepEqual(await page.locator('main .ui-section > h2').allTextContents(),
-        ['基础卡片与交互', '结构化卡片', '图片卡片', '行程事件卡片与状态', '堆叠与翻页']);
+        ['基础卡片', '图片卡片', '行程卡片', '堆叠与翻页']);
       const route = page.locator('#demo-flight-route');
       const returnRoute = page.locator('#demo-return-route');
       assert.equal(await route.isHidden(), true);

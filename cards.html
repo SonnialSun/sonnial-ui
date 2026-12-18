@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卡片 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css?v=map-layout-2">
-  <link rel="stylesheet" href="catalog.css?v=trip-links">
+  <link rel="stylesheet" href="catalog.css?v=card-groups">
   <script src="ui-card-stack.js?v=kana-demos" defer></script>
-  <script src="catalog.js?v=trip-links" defer></script>
+  <script src="catalog.js?v=card-groups" defer></script>
   <link rel="stylesheet" href="assets/map-timeline/trip-cards.css?v=tickets-2">
   <script src="assets/map-timeline/ui-trip-cards.js?v=tickets-2" defer></script>
   <script src="assets/map-timeline/trip-card-fixtures.js?v=tickets-2" defer></script>
@@ -28,26 +28,36 @@
     </nav>
   </div>
   <main class="ui-page-content">
-    <header class="ui-page-heading"><h1 class="ui-page-title">卡片</h1><p class="ui-page-subtitle catalog-jumps"><a href="#text-cards">基础卡片</a> · <a href="#structured-cards">结构化卡片</a> · <a href="#cards">图片卡片</a> · <a href="#trip-event-cards">行程事件卡片</a> · <a href="#stacked-cards">堆叠与翻页</a></p></header>
+    <header class="ui-page-heading">
+      <div class="ui-stack">
+        <h1 class="ui-page-title">卡片</h1>
+        <div class="row card-sections" role="radiogroup" aria-label="跳转到卡片分类">
+          <label class="ui-choice"><input type="radio" name="card-section" value="text-cards" checked><span>基础</span></label>
+          <label class="ui-choice"><input type="radio" name="card-section" value="cards"><span>图片</span></label>
+          <label class="ui-choice"><input type="radio" name="card-section" value="trip-cards"><span>行程</span></label>
+          <label class="ui-choice"><input type="radio" name="card-section" value="stacked-cards"><span>堆叠</span></label>
+        </div>
+      </div>
+    </header>
     <div class="ui-page-body"><div class="catalog-content ui-flow">
-<section class="ui-section">
-  <h2 class="ui-section-title" id="text-cards">基础卡片与交互</h2>
-  <div class="ui-section-content ui-stack">
-    <p class="ui-body-description ui-reading">简短条目可使用标题、副标题和正文。点击示例切换选中状态，鼠标移入可查看悬停效果。</p>
-    <div class="ui-card-grid">
-      <button class="ui-card" type="button" aria-pressed="true" data-card-selection aria-labelledby="selected-card-title" aria-describedby="selected-card-copy">
-        <span class="ui-card-body">
-          <span class="ui-card-header"><span class="ui-card-title" id="selected-card-title">记录列表</span><span class="ui-card-subtitle">健康管理</span></span>
-          <span class="ui-card-copy" id="selected-card-copy">按时间浏览已保存的记录。</span>
-        </span>
-      </button>
-    </div>
-  </div>
-</section>
-<section class="ui-section">
-  <h2 class="ui-section-title" id="structured-cards">结构化卡片</h2>
+<section class="ui-section" id="text-cards">
+  <h2 class="ui-section-title">基础卡片</h2>
   <div class="ui-section-content ui-flow">
     <div class="ui-subsection">
+      <h3 class="ui-subsection-title">文本与选中状态</h3>
+      <div class="ui-subsection-content ui-stack">
+        <p class="ui-body-description ui-reading">简短条目可使用标题、副标题和正文。点击示例切换选中状态，鼠标移入可查看悬停效果。</p>
+        <div class="ui-card-grid">
+          <button class="ui-card" type="button" aria-pressed="true" data-card-selection aria-labelledby="selected-card-title" aria-describedby="selected-card-copy">
+            <span class="ui-card-body">
+              <span class="ui-card-header"><span class="ui-card-title" id="selected-card-title">记录列表</span><span class="ui-card-subtitle">健康管理</span></span>
+              <span class="ui-card-copy" id="selected-card-copy">按时间浏览已保存的记录。</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="ui-subsection" id="structured-cards">
       <h3 class="ui-subsection-title" id="summary-cards">摘要卡片</h3>
       <div class="ui-subsection-content ui-stack">
         <p class="ui-body-description ui-reading">用少量字段和状态概览一条记录，详情入口与标题同行。</p>
@@ -75,50 +85,10 @@
         </div>
       </div>
     </div>
-    <div class="ui-subsection">
-      <h3 class="ui-subsection-title" id="flight-cards">航班卡片</h3>
-      <div class="ui-subsection-content ui-stack">
-        <p class="ui-body-description ui-reading">用大字突出机场代码，机场名称和航站楼辅助识别。</p>
-        <div class="ui-card-grid">
-          <article class="ui-card ui-flight-card">
-            <div class="ui-flight-card-heading">
-              <h4 class="ui-card-title">去程航班</h4>
-              <button type="button" class="ui-button ui-button--text ui-button--with-icon ui-flight-card-action" popovertarget="demo-flight-route">
-                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
-                <span>查看航段</span>
-              </button>
-            </div>
-            <div class="ui-flight-card-route">
-              <div class="ui-flight-card-endpoint"><span>出发</span><strong>PVG</strong><time class="trip-event-clock">18:35</time><div>上海浦东 T2 · 北京时间</div></div>
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
-              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>HND</strong><time class="trip-event-clock">22:30</time><div>东京羽田 T3 · 日本时间</div></div>
-            </div>
-            <div class="ui-flight-card-operator"><span class="ui-flight-card-brand">示例航空</span><strong>QA 208</strong></div>
-          </article>
-          <article class="ui-card ui-flight-card">
-            <div class="ui-flight-card-heading">
-              <h4 class="ui-card-title">返程航班</h4>
-              <button type="button" class="ui-button ui-button--text ui-button--with-icon ui-flight-card-action" popovertarget="demo-return-route">
-                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
-                <span>查看航段</span>
-              </button>
-            </div>
-            <div class="ui-flight-card-route">
-              <div class="ui-flight-card-endpoint"><span>出发</span><strong>HND</strong><time class="trip-event-clock">13:10</time><div>东京羽田 T3 · 日本时间</div></div>
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
-              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>PVG</strong><time class="trip-event-clock">15:30</time><div>上海浦东 T2 · 北京时间</div></div>
-            </div>
-            <div class="ui-flight-card-operator"><span class="ui-flight-card-brand">示例航空</span><strong>QA 209</strong></div>
-          </article>
-          <div class="ui-panel ui-popover" popover id="demo-flight-route">上海浦东 → 东京羽田</div>
-          <div class="ui-panel ui-popover" popover id="demo-return-route">东京羽田 → 上海浦东</div>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
-<section class="ui-section">
-  <h2 class="ui-section-title" id="cards">图片卡片</h2>
+<section class="ui-section" id="cards">
+  <h2 class="ui-section-title">图片卡片</h2>
   <div class="ui-section-content ui-flow">
 <div class="ui-subsection">
   <h3 class="ui-subsection-title" id="compact-cards">紧缩型</h3>
@@ -162,10 +132,7 @@
     <h3 class="ui-subsection-title" id="side-cards">侧图型</h3>
     <div class="ui-subsection-content ui-stack">
       <p class="ui-body-description ui-reading">适合带说明和操作的条目。桌面以宫格并列，手机排成单列。</p>
-    <div class="ui-flow">
-      <div class="ui-subsection">
-        <h4 class="ui-subsection-title">宫格</h4>
-        <div class="ui-subsection-content ui-card-grid" data-media-card-demo>
+      <div class="ui-card-grid" data-media-card-demo>
           <article class="ui-card ui-card--media">
             <div class="ui-card-media-layout">
               <div class="ui-card-photo">
@@ -266,9 +233,7 @@
               </div>
             </div>
           </article>
-        </div>
       </div>
-    </div>
     </div>
   </div>
 <div class="ui-subsection">
@@ -364,31 +329,65 @@
 </div>
   </div>
 </section>
-<section class="ui-section" id="trip-event-cards" data-trip-card-showcase>
-  <h2 class="ui-section-title">行程事件卡片与状态</h2>
-  <div class="ui-section-content ui-stack">
-    <p class="ui-body-description catalog-jumps">跨日航班按出发日和抵达日分卡，时刻均为当地时间。车票与航班信息为示例。<a href="timeline.html">查看时间轴示例</a></p>
-    <label class="ui-field trip-card-state-picker">卡片状态<select class="ui-control">
-      <option>计划中</option><option>进行中</option><option>已完成</option><option>待安排</option>
-    </select></label>
-    <div class="ui-card-grid" data-trip-card-grid></div>
-    <div class="ui-table-scroll">
-      <table class="ui-table">
-        <thead><tr><th scope="col">事件类别</th><th scope="col">卡片类型</th><th scope="col">状态变体</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">机票</th><td>航班卡</td><td>同日航班用一张卡。跨日航班按当地日期分为出发卡和抵达卡，两张卡共用航班号。</td></tr>
-          <tr><th scope="row">高铁</th><td>高铁票</td><td>用大字突出两端站名。已订票时展示车次、时刻、席别、车厢、座位和票价。</td></tr>
-          <tr><th scope="row">途经点</th><td>轻量途经节点</td><td>有可靠坐标时可定位，无坐标时显示文字。</td></tr>
-          <tr><th scope="row">住宿</th><td>住宿类别侧图卡</td><td>入住、离店或待安排仍用同一张卡。缺图使用标准占位。</td></tr>
-          <tr><th scope="row">地点、活动、区域</th><td>按实际地点类别的侧图卡</td><td>计划、到访和待安排共用布局。缺图占位，缺时间留空。</td></tr>
-        </tbody>
-      </table>
+<section class="ui-section" id="trip-cards">
+  <h2 class="ui-section-title">行程卡片</h2>
+  <div class="ui-section-content ui-flow">
+    <div class="ui-subsection">
+      <h3 class="ui-subsection-title" id="flight-cards">同日航班</h3>
+      <div class="ui-subsection-content ui-stack">
+        <p class="ui-body-description ui-reading">同日出发和抵达的航班共用一张卡。点击「查看航段」了解两端机场。</p>
+        <div class="ui-card-grid">
+          <article class="ui-card ui-flight-card">
+            <div class="ui-flight-card-heading">
+              <h4 class="ui-card-title">去程航班</h4>
+              <button type="button" class="ui-button ui-button--text ui-button--with-icon ui-flight-card-action" popovertarget="demo-flight-route">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
+                <span>查看航段</span>
+              </button>
+            </div>
+            <div class="ui-flight-card-route">
+              <div class="ui-flight-card-endpoint"><span>出发</span><strong>PVG</strong><time class="trip-event-clock">18:35</time><div>上海浦东 T2 · 北京时间</div></div>
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
+              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>HND</strong><time class="trip-event-clock">22:30</time><div>东京羽田 T3 · 日本时间</div></div>
+            </div>
+            <div class="ui-flight-card-operator"><span class="ui-flight-card-brand">示例航空</span><strong>QA 208</strong></div>
+          </article>
+          <article class="ui-card ui-flight-card">
+            <div class="ui-flight-card-heading">
+              <h4 class="ui-card-title">返程航班</h4>
+              <button type="button" class="ui-button ui-button--text ui-button--with-icon ui-flight-card-action" popovertarget="demo-return-route">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
+                <span>查看航段</span>
+              </button>
+            </div>
+            <div class="ui-flight-card-route">
+              <div class="ui-flight-card-endpoint"><span>出发</span><strong>HND</strong><time class="trip-event-clock">13:10</time><div>东京羽田 T3 · 日本时间</div></div>
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 9-4V5a1 1 0 0 1 2 0v7l9 4v2l-9-2v3l2 1v2l-3-1-3 1v-2l2-1v-3l-9 2z"/></svg>
+              <div class="ui-flight-card-endpoint"><span>抵达</span><strong>PVG</strong><time class="trip-event-clock">15:30</time><div>上海浦东 T2 · 北京时间</div></div>
+            </div>
+            <div class="ui-flight-card-operator"><span class="ui-flight-card-brand">示例航空</span><strong>QA 209</strong></div>
+          </article>
+          <div class="ui-panel ui-popover" popover id="demo-flight-route">上海浦东 → 东京羽田</div>
+          <div class="ui-panel ui-popover" popover id="demo-return-route">东京羽田 → 上海浦东</div>
+        </div>
+      </div>
     </div>
-    <p class="ui-body-description">山林示意照片来自 <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Unsplash · Mary Brennan</a>。</p>
+    <div class="ui-subsection" id="trip-event-cards" data-trip-card-showcase>
+      <h3 class="ui-subsection-title">行程事件与状态</h3>
+      <div class="ui-subsection-content ui-stack">
+        <p class="ui-body-description ui-reading">切换状态，对比交通票面、住宿和地点的变化。跨日航班按当地日期分成出发卡和抵达卡，高铁票突出两端站名。</p>
+        <label class="ui-field trip-card-state-picker">卡片状态<select class="ui-control">
+          <option>计划中</option><option>进行中</option><option>已完成</option><option>待安排</option>
+        </select></label>
+        <div class="ui-card-grid" data-trip-card-grid></div>
+        <p class="ui-body-description ui-reading">住宿和地点沿用侧图卡。缺图时保留占位，未确定的时刻留空。途经点在时间轴上直接显示名称。</p>
+        <div><a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="timeline.html"><span>查看时间轴示例</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a></div>
+      </div>
+    </div>
   </div>
 </section>
-<section class="ui-section">
-  <h2 class="ui-section-title" id="stacked-cards">堆叠与翻页</h2>
+<section class="ui-section" id="stacked-cards">
+  <h2 class="ui-section-title">堆叠与翻页</h2>
   <div class="ui-section-content ui-stack">
     <p class="ui-body-description ui-reading">堆叠卡片组在桌面和手机上都按单列排列。横向和纵向指卡片的翻动方向。</p>
     <div class="ui-card-grid ui-card-grid--stacked">

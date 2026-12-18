@@ -251,3 +251,41 @@ archiveDialog?.addEventListener('close', () => {
   if (archiveDialog.returnValue !== 'archive') return;
   document.getElementById('archive-dialog-status').textContent = '示例记录已归档。';
 });
+
+const cardSections = document.querySelector('.card-sections');
+if (cardSections) {
+  const heading = cardSections.closest('.ui-page-heading');
+  const body = heading.nextElementSibling;
+  const choices = [...cardSections.querySelectorAll('input')];
+  const sections = choices.map(input => document.getElementById(input.value));
+  const desktop = matchMedia('(min-width: 800px)');
+
+  function syncCardSection() {
+    const scroller = desktop.matches ? body : document.scrollingElement;
+    const top = desktop.matches ? body.getBoundingClientRect().top : heading.offsetHeight;
+    const atEnd = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight <= 1;
+    const current = atEnd ? sections.length - 1 :
+      sections.findLastIndex(section => section.getBoundingClientRect().top <= top + 36);
+    choices[Math.max(0, current)].checked = true;
+  }
+
+  function jumpToCardSection(input) {
+    const hash = '#' + input.value;
+    if (location.hash !== hash) location.hash = hash;
+    else document.getElementById(input.value).scrollIntoView();
+  }
+  for (const input of choices) {
+    input.addEventListener('click', () => jumpToCardSection(input));
+  }
+  const layoutObserver = new ResizeObserver(() => {
+    if (desktop.matches) body.style.setProperty('--card-scroll-height', body.clientHeight + 'px');
+    body.style.setProperty('--card-heading-height', heading.offsetHeight + 'px');
+    syncCardSection();
+  });
+  layoutObserver.observe(heading);
+  layoutObserver.observe(body);
+  for (const target of [body, window]) {
+    target.addEventListener('scroll', syncCardSection, {passive:true});
+  }
+  window.addEventListener('pageshow', syncCardSection);
+}

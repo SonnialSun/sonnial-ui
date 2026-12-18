@@ -12,8 +12,8 @@ const base = process.env.UI_TEST_URL || 'http://127.0.0.1:8000/';
       await page.goto('timeline.html#trip-event-cards');
       await page.waitForURL('**/cards.html#trip-event-cards');
       const section = page.locator('#trip-event-cards');
-      const cards = section.locator('article');
-      const gap = await section.evaluate(s => s.querySelector('.ui-section-content').getBoundingClientRect().top - s.querySelector('h2').getBoundingClientRect().bottom);
+      const cards = section.locator('[data-trip-card-grid] article');
+      const gap = await page.locator('#trip-cards').evaluate(s => s.querySelector('.ui-section-content').getBoundingClientRect().top - s.querySelector('h2').getBoundingClientRect().bottom);
       assert.equal(gap, 12);
       const snapshots = [];
       for (const state of ['计划中','进行中','已完成','待安排']) {
@@ -27,12 +27,12 @@ const base = process.env.UI_TEST_URL || 'http://127.0.0.1:8000/';
         assert.ok(!texts.join('').includes('次日抵达'));
         assert.deepEqual(await train.locator('.ui-flight-card-endpoint strong').allTextContents(), ['西港南','东湾北']);
         if (!pending) {
-          const places = section.locator('.ui-flight-card-endpoint strong');
+          const places = section.locator('[data-trip-card-grid] .ui-flight-card-endpoint strong');
           assert.deepEqual(await places.allTextContents(), ['WST','EBA','西港南','东湾北']);
           const sizes = await places.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).fontSize));
           assert.equal(new Set(sizes).size, 1);
           if (width === 1280 || width === 390) assert.equal(sizes[0], '30px');
-          const times = await section.locator('time').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).fontSize));
+          const times = await section.locator('[data-trip-card-grid] time').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).fontSize));
           assert.deepEqual(times, Array(4).fill('18px'));
           assert.match(await train.innerText(), /G81[\s\S]*一等座 · 01 车 · 02A 号[\s\S]*268.50/);
           assert.deepEqual(await flights.locator('.ui-card-title').allTextContents(), ['航班出发','航班抵达']);
@@ -46,7 +46,7 @@ const base = process.env.UI_TEST_URL || 'http://127.0.0.1:8000/';
         }));
         if (!pending) content.splice(0, 2, content[0] + content[1]);
         snapshots.push(content);
-        assert.equal(await section.locator('time').count(),state === '待安排' ? 0 : 4);
+        assert.equal(await section.locator('[data-trip-card-grid] time').count(),state === '待安排' ? 0 : 4);
         assert.ok(await cards.evaluateAll(list => list.every(c => c.scrollWidth <= c.clientWidth)));
       }
       for (let i=0;i<5;i++) assert.equal(new Set(snapshots.map(row => row[i])).size,4);

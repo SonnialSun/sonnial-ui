@@ -102,3 +102,27 @@ summary { cursor: pointer; }
 @media (800px <= width < 900px) {
   [data-trip-card-grid] { grid-template-columns: minmax(0, 1fr); }
 }
+
+@media (width < 800px) {
+  .ui-page-heading:has(.card-sections) {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--ui-canvas);
+    box-shadow: 0 var(--ui-space-2) var(--ui-canvas);
+  }
+  .card-sections { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ui-space-2); }
+  .ui-page-content:has(.card-sections) .ui-page-body [id] {
+    scroll-margin-block-start: calc(var(--card-heading-height, 96px) + var(--ui-space-4));
+  }
+}
+
+/* Leave room to align the last heading with the other jump targets. */
+.ui-page-body:has([data-trip-card-grid]) #stacked-cards {
+  min-block-size: calc(var(--card-scroll-height) - var(--ui-gap-section));
+}
+@media (width < 800px) {
+  .ui-page-body:has([data-trip-card-grid]) #stacked-cards {
+    min-block-size: calc(100dvh - var(--card-heading-height) - var(--ui-space-4));
+  }
+}
