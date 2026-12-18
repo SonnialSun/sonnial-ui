@@ -51,13 +51,35 @@ async function verifyRail(page) {
       return {x:r.left+parseFloat(style.left)+parseFloat(style.width)/2,
         y:r.top+parseFloat(style.top)+parseFloat(style.height)/2,day:node.closest('.timeline-day').id};
     });
+    const left=body.getBoundingClientRect().left+body.clientLeft+parseFloat(getComputedStyle(body).paddingLeft);
+    const headers=[...body.querySelectorAll('.timeline-day-header')].map(header=>({
+      title:header.querySelector('h3').getBoundingClientRect().left,
+      range:header.querySelector('.timeline-day-range').getBoundingClientRect().left
+    }));
+    const rows=[...body.querySelectorAll('.timeline-event')].map(row=>{
+      const time=row.querySelector('.timeline-event-time'), slot=row.querySelector('.timeline-event-body');
+      const t=time.getBoundingClientRect(), card=slot.getBoundingClientRect();
+      return {time:t.left,slot:card.left,gap:card.top-t.bottom,empty:!time.textContent};
+    });
     return {rail:{x:rect.left+rect.width/2,top:rect.top,bottom:rect.bottom,width:rect.width},
-      centers,hidden:rail.hidden,extra:body.querySelectorAll('.timeline-rail').length};
+      centers,hidden:rail.hidden,extra:body.querySelectorAll('.timeline-rail').length,left,headers,rows};
   });
   assert.equal(report.extra,1);
   assert(report.centers.length>1);
   assert(!report.hidden);
   assert.equal(report.rail.width,1);
+  assert(report.rail.x + report.rail.width/2 < report.left);
+  for(const header of report.headers) {
+    assert(Math.abs(header.title-report.left)<0.5,JSON.stringify(header));
+    assert(Math.abs(header.range-report.left)<0.5,JSON.stringify(header));
+  }
+  for(const row of report.rows) {
+    assert(Math.abs(row.slot-report.left)<0.5,JSON.stringify(row));
+    if(!row.empty) {
+      assert(Math.abs(row.time-row.slot)<0.5,JSON.stringify(row));
+      assert(Math.abs(row.gap-4)<0.5,JSON.stringify(row));
+    }
+  }
   for(const c of report.centers) {
     assert(Math.abs(c.x-report.rail.x)<1);
     assert(c.y>=report.rail.top-1 && c.y<=report.rail.bottom+1);
