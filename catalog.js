@@ -24,16 +24,17 @@ function buildCatalog(shell) {
     ]],
     ['组件标准', 'M3 4h7v7H3zM14 14h7v7h-7zM14 7a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0ZM3 21l3.5-7 3.5 7Z', [
       ['components.html','按钮与表单'], ['navigation.html','导航'], ['structure.html','面板'],
-      ['dialogs.html','对话框'], ['cards.html','卡片'], ['data.html','数据展示'], ['feedback.html','状态与反馈']
+      ['dialogs.html','对话框'], ['cards.html','卡片'], ['data.html','数据展示'], ['feedback.html','状态与反馈'], ['timeline.html','时间轴']
     ]],
     ['组合示例', 'M2 8 12 3l10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5', [
-      ['examples.html','筛选与设置'], ['maps.html','地图'], ['timeline.html','时间轴']
+      ['examples.html','筛选与设置'], ['maps.html','地图']
     ]],
     ['页面模板', 'M3 4h18v16H3zM3 9h18M10 9v11', [
       ['templates.html','全部模板'],
       ['templates.html?view=record-list','记录列表'],
       ['templates.html?view=map-timeline-detail','地图详情'],
-      ['templates.html?view=practice-settings','日语练习']
+      ['templates.html?view=practice-settings','日语练习'],
+      ['timeline-map.html','日期切换与地图联动']
     ]]
   ];
   const file = location.pathname.split('/').pop() || 'index.html';
@@ -66,7 +67,7 @@ function buildCatalog(shell) {
     const descriptions = [
       '了解视觉样式、页面布局与信息层级。',
       '查看组件的样式、交互和使用规范。',
-      '体验筛选、地图和时间轴的组合交互。',
+      '体验筛选、设置和地图的组合交互。',
       '从完整页面了解组件如何协同工作。'
     ];
     document.title = name + ' · Sonnial UI';

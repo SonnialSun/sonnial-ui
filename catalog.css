@@ -102,6 +102,8 @@ summary { cursor: pointer; }
   [data-trip-card-grid] { grid-template-columns: minmax(0, 1fr); }
 }
 
+.timeline-standalone { max-inline-size: 38rem; }
+
 /* The same four destinations form a rail or a floating bottom menu. */
 .catalog-brand {
   display: inline-flex;

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css?v=date-jump">
-  <link rel="stylesheet" href="catalog.css?v=hierarchy">
-  <script src="catalog.js?v=hierarchy" defer></script>
-  <script src="ui-section-jump.js?v=hierarchy" defer></script>
+  <link rel="stylesheet" href="catalog.css?v=timeline-split">
+  <script src="catalog.js?v=timeline-split" defer></script>
+  <script src="ui-section-jump.js?v=timeline-split" defer></script>
 </head>
 <body class="shared-ui">
 <div class="ui-page-shell catalog-shell">
@@ -60,7 +60,7 @@
         <ul class="layout-rules ui-section-content ui-reading">
           <li>先归并相近内容，再选取少量常用分组。标题下用一组标准单选卡，选项和正文顺序一致。短页可直接阅读。</li>
           <li>桌面标题与跳转栏常驻，正文独立滚动。手机上标题与跳转栏一起吸顶，单选卡等宽，间距 8 px，触控高度至少 44 px。优先使用一行能读完的短名称。</li>
-          <li>时间轴使用双行日期单选卡，日期之间留 8 px。空间不足时横向滚动，始终露出选中日期。日期条留在列表上方，只滚动列表内部。未定日期的记录单独展示。</li>
+          <li>时间轴使用双行日期单选卡，日期之间留 8 px。空间不足时横向滚动，始终露出选中日期。日期条留在列表上方，只滚动列表内部。未定日期的记录单独展示。时间轴可独立展示，宿主通过 <code>onDateChange</code> 接收日期变化，通过 <code>onEventSelect</code> 处理定位等外部操作。未接入外部对象时隐藏定位入口。</li>
           <li>跳转后正文标题与跳转栏在桌面留 32 px、手机留 16 px。最后一组也要能对齐。保留子标题的直接链接，滚动时同步高亮所属分组。</li>
         </ul>
       </section>

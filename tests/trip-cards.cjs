@@ -61,10 +61,14 @@ const base = process.env.UI_TEST_URL || 'http://127.0.0.1:8000/';
       assert.deepEqual(await timelineFlights.locator('.ui-flight-card-endpoint strong').allTextContents(), ['WST','EBA']);
       assert.equal(await page.locator('.ui-page-menu [aria-current]').innerText(),'时间轴');
       if (width < 800) {
-        await page.getByRole('link',{name:'返回组合示例'}).click();
+        await page.getByRole('link',{name:'返回组件标准'}).click();
+        await page.getByRole('link',{name:'组合示例'}).click();
         await page.getByRole('link',{name:'地图',exact:true}).click();
       }
-      else await page.locator('.ui-page-menu a[href="maps.html"]').click();
+      else {
+        await page.getByRole('link',{name:'组合示例'}).click();
+        await page.locator('.ui-page-menu a[href="maps.html"]').click();
+      }
       await page.waitForURL('**/maps.html');
       await page.goto('map-detail.html');
       const nav = page.getByRole('navigation',{name:'面包屑'});

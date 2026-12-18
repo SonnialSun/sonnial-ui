@@ -1,6 +1,5 @@
 const scenario = document.querySelector('#timeline-scene');
 const timelineRoot = document.querySelector('#timeline-demo');
-const mapStatus = document.querySelector('#map-link-status');
 const localDates = ['2027-02-08','2027-02-09','2027-02-10','2027-02-11','2027-02-12','2027-02-13','2027-02-14','2027-02-15','2027-02-16'];
 
 const [flightExample, transportExample, lodgingExample, placeExample] = tripCardExamples;
@@ -63,59 +62,39 @@ function fixtureDays(kind) {
   }));
 }
 
-function eventContent(item, {select}) {
-  if (item.presentation === 'waypoint') {
-    const node = tripCardElement(item.placeId ? 'button' : 'span',item.placeId ? 'ui-button' : 'ui-body-description',item.title);
-    if (item.placeId) {
-      node.type = 'button';
-      node.addEventListener('click',select);
-    }
-    return node;
-  }
-  return createTripCard(item, {onLocate:item.placeId ? select : undefined});
-}
-
 let controller;
 let days = [];
-function chooseDay(id) {
-  const group = days.find(day=>day.id===id);
-  const places = group?.events.map(event=>event.placeId).filter(Boolean) || [];
-  const routeKinds = group?.events.map(event=>event.routeKind).filter(Boolean) || [];
-  setTimelineMapPlaces(places, routeKinds);
-  mapStatus.textContent = places.length ? '地图显示当前日期的可定位事件。' : '没有可定位的事件。';
-}
-function showCandidate(){
-  const kind = scenario.value;
-  days = hostStories[kind] ? fixtureDays(kind) : [];
-  let undated = kind === 'pending' ? {id:'undated', title:'日期未定的计划', dateStatus:{date:{kind:'pending'}},
-    events:[{...hostTripCard(transportExample,'待安排'),id:'pending-sample', title:'核对交通方式', detail:'日期与时段由应用提供。'}]} : undefined;
-  if (kind === 'finished') {
-    undated = {id:'undated',title:'未记录日期的事件',dateStatus:{},
-      events:[{...hostTripCard(placeExample,'已完成',{image:undefined}),id:'unknown-sample',title:'未定日资料',detail:'来源未提供日期。'}]};
-  }
-  controller?.destroy();
-  timelineRoot.replaceChildren();
-  controller = mountTimeline(timelineRoot,{
-    days, undated, emptyText:'没有记录', renderEvent:eventContent, onDateChange:chooseDay,
-    onEventSelect:event=>{
-      const shown = selectTimelineMapPlace(event.placeId);
-      mapStatus.textContent = shown ? '已定位：'+event.title : '当前地图范围没有这个地点。';
-      if (shown && matchMedia('(max-width: 1049px)').matches) {
-        window.scrollTo({top: window.scrollY + stage.getBoundingClientRect().top - 16, behavior: 'instant'});
+function startTimelineExample({onDateChange, onEventSelect, onSceneChange} = {}) {
+  function eventContent(item, {select}) {
+    if (item.presentation === 'waypoint') {
+      const node = tripCardElement(onEventSelect && item.placeId ? 'button' : 'span',onEventSelect && item.placeId ? 'ui-button' : 'ui-body-description',item.title);
+      if (onEventSelect && item.placeId) {
+        node.type = 'button';
+        node.addEventListener('click',select);
       }
+      return node;
     }
-  });
-  scene.value = hostStories[kind] ? kind : 'finished';
-  scene.dispatchEvent(new Event('change'));
-  chooseDay(controller.day);
-}
-stage.addEventListener('trips-place-selected', event=>{
-  const group = days.find(day=>day.id===controller.day);
-  const item = group?.events.find(item=>item.placeId===event.detail.placeId);
-  if (item) {
-    controller.selectEvent(item.id);
-    mapStatus.textContent = '已选中：'+item.title;
+    return createTripCard(item, {onLocate:onEventSelect && item.placeId ? select : undefined});
   }
-});
-scenario.addEventListener('change',showCandidate);
-showCandidate();
+
+  function showCandidate(){
+    const kind = scenario.value;
+    days = hostStories[kind] ? fixtureDays(kind) : [];
+    let undated = kind === 'pending' ? {id:'undated', title:'日期未定的计划', dateStatus:{date:{kind:'pending'}},
+      events:[{...hostTripCard(transportExample,'待安排'),id:'pending-sample', title:'核对交通方式', detail:'日期与时段由应用提供。'}]} : undefined;
+    if (kind === 'finished') {
+      undated = {id:'undated',title:'未记录日期的事件',dateStatus:{},
+        events:[{...hostTripCard(placeExample,'已完成',{image:undefined}),id:'unknown-sample',title:'未定日资料',detail:'来源未提供日期。'}]};
+    }
+    controller?.destroy();
+    timelineRoot.replaceChildren();
+    controller = mountTimeline(timelineRoot,{
+      days, undated, emptyText:'没有记录', renderEvent:eventContent, onDateChange, onEventSelect
+    });
+    onSceneChange?.(kind, controller.day);
+  }
+  scenario.addEventListener('change',showCandidate);
+  showCandidate();
+}
+
+if (timelineRoot.classList.contains('timeline-standalone')) startTimelineExample();

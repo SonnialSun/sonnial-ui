@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日期切换与地图联动 · Sonnial UI</title>
+  <link rel="stylesheet" href="ui.css?v=date-jump">
+  <link rel="stylesheet" href="catalog.css?v=timeline-split">
+  <script src="catalog.js?v=timeline-split" defer></script>
+  <link rel="stylesheet" href="assets/map-timeline/trips-map-source.css">
+  <link rel="stylesheet" href="assets/map-timeline/trips-map.css">
+  <link rel="stylesheet" href="assets/map-timeline/timeline.css?v=date-jump">
+  <script src="assets/map-timeline/trips-map-source.js" defer></script>
+  <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css">
+  <script src="assets/map-timeline/ui-map-review.js?v=place-drawer-1" defer></script>
+  <script src="assets/map-timeline/timeline-map-example.js" defer></script>
+  <script src="assets/map-timeline/schedule-date-offline.js" defer></script>
+  <script defer src="ui-date-jump.js?v=1"></script>
+  <script src="assets/map-timeline/ui-timeline-candidate.js?v=date-jump" defer></script>
+  <link rel="stylesheet" href="assets/map-timeline/trip-cards.css?v=tickets-2">
+  <script src="assets/map-timeline/ui-trip-cards.js?v=place-drawer-1" defer></script>
+  <script src="assets/map-timeline/trip-card-fixtures.js?v=tickets-2" defer></script>
+  <script src="assets/map-timeline/timeline-examples.js?v=split" defer></script>
+  <script src="assets/map-timeline/timeline-map-binding.js" defer></script>
+</head>
+<body class="shared-ui">
+<div class="ui-page-shell catalog-shell">
+  <nav class="catalog-primary" aria-label="主栏目"></nav>
+  <aside class="ui-page-sidebar">
+    <p class="ui-menu-group-label"></p>
+    <nav class="ui-page-menu" aria-label="组件库导航"></nav>
+  </aside>
+  <main class="ui-page-content">
+    <header class="ui-page-heading">
+      <h1 class="ui-page-title">日期切换与地图联动</h1>
+      <p class="ui-page-subtitle catalog-jumps">切换日期，选择<a href="cards.html#trip-event-cards">行程事件卡片</a>定位地图上的地点。示例使用合成数据。</p>
+    </header>
+    <div class="ui-page-body"><div class="ui-flow catalog-content">
+      <section class="ui-section">
+        <h2 class="ui-section-title">行程与地图</h2>
+        <div class="ui-section-content ui-stack">
+          <label class="ui-field timeline-scene">切换示例<select id="timeline-scene" class="ui-control">
+            <option value="planning">计划行程</option><option value="active">进行中行程</option>
+            <option value="finished">完成行程</option><option value="pending">日期未定的计划</option>
+            <option value="empty">没有任何记录</option>
+          </select></label>
+          <p class="ui-body-description">滑动行程列表，选中日期和当天地图会随之更新。也可点按日期或用方向键切换。选择带定位入口的事件可在地图上查看。</p>
+          <div class="timeline-demo-layout">
+            <div id="timeline-demo" class="ui-stack"></div>
+            <div class="timeline-map-demo">
+              <p class="ui-body-description">离线合成地图 · 控件留在图内</p>
+              <select id="scene" hidden aria-label="地图示例"><option value="finished">已完成行程</option><option value="active">进行中行程</option><option value="planning">计划行程</option></select>
+              <select id="condition" hidden aria-label="地图条件"><option value="normal">默认</option></select>
+              <p id="scene-note" hidden></p>
+              <div id="map-sample" class="trip-overview trip-map-stage"></div>
+              <p id="map-link-status" class="ui-body-description" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div></div>
+  </main>
+</div>
+</body>
+</html>

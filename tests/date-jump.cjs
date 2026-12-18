@@ -55,10 +55,10 @@ async function check(engine,width) {
       assert.equal(snapshot.title,await days.nth(index).locator('h3 time').innerText());
       assert.equal(new URL(page.url()).hash,'');
     }
-    for (const name of ['timeline','map-timeline-detail']) {
+    for (const name of ['timeline-map','map-timeline-detail']) {
       await page.goto(name+'.html',{timeout:50000});
       await radios.first().waitFor();
-      const template = name !== 'timeline';
+      const template = name !== 'timeline-map';
       const first = template?['西港站','松林观察台','湖畔旅馆']:['west-airport'];
       const second = template?['山谷入口','湖畔步道','东岸旅馆']:['east-airport'];
       const third = template?['河岸平台','东湾公园','东港站']:['bay-park','north-lodging'];

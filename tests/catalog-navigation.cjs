@@ -3,9 +3,9 @@ const {chromium, webkit} = require('playwright');
 const baseURL = process.env.UI_TEST_URL || 'http://127.0.0.1:8000/';
 const groups = {
   设计规范: ['基础样式','布局规范'],
-  组件标准: ['按钮与表单','导航','面板','对话框','卡片','数据展示','状态与反馈'],
-  组合示例: ['筛选与设置','地图','时间轴'],
-  页面模板: ['全部模板','记录列表','地图详情','日语练习']
+  组件标准: ['按钮与表单','导航','面板','对话框','卡片','数据展示','状态与反馈','时间轴'],
+  组合示例: ['筛选与设置','地图'],
+  页面模板: ['全部模板','记录列表','地图详情','日语练习','日期切换与地图联动']
 };
 
 async function verify(engine, width) {
@@ -79,7 +79,7 @@ async function verify(engine, width) {
           assert.equal((await main.locator('.catalog-brand').textContent()).trim(),'');
           assert((await page.locator('aside .ui-menu-group-label').boundingBox()).y < (await menu.boundingBox()).y);
         }
-        if (name==='页面模板' && i) {
+        if (name==='页面模板' && i && title!=='日期切换与地图联动') {
           await page.frameLocator('main iframe').locator('body').waitFor();
           assert.equal(page.frames()[1].url(),await page.locator('main header a[target=_blank]').evaluate(a=>a.href));
         }
