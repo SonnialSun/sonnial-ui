@@ -1,0 +1,112 @@
+const assert = require('node:assert/strict');
+const {chromium,webkit} = require('playwright');
+const base = new URL(process.env.UI_TEST_URL || 'http://127.0.0.1:8000/');
+
+async function checkPopup(page, container, pin, withPhoto) {
+  const popup = container.locator('.review-popup');
+  await popup.waitFor();
+  if (withPhoto) await popup.locator('img').evaluate(image=>image.decode());
+  const geometry = await popup.evaluate((card, expectedPhoto) => {
+    const marker = card.parentElement.querySelector('.ui-map-pin[aria-pressed="true"]');
+    const image = card.querySelector('.review-popup-media');
+    const close = card.querySelector('.ui-icon-button');
+    const position = card.dataset.placement;
+    const box = card.getBoundingClientRect();
+    const anchor = marker.getBoundingClientRect();
+    const photo = image.getBoundingClientRect();
+    const style = getComputedStyle(card);
+    const tip = getComputedStyle(card,'::after');
+    const probe = document.createElement('article');
+    probe.className = 'ui-card';
+    card.parentElement.append(probe);
+    const padding = getComputedStyle(probe).paddingTop;
+    probe.remove();
+    const expectedX = anchor.left + anchor.width/2;
+    const expectedY = position === 'above' ? anchor.top : anchor.bottom;
+    const actualX = box.left + parseFloat(style.getPropertyValue('--review-tip-x'));
+    const actualY = position === 'above' ? box.bottom + parseFloat(tip.borderTopWidth) : box.top - parseFloat(tip.borderBottomWidth);
+    return {
+      position, pointError: [Math.abs(actualX-expectedX),Math.abs(actualY-expectedY)],
+      gap: position === 'above' ? anchor.top-box.bottom : box.top-anchor.bottom,
+      cardPad: style.paddingTop, padding,
+      photoInsets:[photo.left-box.left,box.right-photo.right,photo.top-box.top],
+      expectedInset:parseFloat(padding)+parseFloat(style.borderTopWidth),
+      ratio:photo.width/photo.height,
+      hasPhoto: Boolean(image.querySelector('img')) === expectedPhoto,
+      placeholder: image.classList.contains('ui-card-image-placeholder'),
+      close: {bare:close.classList.contains('ui-icon-button--bare'),background:getComputedStyle(close).backgroundColor,shadow:getComputedStyle(close).boxShadow},
+      pinVisible: marker.contains(document.elementFromPoint(expectedX,anchor.top+anchor.height/2)),
+      noHorizontalOverflow: card.scrollWidth <= card.clientWidth,
+      insideMap: box.left >= card.parentElement.getBoundingClientRect().left-1 &&
+        box.right <= card.parentElement.getBoundingClientRect().right+1 &&
+        box.top >= card.parentElement.getBoundingClientRect().top-1 &&
+        box.bottom <= card.parentElement.getBoundingClientRect().bottom+1
+    };
+  },withPhoto);
+  assert(geometry.pointError.every(error=>error<1.1),JSON.stringify(geometry));
+  assert(geometry.gap>0 && geometry.pinVisible,JSON.stringify(geometry));
+  assert.equal(geometry.cardPad,geometry.padding);
+  assert(geometry.photoInsets.every(inset=>Math.abs(inset-geometry.expectedInset)<1.1),JSON.stringify(geometry));
+  assert(Math.abs(geometry.ratio-16/9)<0.025,JSON.stringify(geometry));
+  assert(geometry.hasPhoto && geometry.placeholder===!withPhoto);
+  assert.deepEqual(geometry.close,{bare:true,background:'rgba(0, 0, 0, 0)',shadow:'none'});
+  assert(geometry.insideMap && geometry.noHorizontalOverflow,JSON.stringify(geometry));
+  const toolbar = page.locator('#map-sample .map-toolbar:visible, [data-tools]:visible');
+  const toolbarBounds = await toolbar.boundingBox();
+  const popupBounds = await popup.boundingBox();
+  assert(popupBounds.y>=toolbarBounds.y+toolbarBounds.height-1);
+  const close = popup.getByRole('button',{name:'关闭地点信息'});
+  await close.press('Escape');
+  assert(await pin.evaluate(element=>element===document.activeElement));
+  return geometry.position;
+}
+
+async function verify(engine,width) {
+  const browser = await engine.launch(engine===chromium ? {channel:'chrome'} : {});
+  try {
+    const page = await browser.newPage({viewport:{width,height:800},isMobile:width<800,hasTouch:width<800});
+    const errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.goto(new URL('maps.html',base).href);
+    const stage = page.locator('#map-sample');
+    await stage.scrollIntoViewIfNeeded();
+    const routes = await stage.locator('.review-route-visible').evaluateAll(lines=>lines.map(line=>{
+      const style=getComputedStyle(line);
+      return {color:style.stroke,width:style.strokeWidth,kind:line.parentElement.dataset.lineType,
+        textColor:getComputedStyle(document.body).getPropertyValue('--ui-text').trim()};
+    }));
+    assert.equal(routes.length,2);
+    assert(routes.every(route=>route.color==='rgb(23, 24, 26)' && route.textColor==='#17181a'));
+    assert.deepEqual(routes.map(route=>[route.kind,route.width]),[['estimated','2px'],['recorded','2.5px']]);
+    const park = stage.getByRole('button',{name:/合成海湾公园/});
+    const sizes = await park.evaluate(pin=>({width:pin.getBoundingClientRect().width,height:pin.getBoundingClientRect().height,background:getComputedStyle(pin).backgroundColor}));
+    assert.deepEqual(sizes,{width:32,height:32,background:'rgb(255, 255, 255)'});
+    await park.click();
+    assert.equal(await park.getAttribute('aria-pressed'),'true');
+    assert.equal(await park.evaluate(pin=>getComputedStyle(pin).backgroundColor),'rgb(23, 24, 26)');
+    const first = await checkPopup(page,stage,park,true);
+    await page.locator('#condition').selectOption('edge');
+    await stage.scrollIntoViewIfNeeded();
+    const airport = stage.getByRole('button',{name:/合成西港机场/});
+    await airport.click();
+    const second = await checkPopup(page,stage,airport,false);
+    assert(first==='above' && second==='below',`placements ${first}/${second}`);
+    await page.locator('#condition').selectOption('complex');
+    await stage.scrollIntoViewIfNeeded();
+    await stage.getByRole('button',{name:'放大地图'}).click();
+    await park.click();
+    await checkPopup(page,stage,park,true);
+
+    await page.goto(new URL('map-timeline-detail.html',base).href);
+    const map = page.locator('[data-viewport]');
+    const marker = map.getByRole('button',{name:/松林观察台/});
+    await marker.scrollIntoViewIfNeeded();
+    await marker.click();
+    await checkPopup(page,map,marker,true);
+    assert.deepEqual(errors,[]);
+    console.log(`${engine.name()} ${width}: pin 32px, deep routes 2.5/2px, card 16:9, edge-to-tip, no overlap, bare close, zoom and map template passed`);
+  } finally { await browser.close(); }
+}
+(async()=>{
+  for(const [engine,width] of [[chromium,1280],[chromium,390],[chromium,320],[webkit,360]]) await verify(engine,width);
+})().catch(error=>{console.error(error);process.exitCode=1;});

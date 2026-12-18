@@ -1,12 +1,13 @@
 .shared-ui {
-  --ui-map-route-highlight: var(--ui-warning);
-  --ui-map-route-recorded-width: 2px;
-  --ui-map-route-estimated-width: 1.5px;
+  --ui-map-route-highlight: var(--ui-text);
+  --ui-map-route-recorded-width: 2.5px;
+  --ui-map-route-estimated-width: 2px;
   --ui-map-route-hit-width: 24px;
+  --ui-map-pin-size: var(--ui-space-8);
 }
 .review-route-visible, .review-route-halo, .review-route-hit { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .review-route-visible { stroke: var(--ui-map-route-highlight); stroke-width: var(--ui-map-route-recorded-width); pointer-events: none; }
-.review-route-halo { stroke: var(--ui-white); stroke-width: 4px; pointer-events: none; }
+.review-route-halo { stroke: var(--ui-white); stroke-width: 5px; pointer-events: none; }
 [data-line-type=estimated] :is(.review-route-visible,.review-route-halo) { stroke-dasharray: 5 5; }
 [data-line-type=estimated] .review-route-visible { stroke-width: var(--ui-map-route-estimated-width); }
 .review-route-hit { stroke: transparent; stroke-width: var(--ui-map-route-hit-width); pointer-events: stroke; cursor: pointer; }
@@ -18,6 +19,8 @@
 .ui-map-route-key .review-legend-line { stroke: var(--ui-map-route-highlight); stroke-width: var(--ui-map-route-recorded-width); }
 .ui-map-route-key [data-line-type=estimated] .review-legend-line { stroke-width: var(--ui-map-route-estimated-width); stroke-dasharray: 5 5; }
 .shared-ui .ui-map-pin {
+  inline-size: var(--ui-map-pin-size);
+  block-size: var(--ui-map-pin-size);
   color: var(--ui-text);
   background: var(--ui-white);
   border: 2px solid var(--ui-white);
@@ -29,22 +32,57 @@
   box-shadow: var(--ui-shadow-selected); scale: 1;
 }
 .review-popup {
-  position: absolute; z-index: 120; isolation: isolate;
-  inline-size: min(224px, calc(100% - 24px), var(--review-popup-max, 100%)); border-radius: var(--ui-radius-control);
-  background: var(--ui-white); color: var(--ui-text); box-shadow: var(--ui-shadow-panel);
+  --review-tip-length: var(--ui-space-3);
+  --review-tip-half-width: 10px;
+  position: absolute;
+  z-index: 120;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  inline-size: min(224px, calc(100% - 24px), var(--review-popup-max, 100%));
+  max-block-size: var(--review-popup-max-height, none);
+  background: var(--ui-white);
 }
 .review-popup::after {
-  content: ''; position: absolute; inset-block-start: 100%; inset-inline-start: var(--review-tip-x);
-  translate: -50% 0; border: 10px solid transparent; border-block-start: 12px solid var(--ui-white);
+  content: '';
+  position: absolute;
+  inset-inline-start: var(--review-tip-x);
+  translate: -50% 0;
+  border-inline: var(--review-tip-half-width) solid transparent;
 }
+.review-popup[data-placement="above"]::after {
+  inset-block-start: 100%;
+  border-block-start: var(--review-tip-length) solid var(--ui-white);
+}
+.review-popup[data-placement="below"]::after {
+  inset-block-end: 100%;
+  border-block-end: var(--review-tip-length) solid var(--ui-white);
+}
+.review-popup-content {
+  display: grid;
+  align-content: start;
+  gap: var(--ui-space-2);
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.review-popup-content::-webkit-scrollbar { display: none; }
 .review-popup-media {
-  display: grid; place-items: center; overflow: hidden; block-size: clamp(48px, 13vw, 80px); color: var(--ui-muted);
-  border-radius: var(--ui-radius-control) var(--ui-radius-control) 0 0; background: var(--ui-canvas);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  color: var(--ui-muted);
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-canvas);
 }
-.review-popup-media img { block-size: 100%; inline-size: 100%; object-fit: cover; min-block-size: 0; }
-.review-popup-copy { padding: var(--ui-space-2) var(--ui-space-3); }
+.review-popup-media img { display: block; block-size: 100%; inline-size: 100%; object-fit: cover; min-block-size: 0; }
 .review-popup-copy :is(h3,p) { margin: 0; overflow-wrap: anywhere; }
-.review-popup-copy p { margin-block-start: var(--ui-space-1); }
-.review-popup .ui-icon-button { position: absolute; inset: 4px 4px auto auto; border-radius: 50%; }
+.review-popup .ui-icon-button { position: absolute; inset: 0 0 auto auto; }
+/* Keep the bare close glyph legible on light and dark photo regions. */
+.review-popup-close-contrast { stroke: var(--ui-white); stroke-width: 4; }
 .review-map-detail-status { position: absolute; inset: auto auto 12px 12px; z-index: 10; background: var(--ui-white); padding: 4px 8px; border-radius: 8px; }
 .review-map-detail-status:empty { display: none; }

@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="assets/map-timeline/trips-map-source.css">
   <link rel="stylesheet" href="assets/map-timeline/trips-map.css">
   <script src="assets/map-timeline/trips-map-source.js" defer></script>
-  <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css">
-  <script src="assets/map-timeline/ui-map-review.js?v=place-drawer-1" defer></script>
+  <link rel="stylesheet" href="assets/map-timeline/ui-map-review.css?v=ui11-map">
+  <script src="assets/map-timeline/ui-map-review.js?v=ui11-map" defer></script>
   <script src="assets/map-timeline/map-example.js" defer></script>
   <script src="ui-section-jump.js?v=timeline-split" defer></script>
 </head>
@@ -69,7 +69,7 @@
       <section id="map-pins" class="ui-section">
         <h2 class="ui-section-title">标记与小弹窗</h2>
         <div class="ui-section-content ui-stack">
-          <p>行程点位用图标区分类型。点击地图上的标记观察选中与小窗，点关闭后焦点回原标记。地点详情里的单点标记为禁用。</p>
+          <p>地点标记使用 32 px 白底圆与标准深色图标，选中时反色并保留白边。小窗采用标准卡片的内边距和 16:9 图片，尖角连接标记圆的边缘，关闭按钮使用无底色图标按钮。点击地图标记体验，关闭后焦点回到标记。</p>
           <div id="pin-comparison" class="pin-comparison"></div><p class="ui-body-description">小窗示意照片来自 <a href="https://unsplash.com/photos/a-mountain-covered-in-trees-and-fog-uCcCAf6hGQU">Unsplash · Mary Brennan</a>。</p>
           <p class="ui-body-description">同坐标保持叠放。此次源码未见通用点位聚合。示例提供边缘和重叠输入，SDK 的实际避让仍需另验。</p>
         </div>
@@ -79,7 +79,7 @@
         <h2 class="ui-section-title">地图连线</h2>
         <div class="ui-section-content ui-stack">
           <div id="line-comparison"></div>
-          <p>有依据的路径用细实线，仅知道起终点时用更细的虚线抛物线。方向箭头贴合线条，端点未核实的路线不绘制。</p>
+          <p>连线默认使用标准深色，有依据的路径为 2.5 px 实线，仅知道起终点时为 2 px 虚线抛物线。方向箭头贴合线条，端点未核实的路线不绘制。</p>
           <p class="ui-body-description">细线保留独立的可点击区域。点击路线可核对它表示路径还是端点示意。</p>
         </div>
       </section>

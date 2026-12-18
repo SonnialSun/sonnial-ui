@@ -53,10 +53,15 @@ function activateReviewRoutes(root, status) {
 function openReviewMapPopup({canvas,pin,item,panBy,safeBounds,detailAction}) {
   canvas.querySelector('.review-popup')?.remove();
   const popup = document.createElement('article');
-  popup.className = 'review-popup';
+  popup.className = 'ui-card review-popup';
+  const content = document.createElement('div');
+  content.className = 'review-popup-content';
   const media = document.createElement('div');
-  media.className = 'review-popup-media';
-  function placeholder() {media.textContent = '暂无照片';}
+  media.className = 'ui-card-image review-popup-media';
+  function placeholder() {
+    media.classList.add('ui-card-image-placeholder');
+    media.textContent = '暂无照片';
+  }
   if (item.image) {
     const image = document.createElement('img');
     image.src = item.image;
@@ -65,7 +70,7 @@ function openReviewMapPopup({canvas,pin,item,panBy,safeBounds,detailAction}) {
     media.append(image);
   } else placeholder();
   const copy = document.createElement('div');
-  copy.className = 'review-popup-copy';
+  copy.className = 'ui-card-body review-popup-copy';
   const title = document.createElement('h3');
   title.className = 'ui-card-title';
   title.textContent = item.name;
@@ -77,16 +82,17 @@ function openReviewMapPopup({canvas,pin,item,panBy,safeBounds,detailAction}) {
   } else copy.append(title);
   if (item.localName) {
     const subtitle = document.createElement('p');
-    subtitle.className = 'ui-body-description';
+    subtitle.className = 'ui-card-subtitle';
     subtitle.textContent = item.localName;
     copy.append(subtitle);
   }
   const close = document.createElement('button');
   close.type = 'button';
-  close.className = 'ui-button ui-icon-button';
+  close.className = 'ui-button ui-icon-button ui-icon-button--bare';
   close.setAttribute('aria-label','关闭地点信息');
-  close.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
-  popup.append(media,copy,close);
+  close.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="review-popup-close-contrast" d="m6 6 12 12M18 6 6 18"/><path d="m6 6 12 12M18 6 6 18"/></svg>';
+  content.append(media,copy);
+  popup.append(content,close);
   canvas.append(popup);
 
   const dismiss = () => {
@@ -106,17 +112,36 @@ function openReviewMapPopup({canvas,pin,item,panBy,safeBounds,detailAction}) {
     const box = canvas.getBoundingClientRect();
     if (!box.width || !box.height) return;
     const safe = safeBounds(box);
-    popup.style.setProperty('--review-popup-max', Math.max(0,safe.right - safe.left) + 'px');
     const anchor = pin.getBoundingClientRect();
-    const x = anchor.left + anchor.width/2 - box.left;
+    const radius = anchor.width / 2;
+    const style = getComputedStyle(popup);
+    const tipLength = parseFloat(style.getPropertyValue('--review-tip-length'));
+    const tipHalfWidth = parseFloat(style.getPropertyValue('--review-tip-half-width'));
+    const cornerRadius = parseFloat(style.borderTopLeftRadius);
+    const clamp = (value, lower, upper) => Math.max(lower, Math.min(upper, value));
+    popup.style.setProperty('--review-popup-max', Math.max(0,safe.right-safe.left)+'px');
+    popup.style.setProperty('--review-popup-max-height', Math.max(0,safe.bottom-safe.top-2*radius-tipLength)+'px');
+
+    const x = anchor.left + radius - box.left;
     const y = anchor.top + anchor.height/2 - box.top;
-    const fitX = Math.max(safe.left + 16, Math.min(safe.right - 16,x));
-    const fitY = Math.max(safe.top + popup.offsetHeight + 12, Math.min(safe.bottom - 16,y));
-    if (fitX !== x || fitY !== y) panBy(fitX - x, fitY - y);
-    const left = Math.max(safe.left,Math.min(safe.right - popup.offsetWidth,fitX - popup.offsetWidth/2));
-    popup.style.left = left + 'px';
-    popup.style.top = (fitY - popup.offsetHeight - 12) + 'px';
-    popup.style.setProperty('--review-tip-x',(fitX-left) + 'px');
+    const edge = Math.max(radius,Math.min(popup.offsetWidth/2,cornerRadius+tipHalfWidth));
+    const fitX = clamp(x,safe.left+edge,safe.right-edge);
+    const aboveMin = safe.top + popup.offsetHeight + tipLength + radius;
+    const belowMax = safe.bottom - popup.offsetHeight - tipLength - radius;
+    const above = y >= aboveMin || (y > belowMax && y >= (safe.top+safe.bottom)/2);
+    const fitY = above ? clamp(y,aboveMin,safe.bottom-radius) : clamp(y,safe.top+radius,belowMax);
+    if (fitX !== x || fitY !== y) panBy(fitX-x,fitY-y);
+
+    const moved = pin.getBoundingClientRect();
+    const centerX = moved.left+moved.width/2-box.left;
+    const centerY = moved.top+moved.height/2-box.top;
+    const left = clamp(centerX-popup.offsetWidth/2,safe.left,safe.right-popup.offsetWidth);
+    popup.dataset.placement = above ? 'above' : 'below';
+    popup.style.left = left+'px';
+    popup.style.top = (above
+      ? centerY-moved.height/2-tipLength-popup.offsetHeight
+      : centerY+moved.height/2+tipLength)+'px';
+    popup.style.setProperty('--review-tip-x',(centerX-left)+'px');
   }
   layout();
   close.focus({preventScroll:true});

@@ -67,7 +67,8 @@ function updateMap() {
     const [px,py] = findItem(id).point;
     const left = x+(px-camera.x)*scaleX, top = y+(py-camera.y)*scaleY;
     pin.style.left = `${left}px`; pin.style.top = `${top}px`;
-    pin.hidden = left < safe.left+14 || left > safe.right-14 || top < safe.top+14 || top > safe.bottom-14;
+    const radius = parseFloat(getComputedStyle(pin).inlineSize) / 2;
+    pin.hidden = left < safe.left+radius || left > safe.right-radius || top < safe.top+radius || top > safe.bottom-radius;
   }
   syncReviewRouteArrows(viewport);
   tools.querySelector('[data-zoom=in]').disabled = camera.zoom >= 2.4;
