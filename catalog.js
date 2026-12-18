@@ -16,7 +16,7 @@ if (location.pathname.endsWith('/structure.html')) {
 }
 
 function buildCatalog(shell) {
-  const directory = shell.classList.contains('catalog-directory');
+  const directory = location.pathname.endsWith('/menu.html');
   const wide = matchMedia('(min-width: 800px)');
   const groups = [
     ['设计规范', 'M4 15 15 4l5 5L9 20H4v-5Zm8-8 2 2m-5 1 2 2m-5 1 2 2', [
@@ -30,11 +30,7 @@ function buildCatalog(shell) {
       ['examples.html','筛选与设置'], ['maps.html','地图']
     ]],
     ['页面模板', 'M3 4h18v16H3zM3 9h18M10 9v11', [
-      ['templates.html','全部模板'],
-      ['templates.html?view=record-list','记录列表'],
-      ['templates.html?view=map-timeline-detail','地图详情'],
-      ['templates.html?view=practice-settings','日语练习'],
-      ['timeline-map.html','日期切换与地图联动']
+      ['templates.html','页面模板']
     ]]
   ];
   const file = location.pathname.split('/').pop() || 'index.html';
@@ -45,13 +41,22 @@ function buildCatalog(shell) {
     ? groups.find(group => groupKey(group) === key) || groups[0]
     : groups.find(([, , pages]) => pages.some(([url]) => url === file));
   const [name, , pages] = current;
-  const view = new URLSearchParams(location.search).get('view');
-  const selected = pages.find(([url]) => url === file + '?view=' + view) || pages.find(([url]) => url === file);
+  const selected = pages.find(([url]) => url === file);
+  const single = pages.length === 1;
+  if (directory && single) {
+    location.replace(pages[0][0]);
+    return;
+  }
   const primary = shell.querySelector('.catalog-primary');
   for (const group of groups) {
     const [label, path, items] = group;
     const link = document.createElement('a');
-    link.href = directory ? menuURL(group) : group === current ? selected[0] : items[0][0];
+    const linkTarget = () => {
+      link.href = !wide.matches && items.length > 1 ? menuURL(group)
+        : group === current && selected ? selected[0] : items[0][0];
+    };
+    linkTarget();
+    wide.addEventListener('change', linkTarget);
     if (group === current) link.setAttribute('aria-current', 'true');
     link.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>`;
     link.setAttribute('aria-label', label);
@@ -67,8 +72,7 @@ function buildCatalog(shell) {
     const descriptions = [
       '了解视觉样式、页面布局与信息层级。',
       '查看组件的样式、交互和使用规范。',
-      '体验筛选、设置和地图的组合交互。',
-      '从完整页面了解组件如何协同工作。'
+      '体验筛选、设置和地图的组合交互。'
     ];
     document.title = name + ' · Sonnial UI';
     shell.querySelector('h1').textContent = name;
@@ -84,18 +88,6 @@ function buildCatalog(shell) {
     }
     return;
   }
-  shell.querySelector('aside .ui-menu-group-label').textContent = name;
-  const menu = shell.querySelector('aside .ui-page-menu');
-  for (const item of pages) {
-    const link = document.createElement('a');
-    link.className = 'ui-menu-item';
-    link.href = item[0];
-    link.textContent = item[1];
-    if (item === selected) link.setAttribute('aria-current', 'page');
-    menu.append(link);
-  }
-  const title = shell.querySelector('main h1');
-  title.textContent = selected[1];
   const brand = document.createElement('a');
   brand.href = 'index.html';
   brand.className = 'catalog-brand';
@@ -108,6 +100,26 @@ function buildCatalog(shell) {
   brand.innerHTML = symbol;
   primary.prepend(brand);
 
+  if (single) {
+    // Resolve old preview URLs against real links in the directory only.
+    const view = new URLSearchParams(location.search).get('view');
+    const legacy = [...shell.querySelectorAll('a[data-template]')].find(link =>
+      link.getAttribute('href') === view + '.html');
+    if (legacy) location.replace(legacy.href);
+    return;
+  }
+  shell.querySelector('aside .ui-menu-group-label').textContent = name;
+  const menu = shell.querySelector('aside .ui-page-menu');
+  for (const item of pages) {
+    const link = document.createElement('a');
+    link.className = 'ui-menu-item';
+    link.href = item[0];
+    link.textContent = item[1];
+    if (item === selected) link.setAttribute('aria-current', 'page');
+    menu.append(link);
+  }
+  const title = shell.querySelector('main h1');
+  title.textContent = selected[1];
   const back = document.createElement('a');
   back.className = 'catalog-back ui-button ui-icon-button ui-icon-button--bare';
   back.href = menuURL(current);
@@ -128,22 +140,22 @@ function buildCatalog(shell) {
     if (fromMenu) history.back();
     else location.replace(back.href);
   });
-  const source = selected[0].includes('?view=')
-    ? shell.querySelector('main .results a[href="' + view + '.html"]') : null;
-  if (source) {
-    document.title = selected[1] + ' · Sonnial UI';
-    title.nextElementSibling.textContent = source.closest('li').querySelector('p').textContent;
-    shell.querySelector('.ui-section-jump').replaceWith(source);
-    const frame = document.createElement('iframe');
-    frame.title = selected[1];
-    frame.src = source.href;
-    frame.addEventListener('load', () => {
-      // Leave the embedded example when following its breadcrumb.
-      frame.contentDocument?.querySelectorAll('a[href$=".html"]').forEach(a => a.target = '_top');
-    });
-    shell.querySelector('.ui-page-body').replaceChildren(frame);
-  }
 }
+
+function setupTemplateLinks() {
+  const links = document.querySelectorAll('a[data-template]');
+  if (!links.length) return;
+  const wide = matchMedia('(min-width: 800px)');
+  const sync = () => {
+    for (const link of links) {
+      link.target = wide.matches ? '_blank' : '_self';
+      link.setAttribute('aria-label', (wide.matches ? '在新标签页打开：' : '打开模板：') + link.dataset.template);
+    }
+  };
+  sync();
+  wide.addEventListener('change', sync);
+}
+setupTemplateLinks();
 
 const catalogShell = document.querySelector('.catalog-shell');
 if (catalogShell) buildCatalog(catalogShell);
@@ -184,7 +196,11 @@ for (const menu of document.querySelectorAll('.ui-page-menu')) {
     select.value = current.href;
   };
   syncSelection();
-  select.addEventListener('change', () => location.assign(select.value));
+  select.addEventListener('change', () => {
+    // A template's own section menu should not add steps to the trip back.
+    if (document.body.hasAttribute('data-template-page')) location.replace(select.value);
+    else location.assign(select.value);
+  });
   window.addEventListener('pageshow', syncSelection);
   window.addEventListener('hashchange', syncSelection);
   const active = menu.querySelector('[aria-current="page"]');

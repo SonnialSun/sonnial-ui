@@ -42,12 +42,12 @@ async function verify(engine,width) {
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       if(process.env.UI_EVIDENCE) await page.screenshot({path:process.env.UI_EVIDENCE+'/UI13-'+id+'-'+path.split('.')[0]+'.png'});
       if(path==='templates.html'){
-        const opened=page.waitForEvent('popup');
+        const opened=mobile ? page : page.waitForEvent('popup');
         await cards.last().getByRole('link').click();
         const tab=await opened;
         await tab.waitForURL('**/timeline-map.html');
         await tab.locator('.ui-map-pin:not([hidden])').first().waitFor();
-        await tab.close();
+        if(!mobile) await tab.close();
       }
       assert.deepEqual(errors,[]);
     }

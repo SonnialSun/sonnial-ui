@@ -33,6 +33,10 @@ async function checkMarkers(page, count) {
 async function checkHeader(page, groups, current) {
   assert.deepEqual(await page.locator('.map-shell-context .ui-section-title').allTextContents(),groups);
   assert.equal(await page.locator('.map-shell-context .ui-menu-item, [data-scene], [data-layout]').count(),0);
+  if (page.viewportSize().width<800) {
+    assert(await page.getByRole('link',{name:'返回页面模板'}).isVisible());
+    return;
+  }
   assert.deepEqual(await page.getByRole('navigation',{name:'面包屑'}).locator('li').allTextContents(),['组件库','页面模板',current]);
   const rhythm = await page.evaluate(()=>{
     const box=selector=>document.querySelector(selector).getBoundingClientRect();
@@ -51,6 +55,11 @@ async function checkCollapse(page,width) {
   assert(await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight));
 }
 async function openTemplate(page,name,url) {
+  if (page.viewportSize().width<800) {
+    await page.getByRole('link',{name:'打开模板：地图详情',exact:true}).tap();
+    await page.waitForURL(new URL(url,base).href);
+    return page;
+  }
   const [template] = await Promise.all([page.waitForEvent('popup'),page.getByRole('link',{name,exact:true}).click()]);
   await template.waitForURL(new URL(url,base).href);
   return template;

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css?v=date-jump">
-  <link rel="stylesheet" href="catalog.css?v=timeline-split">
-  <script src="catalog.js?v=timeline-split" defer></script>
+  <link rel="stylesheet" href="catalog.css?v=directory">
+  <script src="catalog.js?v=directory" defer></script>
   <script src="ui-section-jump.js?v=timeline-split" defer></script>
 </head>
 <body class="shared-ui">
@@ -37,7 +37,7 @@
       <section class="ui-section">
         <h2 class="ui-section-title">页面结构</h2>
         <ul class="layout-rules ui-section-content ui-reading">
-          <li>组件库在 800 px 及以上使用三级导航。左侧 60 px 深色圆角栏距屏幕上、下、左边缘各 16 px，顶部放置品牌图标，下方用图标切换栏目。右侧间隔 12 px，使用 192 px 的标准侧栏面板，顶部显示栏目名，下方用标准菜单项列出页面。正文区顶部用单选卡定位分组。标题和单选卡常驻，下方正文独立滚动，左右各留 24 px。</li>
+          <li>组件库在 800 px 及以上按需并列展示导航。左侧 60 px 深色圆角栏距屏幕上、下、左边缘各 16 px，顶部放置品牌图标，下方用图标切换栏目。有二级菜单时，右侧间隔 12 px，使用 192 px 的标准侧栏面板，顶部显示栏目名，下方用标准菜单项列出页面。长页可在正文区顶部用单选卡定位分组。标题和单选卡常驻，下方正文独立滚动，左右各留 24 px。</li>
           <li>窄屏用单列。栏目页显示品牌标识、栏目主副标题和标准面板内的二级菜单，底部悬浮图标切换栏目。选择菜单项进入内容页，隐藏品牌标识和底部导航，保留返回按钮、页面主副标题和页内跳转。页面左右留白随屏宽调整，各为 5% 屏宽，最少 14 px、最多 44 px。单列全宽卡片与双列瀑布流均在留白以内排布。单列卡片填满内容区，双列沿用 12 px 列间距。</li>
           <li>站点名称用于识别产品。每个内容页有一个独立地址和一个页面主标题；需要说明页面用途时，在主标题下加副标题。</li>
         </ul>
@@ -45,10 +45,12 @@
       <section class="ui-section">
         <h2 class="ui-section-title" id="responsive-navigation">响应式分级导航</h2>
         <ul class="layout-rules ui-section-content ui-reading">
+          <li id="navigation-depth">按需使用导航层级。单一目录直接从一级导航进入。只有栏目包含多个独立内容页、需要在它们之间切换时才使用二级菜单。具体示例已由目录卡片承载时，不在菜单重复列出。</li>
+          <li>页内快速跳转与二级菜单分别判断。短页只用分组标题，长页有多个经常交叉查阅的分组时才增加单选卡。单一长目录也可直接使用页内跳转。</li>
           <li>两端共用栏目、页面和分组顺序。宽度达到 800 px 时并列展示，二级菜单高亮当前页。窄屏逐级进入，栏目页的菜单行用右箭头标明可进入，整行可点。</li>
           <li>手机内容页在主标题左侧使用无底色左箭头，触控区至少 44 px。由栏目进入后，点箭头或使用浏览器返回都应恢复栏目和滚动位置。直接打开内容链接时，箭头仍指向所属栏目。</li>
-          <li>当页面有多级祖先、地图详情模板需要保留页面层级，或用户需要跳回不同祖先时，使用 <code>ui-breadcrumbs</code>。祖先可点击，当前页用普通文字；面包屑与主标题间距 8 px，主标题与副标题间距 4 px，三者共用左对齐线。</li>
-          <li>模板入口使用带底部操作的标准卡片，标题和正文放在卡片主体，底部使用图文导航操作，在新标签页打开独立示例。操作呈现为既有的无底色图文样式，底层保留链接语义。无底色图文按钮可与正文混排，最小高宽 24 px，文字行高 20 px，上下内边距 2 px、左右 4 px，图文间距 4 px，按内容自适应宽度。侧图卡普通文字行之间使用 4 px，文字区到操作栏使用 8 px，操作栏随内容自然确定高度。与正文对齐的无底色按钮组使用 <code>ui-inline-actions</code>，起始侧补偿按钮水平内边距 4 px，以及首个图标内部的可见图形留白。图标在前统一额外补偿 2 px（总计 6 px）；文字在前补偿 4 px。视觉校正采用整数像素，使首个可见图标或文字和正文共用视觉对齐线。</li>
+          <li>桌面页面有多级祖先且需要跳回不同祖先时，使用 <code>ui-breadcrumbs</code>。祖先可点击，当前页用普通文字；面包屑与主标题间距 8 px，主标题与副标题间距 4 px，三者共用左对齐线。</li>
+          <li>模板入口使用带底部操作的标准卡片，标题和正文放在卡片主体，底部使用图文导航操作。模板独立占用视口，隐藏组件库导航。桌面新开标签页，手机在当前窗口打开，返回目录时恢复阅读位置。操作呈现为既有的无底色图文样式，底层保留链接语义。无底色图文按钮可与正文混排，最小高宽 24 px，文字行高 20 px，上下内边距 2 px、左右 4 px，图文间距 4 px，按内容自适应宽度。侧图卡普通文字行之间使用 4 px，文字区到操作栏使用 8 px，操作栏随内容自然确定高度。与正文对齐的无底色按钮组使用 <code>ui-inline-actions</code>，起始侧补偿按钮水平内边距 4 px，以及首个图标内部的可见图形留白。图标在前统一额外补偿 2 px（总计 6 px）；文字在前补偿 4 px。视觉校正采用整数像素，使首个可见图标或文字和正文共用视觉对齐线。</li>
         </ul>
       </section>
       <section class="ui-section">
@@ -158,7 +160,7 @@
               <ul class="layout-rules">
                 <li><code>ui-choice-grid</code> 用于设置面板和对话框里的单选项。按容器可用宽度换列，最小列宽 108 px，列间距 8 px。容器窄于 108 px 时，单列收缩至可用宽度。</li>
                 <li><code>ui-grid ui-grid--compact</code> 最小列宽 144 px，适用于色板和图标。</li>
-                <li><code>ui-grid</code> 最小列宽 250 px，适用于模板入口和材质对照。</li>
+                <li><code>ui-grid</code> 最小列宽 250 px，适用于普通条目和材质对照。模板入口使用标准卡片网格。</li>
                 <li><code>ui-grid ui-grid--wide</code> 最小列宽 442 px，适用于需要较宽列的普通条目。</li>
               </ul>
             </div>

@@ -5,27 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>页面模板 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css?v=footer-cards">
-  <link rel="stylesheet" href="catalog.css?v=timeline-split">
-  <script src="catalog.js?v=timeline-split" defer></script>
-  <script src="ui-section-jump.js?v=timeline-split" defer></script>
+  <link rel="stylesheet" href="catalog.css?v=directory">
+  <script src="catalog.js?v=directory" defer></script>
 </head>
 <body class="shared-ui">
-<div class="ui-page-shell catalog-shell">
+<div class="ui-page-shell catalog-shell catalog-directory catalog-templates">
   <nav class="catalog-primary" aria-label="主栏目"></nav>
-  <aside class="ui-page-sidebar">
-    <p class="ui-menu-group-label"></p>
-    <nav class="ui-page-menu" aria-label="组件库导航"></nav>
-  </aside>
   <main class="ui-page-content">
     <header class="ui-page-heading">
       <div class="ui-stack">
+        <a class="catalog-brand" href="menu.html" aria-label="Sonnial UI 首页">Sonnial <span>UI</span></a>
         <div class="ui-page-heading">
-          <h1 class="ui-page-title">全部模板</h1>
-          <p class="ui-page-subtitle">选择模板，在新标签页体验完整交互。</p>
-        </div>
-        <div class="ui-section-jump" role="radiogroup" aria-label="跳转到全部模板分组">
-          <label class="ui-choice"><input type="radio" name="section" value="template-list" checked><span>页面布局</span></label>
-          <label class="ui-choice"><input type="radio" name="section" value="template-examples"><span>联动示例</span></label>
+          <h1 class="ui-page-title">页面模板</h1>
+          <p class="ui-page-subtitle">选择模板，体验完整的页面布局与交互。</p>
         </div>
       </div>
     </header>
@@ -37,11 +29,11 @@
       <li class="ui-card ui-card--with-footer" id="template-records">
         <div class="ui-card-body">
           <div class="ui-card-header"><h3 class="ui-card-title">记录列表</h3></div>
-          <p class="ui-card-copy">搜索记录，展开历史详情。</p>
+          <p class="ui-card-copy">浏览记录，按名称筛选归档资料。</p>
         </div>
         <div class="ui-card-footer">
           <div class="ui-inline-actions">
-            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="record-list.html" target="_blank" rel="noopener" aria-label="在新标签页打开：记录列表"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="record-list.html" data-template="记录列表" rel="noopener" aria-label="打开模板：记录列表"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
           </div>
         </div>
       </li>
@@ -52,7 +44,7 @@
         </div>
         <div class="ui-card-footer">
           <div class="ui-inline-actions">
-            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="map-timeline-detail.html" target="_blank" rel="noopener" aria-label="在新标签页打开：地图详情"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="map-timeline-detail.html" data-template="地图详情" rel="noopener" aria-label="打开模板：地图详情"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
           </div>
         </div>
       </li>
@@ -63,7 +55,7 @@
         </div>
         <div class="ui-card-footer">
           <div class="ui-inline-actions">
-            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="practice-settings.html" target="_blank" rel="noopener" aria-label="在新标签页打开：日语练习"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="practice-settings.html" data-template="日语练习" rel="noopener" aria-label="打开模板：日语练习"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
           </div>
         </div>
       </li>
@@ -79,7 +71,7 @@
         </div>
         <div class="ui-card-footer">
           <div class="ui-inline-actions">
-            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="timeline-map.html" target="_blank" rel="noopener" aria-label="在新标签页打开：日期切换与地图联动"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="timeline-map.html" data-template="日期切换与地图联动" rel="noopener" aria-label="打开模板：日期切换与地图联动"><span>打开模板</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
           </div>
         </div>
       </li>

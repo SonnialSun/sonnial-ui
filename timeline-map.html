@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>日期切换与地图联动 · Sonnial UI</title>
   <link rel="stylesheet" href="ui.css?v=date-jump">
-  <link rel="stylesheet" href="catalog.css?v=timeline-split">
-  <script src="catalog.js?v=timeline-split" defer></script>
+  <link rel="stylesheet" href="catalog.css?v=directory">
   <link rel="stylesheet" href="assets/map-timeline/trips-map-source.css">
   <link rel="stylesheet" href="assets/map-timeline/trips-map.css">
   <link rel="stylesheet" href="assets/map-timeline/timeline.css?v=date-jump">
@@ -22,20 +21,15 @@
   <script src="assets/map-timeline/trip-card-fixtures.js?v=tickets-2" defer></script>
   <script src="assets/map-timeline/timeline-examples.js?v=split" defer></script>
   <script src="assets/map-timeline/timeline-map-binding.js" defer></script>
+  <script src="template-navigation.js" defer></script>
 </head>
-<body class="shared-ui">
-<div class="ui-page-shell catalog-shell">
-  <nav class="catalog-primary" aria-label="主栏目"></nav>
-  <aside class="ui-page-sidebar">
-    <p class="ui-menu-group-label"></p>
-    <nav class="ui-page-menu" aria-label="组件库导航"></nav>
-  </aside>
-  <main class="ui-page-content">
+<body class="shared-ui" data-template-page>
+<main class="ui-standalone template-timeline">
     <header class="ui-page-heading">
       <h1 class="ui-page-title">日期切换与地图联动</h1>
       <p class="ui-page-subtitle catalog-jumps">切换日期，选择<a href="cards.html#trip-event-cards">行程事件卡片</a>定位地图上的地点。示例使用合成数据。</p>
     </header>
-    <div class="ui-page-body"><div class="ui-flow catalog-content">
+
       <section class="ui-section">
         <h2 class="ui-section-title">行程与地图</h2>
         <div class="ui-section-content ui-stack">
@@ -59,8 +53,6 @@
         </div>
       </section>
 
-    </div></div>
-  </main>
-</div>
+</main>
 </body>
 </html>

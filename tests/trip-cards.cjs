@@ -71,9 +71,12 @@ const base = process.env.UI_TEST_URL || 'http://127.0.0.1:8000/';
       }
       await page.waitForURL('**/maps.html');
       await page.goto('map-detail.html');
-      const nav = page.getByRole('navigation',{name:'面包屑'});
-      assert.ok(await nav.evaluate(n => n.clientWidth >= n.scrollWidth && n.clientHeight >= n.scrollHeight));
-      await nav.getByRole('link',{name:'页面模板'}).click();
+      if (width < 800) await page.getByRole('link',{name:'返回页面模板'}).click();
+      else {
+        const nav = page.getByRole('navigation',{name:'面包屑'});
+        assert.ok(await nav.evaluate(n => n.clientWidth >= n.scrollWidth && n.clientHeight >= n.scrollHeight));
+        await nav.getByRole('link',{name:'页面模板'}).click();
+      }
       await page.waitForURL('**/templates.html');
     }
     assert.deepEqual(errors,[]);

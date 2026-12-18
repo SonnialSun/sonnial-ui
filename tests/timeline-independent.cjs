@@ -31,7 +31,7 @@ async function verify(engine,width) {
     }
     assert.deepEqual(resources.filter(src=>/trips-map|ui-map|timeline-map/.test(src)),[]);
     await page.goto('timeline-map.html');
-    assert.equal(await page.locator('aside .ui-menu-group-label').textContent(),'页面模板');
+    assert.equal(await page.locator('.catalog-shell, iframe').count(),0);
     const markers=page.locator('.ui-map-pin:not([hidden])');
     for (const [i,expected] of [[0,['west-airport']],[1,['east-airport']],[2,['bay-park','north-lodging']]]){
       await tap(dates.nth(i));

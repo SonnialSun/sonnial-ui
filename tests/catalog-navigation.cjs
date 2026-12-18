@@ -5,7 +5,7 @@ const groups = {
   设计规范: ['基础样式','布局规范'],
   组件标准: ['按钮与表单','导航','面板','对话框','卡片','数据展示','状态与反馈','时间轴'],
   组合示例: ['筛选与设置','地图'],
-  页面模板: ['全部模板','记录列表','地图详情','日语练习','日期切换与地图联动']
+  页面模板: []
 };
 
 async function verify(engine, width) {
@@ -35,6 +35,14 @@ async function verify(engine, width) {
       const landing = await primary.evaluate(a => a.href);
       if (page.url()!==landing) await click(primary);
       await page.waitForURL(landing);
+      if (!pages.length) {
+        assert.equal(await page.locator('main h1').innerText(),name);
+        assert.equal(await page.locator('.ui-page-sidebar,.ui-section-jump,iframe').count(),0);
+        assert.equal(await page.locator('a[data-template]').count(),4);
+        assert.equal(await main.locator('[aria-current]').getAttribute('aria-label'),name);
+        await snap(name);
+        continue;
+      }
       await menu.waitFor();
       assert.deepEqual(await menu.locator('a').allTextContents(),pages);
       const rail = await main.boundingBox();
@@ -79,13 +87,9 @@ async function verify(engine, width) {
           assert.equal((await main.locator('.catalog-brand').textContent()).trim(),'');
           assert((await page.locator('aside .ui-menu-group-label').boundingBox()).y < (await menu.boundingBox()).y);
         }
-        if (name==='页面模板' && i && title!=='日期切换与地图联动') {
-          await page.frameLocator('main iframe').locator('body').waitFor();
-          assert.equal(page.frames()[1].url(),await page.locator('main header a[target=_blank]').evaluate(a=>a.href));
-        }
         const cards = page.locator('.ui-section-jump input');
         const n = await cards.count();
-        if (title !== '时间轴' && !(name==='页面模板' && i)) assert(n>=2);
+        if (title !== '时间轴') assert(n>=2);
         for (let j=1;j<=n;j++) {
           const card = cards.nth(j%n);
           const value = await card.inputValue();
@@ -115,7 +119,7 @@ async function verify(engine, width) {
           if (!i && j===1) await snap(name);
           if (title==='卡片' && j===2) await snap('行程跳转');
         }
-        if (title==='卡片'||title==='地图详情') await snap(title);
+        if (title==='卡片') await snap(title);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),title);
         if (mobile) {
           if (title==='卡片') await page.goBack();
@@ -130,7 +134,7 @@ async function verify(engine, width) {
       }
       console.log(id,name,pages.length,'pages OK');
     }
-    assert.equal(count,40);
+    assert.equal(count,38);
     if (mobile) {
       await page.goto('cards.html#trip-cards');
       await click(back);
@@ -149,10 +153,9 @@ async function verify(engine, width) {
       await page.setViewportSize({width,height:844});
     }
     await page.goto('templates.html?view=map-timeline-detail');
-    await click(page.frameLocator('iframe').getByRole('link',{name:'页面模板'}));
-    await page.waitForURL(new URL('templates.html',baseURL).href);
+    await page.waitForURL('**/map-timeline-detail.html');
     assert.equal(await page.locator('iframe').count(),0);
-    console.log(id,count,'jumps and template return OK');
+    console.log(id,count,'jumps and legacy template URL OK');
   } finally { await browser.close(); }
 }
 (async()=>{
