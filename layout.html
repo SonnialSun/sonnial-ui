@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局规范 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=timeline-compact-rail">
+  <link rel="stylesheet" href="ui.css?v=inline-focus">
   <link rel="stylesheet" href="catalog.css?v=directory">
   <script src="catalog.js?v=directory" defer></script>
   <script src="ui-section-jump.js?v=timeline-split" defer></script>
@@ -50,7 +50,7 @@
           <li>两端共用栏目、页面和分组顺序。宽度达到 800 px 时并列展示，二级菜单高亮当前页。窄屏逐级进入，栏目页的菜单行用右箭头标明可进入，整行可点。</li>
           <li>手机内容页在主标题左侧使用无底色左箭头，触控区至少 44 px。由栏目进入后，点箭头或使用浏览器返回都应恢复栏目和滚动位置。直接打开内容链接时，箭头仍指向所属栏目。</li>
           <li>桌面页面有多级祖先且需要跳回不同祖先时，使用 <code>ui-breadcrumbs</code>。祖先可点击，当前页用普通文字；面包屑与主标题间距 8 px，主标题与副标题间距 4 px，三者共用左对齐线。</li>
-          <li>模板入口使用带底部操作的标准卡片，标题和正文放在卡片主体，底部使用图文导航操作。模板独立占用视口，隐藏组件库导航。桌面新开标签页，手机在当前窗口打开，返回目录时恢复阅读位置。操作呈现为既有的无底色图文样式，底层保留链接语义。行内无底色按钮支持纯文字、图标在前和文字在前，最小高宽 24 px，文字行高 20 px，上下内边距 2 px、左右 0 px、图文间距 4 px。选中时仅使用 1 px 标准深色底边，维持整体尺寸。侧图卡普通文字行之间使用 4 px，文字区到操作栏使用 8 px，操作栏随内容自然确定高度。按钮组与正文共用起始对齐线，使用 <code>ui-inline-actions</code> 保持正常操作间距。</li>
+          <li>模板入口使用带底部操作的标准卡片，标题和正文放在卡片主体，底部使用图文导航操作。模板独立占用视口，隐藏组件库导航。桌面新开标签页，手机在当前窗口打开，返回目录时恢复阅读位置。操作呈现为既有的无底色图文样式，底层保留链接语义。行内无底色按钮必须搭配图标，支持图标在前和文字在前，最小高宽 24 px，文字行高 20 px，上下内边距 2 px、左右 0 px、图文间距 4 px。键盘焦点仅使用 1 px 标准深色下划线，维持整体尺寸，文字与正文基线对齐。侧图卡普通文字行之间使用 4 px，文字区到操作栏使用 8 px，操作栏随内容自然确定高度。按钮组与正文共用起始对齐线，使用 <code>ui-inline-actions</code> 保持正常操作间距。</li>
         </ul>
       </section>
       <section class="ui-section">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>时间轴 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=timeline-compact-rail">
+  <link rel="stylesheet" href="ui.css?v=inline-focus">
   <link rel="stylesheet" href="catalog.css?v=directory">
   <script src="catalog.js?v=directory" defer></script>
   <link rel="stylesheet" href="assets/map-timeline/timeline.css?v=timeline-compact-rail">
@@ -40,8 +40,8 @@
           <p class="ui-body-description">日期按钮显示当月日数与星期，左右箭头提示未显示日期。点按日期或用方向键跳转，滚动列表时选中日期跟随当前分组。</p>
           <div id="timeline-demo" class="ui-stack timeline-standalone"></div>
           <div class="ui-inline-actions">
-            <a class="ui-button ui-button--text" href="cards.html#trip-event-cards">查看行程事件卡片</a>
-            <a class="ui-button ui-button--text" href="map-timeline-detail.html" data-template="地图详情" rel="noopener">打开地图详情，体验日期联动</a>
+            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="cards.html#trip-event-cards"><span>查看行程事件卡片</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
+            <a class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" href="map-timeline-detail.html" data-template="地图详情" rel="noopener"><span>打开地图详情，体验日期联动</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></a>
           </div>
         </div>
       </section>

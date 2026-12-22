@@ -820,9 +820,9 @@
   }
   .ui-button--text {
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: flex-start;
-    vertical-align: middle;
+    vertical-align: baseline;
     min-height: var(--ui-inline-button-height);
     min-width: var(--ui-inline-button-height);
     padding: var(--ui-inline-button-padding-block) var(--ui-inline-button-padding-inline);
@@ -830,12 +830,16 @@
     line-height: var(--ui-inline-button-line);
     border-radius: var(--ui-radius-label);
   }
-  .ui-button--text[aria-pressed="true"] {
+  .ui-button--text > .ui-icon { align-self: center; }
+  .shared-ui .ui-button--text:is(:focus-visible, [data-ui-preview="focus"]) {
+    outline: none;
+    color: var(--ui-text);
     border-radius: 0;
     border-block-end: 1px solid var(--ui-text);
     padding-block-end: calc(var(--ui-inline-button-padding-block) - 1px);
   }
-  .ui-button:is(.ui-button--text, .ui-icon-button--bare):is(:focus-visible, [aria-pressed="true"]) { color: var(--ui-text); }
+  .ui-button--text:not(:disabled)[data-ui-preview="hover"],
+  .ui-icon-button--bare:is(:focus-visible, [aria-pressed="true"]) { color: var(--ui-text); }
   @media (hover: hover) {
     .ui-control:not(:disabled, [readonly]):hover {
       background-color: var(--ui-hover-white);

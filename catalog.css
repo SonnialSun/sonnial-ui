@@ -207,3 +207,6 @@ summary { cursor: pointer; }
 @media (width >= 800px) {
   .record-template .ui-icon, #records-heading a { display: none; }
 }
+
+/* A bookmarked entity uses its filled bookmark symbol; its action retains ordinary inline styling. */
+[data-demo-favorite][aria-pressed=true] .ui-icon { fill: currentColor; }

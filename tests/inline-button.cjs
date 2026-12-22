@@ -15,7 +15,8 @@ async function audit(page,id) {
       if(!first)range.selectNodeContents(button);
       const start=first?rect(first).left:range.getBoundingClientRect().left;
       const selected=button.getAttribute('aria-pressed')==='true';
-      return {name:button.getAttribute('aria-label')||button.textContent.trim(),selected,
+      const focus=button.matches(':focus-visible')||button.dataset.uiPreview==='focus';
+      return {name:button.getAttribute('aria-label')||button.textContent.trim(),selected,focus,icon:Boolean(button.querySelector('.ui-icon')),outline:style.outlineStyle,underlineColor:style.borderBottomColor,
         padding:[style.paddingLeft,style.paddingRight],border:[style.borderTopWidth,style.borderRightWidth,style.borderBottomWidth,style.borderLeftWidth],
         color:style.color,background:style.backgroundColor,shadow:style.boxShadow,line:style.lineHeight,radius:style.borderRadius,
         start:start-box.left,margin:[style.marginLeft,style.marginRight],height:box.height};
@@ -34,12 +35,14 @@ async function audit(page,id) {
   });
   for(const row of report.rows) {
     assert.deepEqual(row.padding,['0px','0px'],JSON.stringify(row));
-    assert.deepEqual(row.border,['0px','0px',row.selected?'1px':'0px','0px'],JSON.stringify(row));
+    assert.deepEqual(row.border,['0px','0px',row.focus?'1px':'0px','0px'],JSON.stringify(row));
+    assert(row.icon,JSON.stringify(row));
+    assert.equal(row.outline,'none',JSON.stringify(row));
+    if(row.focus) assert.equal(row.underlineColor,'rgb(23, 24, 26)',JSON.stringify(row));
     assert.equal(row.background,'rgba(0, 0, 0, 0)',JSON.stringify(row));
     assert.equal(row.shadow,'none',JSON.stringify(row));
     assert.equal(row.line,'20px',JSON.stringify(row));
     assert(Math.abs(row.start)<0.6 && row.margin.every(value=>value==='0px') && row.height>=24,JSON.stringify(row));
-    if(row.selected) {assert.equal(row.radius,'0px',JSON.stringify(row));assert.equal(row.color,'rgb(23, 24, 26)',JSON.stringify(row));}
   }
   for(const group of report.groups) {
     assert.deepEqual(group.margin,['0px','0px'],JSON.stringify(group));
@@ -67,14 +70,29 @@ async function verify(engine,width) {
         const first=page.locator('main .ui-button--text').first();
         const normal=await first.boundingBox();
         await first.click();
-        assert.equal(await first.getAttribute('aria-pressed'),'true');
+        assert.equal(await first.getAttribute('aria-pressed'),null);
         assert.deepEqual(await first.boundingBox(),normal);
-        await audit(page,id+' components-selected');
-        await first.click();
+        await audit(page,id+' components-action');
         await first.focus();
         await page.keyboard.press(engine===webkit&&process.platform==='darwin'?'Alt+Tab':'Tab');
-        const focused=await page.locator('main .ui-button--text').nth(1).evaluate(button=>({focus:button.matches(':focus-visible'),outline:getComputedStyle(button).outlineWidth,offset:getComputedStyle(button).outlineOffset}));
-        assert.deepEqual(focused,{focus:true,outline:'1px',offset:'0px'});
+        const focused=await page.locator('main .ui-button--text').nth(1).evaluate(button=>({focus:button.matches(':focus-visible'),outline:getComputedStyle(button).outlineStyle,underline:getComputedStyle(button).borderBottomWidth}));
+        assert.deepEqual(focused,{focus:true,outline:'none',underline:'1px'});
+        const baseline=await page.locator('#inline-baseline').evaluate(paragraph=>{
+          paragraph.style.whiteSpace='nowrap';
+          const glyphTop=node=>{const range=document.createRange();range.selectNodeContents(node);return range.getBoundingClientRect().top;};
+          const measure=()=>{
+            const labels=[...paragraph.querySelectorAll(':scope > span,button > span')].map(glyphTop);
+            return labels.map(top=>top-labels[0]);
+          };
+          const normal=measure();
+          const buttons=[...paragraph.querySelectorAll('button')];
+          buttons.forEach(button=>button.dataset.uiPreview='focus');
+          const focus=measure();
+          buttons.forEach(button=>delete button.dataset.uiPreview);
+          paragraph.style.whiteSpace='';
+          return {normal,focus};
+        });
+        assert([...baseline.normal,...baseline.focus].every(delta=>Math.abs(delta)<0.5),JSON.stringify({id,baseline}));
         const search=page.locator('#gallery-search');
         await search.fill('搜索测试');
         await page.locator('#clear-gallery-search').waitFor();

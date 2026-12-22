@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>按钮与表单 · Sonnial UI</title>
-  <link rel="stylesheet" href="ui.css?v=ui14-inline">
-  <link rel="stylesheet" href="catalog.css?v=directory">
+  <link rel="stylesheet" href="ui.css?v=inline-focus">
+  <link rel="stylesheet" href="catalog.css?v=inline-focus">
   <script src="ui-range.js?v=kana-polish" defer></script>
   <script src="catalog.js?v=directory" defer></script>
   <script src="ui-section-jump.js?v=timeline-split" defer></script>
@@ -48,14 +48,13 @@
     </div>
     <div class="ui-subsection">
     <h3 class="ui-subsection-title">行内无底色按钮</h3>
-    <div class="row ui-subsection-content">
-      <button class="ui-button ui-button--text" type="button" aria-pressed="false" data-demo>全部</button>
-      <button class="ui-button ui-button--text ui-button--with-icon" type="button" aria-pressed="false" data-demo><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#edit"/></svg><span>编辑</span></button>
-      <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" type="button" aria-pressed="false" data-demo><span>展开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></button>
-      <button class="ui-button ui-button--text" type="button" aria-pressed="true" data-demo>选中</button>
-      <button class="ui-button ui-button--text ui-button--with-icon" type="button" aria-pressed="true" data-demo><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#bookmark"/></svg><span>收藏</span></button>
+    <div class="ui-subsection-content ui-stack">
+      <div class="row"><span class="ui-body-description">默认</span><button class="ui-button ui-button--text ui-button--with-icon" type="button" data-demo><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#edit"/></svg><span>编辑</span></button><button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" type="button" data-demo><span>展开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></button></div>
+      <div class="row"><span class="ui-body-description">悬停</span><button class="ui-button ui-button--text ui-button--with-icon" type="button" data-ui-preview="hover"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#edit"/></svg><span>编辑</span></button><button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" type="button" data-ui-preview="hover"><span>展开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></button></div>
+      <div class="row"><span class="ui-body-description">焦点</span><button class="ui-button ui-button--text ui-button--with-icon" type="button" data-ui-preview="focus"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#edit"/></svg><span>编辑</span></button><button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" type="button" data-ui-preview="focus"><span>展开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></button></div>
+      <div class="row"><span class="ui-body-description">禁用</span><button class="ui-button ui-button--text ui-button--with-icon" type="button" disabled><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#edit"/></svg><span>编辑</span></button><button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" type="button" disabled><span>展开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></button></div>
     </div>
-    <p class="ui-subsection-content ui-reading">这是一段正文。<button class="ui-button ui-button--text ui-button--with-icon" type="button" data-demo><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#edit"/></svg><span>编辑</span></button> 可直接在文字中使用，保持紧凑的行高。</p>
+    <p class="ui-subsection-content ui-reading" id="inline-baseline"><span>正文示例</span> <button class="ui-button ui-button--text ui-button--with-icon" type="button" data-demo><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#edit"/></svg><span>编辑</span></button> <span>连续正文</span> <button class="ui-button ui-button--text ui-button--with-icon ui-button--icon-after" type="button" data-demo><span>展开</span><svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=edit-1#chevron-down"/></svg></button> <span>后续正文。</span></p>
     <p id="button-status" class="ui-subsection-content" role="status">可用 Tab 检查键盘焦点。</p>
     </div>
     </div>
